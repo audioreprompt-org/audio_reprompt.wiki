@@ -134,9 +134,34 @@ Para descargar el modelo, descargar el comentario en el notebook:
 
 ## Clap Score
 
-El CLAP Score (Contrastive Language–Audio Pretraining Score) es una métrica de similitud entre audio y texto que permite cuantificar qué tan bien una pieza musical generada refleja la descripción textual que la originó.
+El CLAP Score (Contrastive Language-Audio Pretraining Score) evalúa la coherencia entre un audio generado y su descripción textual, midiendo qué tan bien se alinean en el espacio multimodal.
 
-El cálculo se realiza mediante la función compute_clap_scores() en el script GenMusicSpanio.py. Este módulo utiliza la clase CLAP_Module del paquete laion_clap.
+`CLAP_Module`:
+
+Es un wrapper del modelo CLAP que permite el uso del modelo CLAP para obtener embeddings de audio y texto, calcular similitudes o entrenar nuevos modelos multimodales.
+
+Frecuencia de muestreo: 48 kHz.
+
+Parámetro:
+
+- `enable_fusion`: activa o desactiva un mecanismo interno del modelo CLAP que combina información de audio y texto en una representación conjunta, es decir, un embedding fusionado. Esto permite calcular de forma directa una similitud entre embeddings audio ↔ texto, sin necesidad de entrenar un modelo adicional. Si es False, el modelo cargaría solo el codificador de audio o texto, sin capacidad de comparar entre ellos, por lo que el cálculo de similitud coseno no tendría sentido.
+
+Cálculo de la similitud
+
+La similitud entre los embeddings de audio (a) y texto (b) se calcula mediante la similitud del coseno:
+
+$$
+\text{sim}(a, b) = \frac{a \cdot b}{\|a\| \|b\|}
+$$
+
+El resultado (score) es un número entre -1 y 1:
+
+- +1 → audio y texto son muy similares.
+
+- 0 → no hay relación.
+
+- -1 → son opuestos semánticamente (raro en práctica).
+
 
 Flujo de cálculo:
 
@@ -152,6 +177,7 @@ Flujo de cálculo:
 results_with_clap.csv → id, instrument, description, audio_path, clap_score
 ```
 
+## Configuración (config.yaml)
 
-
-
+Por el momento no se realiza fine-tuning del modelo.
+Sin embargo, se dejó la configuración de los parámetros en el archivo config.yaml para permitir su implementación futura si se considera necesario.
