@@ -1,0 +1,157 @@
+# Generate musical pieces with Spanio
+
+Este documento explica el flujo de la generación de piezas musicales a partir del **dataset de Spanio**, utilizando el modelo **Tasty-MusicGen-Small** y el script `GenMusicSpanio.py`.  
+
+Los pasos implementados son los siguiente:
+
+1. Usar los prompts de Spanio y pasarlos a csv.
+
+2. Cargar el modelo tasty-musicgen-small.
+
+3. Definir e implementar un pipeline para generar piezas musicales a partir de los prompts.
+
+4. Calcular el CLAP Score de las piezas musicales.
+
+5. Crear un script que ejecute el pipeline de generación de audio.
+
+## Estructura del Proyecto es la siguiente:
+
+```
+├── 📁 .dvc/
+├── 📁 .git/ 
+├── 📁 .venv/
+├── 📁 app/
+├── 📁 audio_reprompt.egg-info/
+├── 📁 config/
+│   ├── 🐍 config.py
+│   ├── 🐍 manager.py
+│   └── 🐍 types.py
+├── 📁 data/
+│   ├── 📁 cleaned/
+│   ├── 📁 docs/
+│   │   └── 📄 descriptions.json
+│   ├── 📁 prompts/
+│   │   └── 📄 spanio_prompts.csv
+│   ├── 📁 raw/
+│   ├── 📁 scores/
+│   │   └── 📄 results_with_clap.csv
+│   ├── 📁 tracks/
+│   │   └── 📁 generated_music/
+│   │       ├── 📄 1.wav
+│   │       ├── 📄 2.wav
+│   │       ├── 📄 3.wav
+│   │       └── 📄 4.wav
+|   │            ...
+│   ├── 📁 train/
+│   ├── 📄 cleaned.dvc
+│   ├── 📄 docs.dvc
+│   ├── 📄 prompts.dvc
+│   ├── 📄 raw.dvc
+│   ├── 📄 scores.dvc
+│   ├── 📄 tracks.dvc
+│   └── 📄 train.dvc
+├── 📁 docs/
+├── 📁 logs/
+├── 📁 models/
+│   ├── 📁 checkpoints/
+│   ├── 📁 notebooks/
+│   │   └── 📓 GenMusicSpanio.ipynb
+│   ├── 📁 scripts/
+│   │   ├── 🐍 GenMusicSpanio.py
+│   │   └── 🐍 test.py
+│   ├── 📁 tasty-musicgen-small/
+│   │   ├── 📄 config.json
+│   │   ├── 📄 generation_config.json
+│   │   ├── 📄 model.safetensors
+│   │   ├── 📄 special_tokens_map.json
+│   │   ├── 📄 tokenizer.json
+│   │   └── 📄 tokenizer_config.json
+│   └── 📄 tasty-musicgen-small.dvc
+├── 📁 outputs/
+├── 📄 .dvcignore
+├── 🚫 .gitignore
+├── 📜 LICENSE
+├── 📖 README.md
+├── ⚙️ config.yaml
+├── 🔒 dvc.lock
+├── ⚙️ dvc.yaml
+├── ⚙️ pyproject.toml
+└── 🔒 uv.lock
+```
+
+## Datos
+
+### 1. Archivo json con los prompts de Spanio
+
+Ruta: data/docs/descriptions.json
+
+El conjunto de datos corresponde a una colección de 100 prompts textuales asociados a música, donde cada registro describe un estímulo sonoro en función de instrumentación y atributos perceptivos relacionados con sabores (sweet, bitter, salty, sour, etc.).
+
+[Ver link](https://github.com/matteospanio/taste-music-dataset/blob/main/descriptions.json)
+
+El archivo json está conformado por:
+
+- id: identificador numérico único por cada prompt.
+- instrument: variable categórica que especifica el o los instrumentos musicales principales (ej. piano, strings, electronic, choir).
+- description: variable textual que describe las características de la pieza musical, tanto en términos musicales (tempo, compás, instrumentación) como en asociaciones perceptivas ligadas a sensaciones de sabor (sweet, bitter, sour, salty).
+
+### 2. Prompts de Spanio en Formato CSV
+
+Ruta: data/prompts/spanio_prompts.csv
+
+El archivo CSV es una versión tabular del dataset JSON, generada mediante la clase LoadSpanioDataset, que permite su integración directa con los procesos de generación musical.
+
+### 3. Piezas Musicales Generadas
+
+Ruta: data/tracks/generated_music
+
+Contiene los archivos de salida en formato .wav generados por el modelo Tasty-MusicGen-Small a partir de las descripciones textuales del dataset.
+
+Cada archivo corresponde a un registro del dataset, identificado por su id.
+
+### 4. Resultados de Evaluación CLAP
+
+Ruta: data/scores/results_with_clap.csv
+
+Archivo CSV que almacena los CLAP Scores (métricas de similitud texto-audio) obtenidos para cada pieza generada.
+Estos valores permiten evaluar la coherencia semántica entre la descripción textual y el contenido sonoro producido.
+
+## Modelo
+
+Ruta: models/tasty-musicgen-small
+
+[Ver link](https://huggingface.co/csc-unipd/tasty-musicgen-small/tree/main)
+
+Características:
+
+- Arquitectura: Transformer autoregresivo.
+
+- Frecuencia de muestreo: 32 kHz.
+
+Para descargar el modelo, descargar el comentario en el notebook:
+
+<img width="1795" height="376" alt="image" src="https://github.com/user-attachments/assets/d659783a-a731-4c65-9f1c-c9962245e901" />
+
+## Clap Score
+
+El CLAP Score (Contrastive Language–Audio Pretraining Score) es una métrica de similitud entre audio y texto que permite cuantificar qué tan bien una pieza musical generada refleja la descripción textual que la originó.
+
+El cálculo se realiza mediante la función compute_clap_scores() en el script GenMusicSpanio.py. Este módulo utiliza la clase CLAP_Module del paquete laion_clap.
+
+Flujo de cálculo:
+
+1. Carga del modelo CLAP con fusión activada.
+
+2. Extracción de embeddings.
+
+3. Normalización y similitud coseno.
+
+4. Registro de resultados en CSV
+
+```
+results_with_clap.csv → id, instrument, description, audio_path, clap_score
+```
+
+
+
+
