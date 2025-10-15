@@ -128,6 +128,8 @@ Características:
 
 - Frecuencia de muestreo: 32 kHz.
 
+Nota: si desea puede descargar el modelo o utilizar el modelo cargado en dvc.
+
 Para descargar el modelo, descargar el comentario en el notebook:
 
 <img width="1795" height="376" alt="image" src="https://github.com/user-attachments/assets/d659783a-a731-4c65-9f1c-c9962245e901" />
@@ -246,3 +248,11 @@ Cargados 100 registros desde descriptions.json
 Generando música para 100 prompts...
 ```
 
+Nota: Si desea hacer el seguimiento de solo un registro en particular puede añadir la línea en el pipeline:
+
+```
+# Seleccionar el índice que desea (3:4)
+dataset.records = dataset.records[3:4]
+```
+
+<img width="1540" height="729" alt="image" src="https://github.com/user-attachments/assets/49996395-9002-4a11-b6bb-fc7e8dfcf105" />
