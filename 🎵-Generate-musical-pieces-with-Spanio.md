@@ -181,3 +181,68 @@ results_with_clap.csv → id, instrument, description, audio_path, clap_score
 
 Por el momento no se realiza fine-tuning del modelo.
 Sin embargo, se dejó la configuración de los parámetros en el archivo config.yaml para permitir su implementación futura si se considera necesario.
+
+## Ejecución del script
+
+1. Activar el ambiente virtual:
+
+```
+# Por ejemplo:
+source .venv311/bin/activate
+```
+
+2. Manejo de dependencias:
+
+```
+# Instalar uv si no lo tienes.
+pip install uv
+
+# Sincronizar dependencias (maneja mejor los conflictos).
+uv sync
+```
+
+3. Para utilizar los datos y el modelo:
+
+Hay que configurar las credenciales:
+
+```
+aws configure
+```
+
+Solicitará:
+
+```
+AWS Access Key ID: [tu_access_key_id]
+AWS Secret Access Key: [tu_secret_access_key] 
+Default region name: [us-east-1 o tu región]
+Default output format: [json]
+```
+
+Nota: Las credenciales corresponden a las suministradas por el compañero Jorge.
+
+```
+# Verificar que las credenciales están configuradas.
+aws sts get-caller-identity
+```
+
+Usar DVC:
+
+```
+# Pull de datos desde el remote S3.
+dvc pull
+```
+
+4. Ejecutar el archivo desde la raíz del proyecto, usando el modo módulo -m:
+
+```
+python -m models.scripts.GenMusicSpanio
+```
+
+Salida esperada:
+
+```
+Cargando configuración...
+Cargados 100 registros desde descriptions.json
+Generando música para 100 prompts...
+```
+
