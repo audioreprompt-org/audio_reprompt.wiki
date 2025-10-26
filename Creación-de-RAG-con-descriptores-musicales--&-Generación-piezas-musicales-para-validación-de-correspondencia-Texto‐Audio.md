@@ -37,3 +37,8 @@ Para realizar la comparación a través de estas actividades se utilizaron los s
 
 ### Comparación de Audios Generados vs Audios Guedes DB
 
+Para evaluar las piezas musicales de la base de datos de Guedes con los audios generados se utilizó la métrica Fréchet Audio Distance (FAD).
+FAD es una métrica que evalúa la calidad del audio generado comparando distribuciones estadísticas completas en lugar de muestras individuales. Funciona extrayendo características de alto nivel (embeddings) de ambos conjuntos de audio (real y generado) mediante un encoder  de audio como CLAP, luego modela cada conjunto como una distribución Gaussiana calculando su media (μ) y covarianza (Σ).
+
+Para el cálculo de FAD para los datasets objetivos se obtuvieron los embeddings de audio de cada pieza usando CLAP, luego se calculó en múltiples instancias obteniendo un valor en el rango de 0.0096 - 0.0125, que sugiere un alto grado de similitud entre las distribuciones de audio generado y real, indicando que el modelo produce audio de calidad adecuado y comparable al dataset de referencia.
+
