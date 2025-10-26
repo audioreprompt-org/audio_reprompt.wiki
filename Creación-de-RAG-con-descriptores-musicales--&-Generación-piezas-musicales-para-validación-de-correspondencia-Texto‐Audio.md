@@ -32,3 +32,8 @@ Para realizar la comparación a través de estas actividades se utilizaron los s
 
 
 ## Resultados
+
+### Recuperación en Sistema RAG
+
+### Comparación de Audios Generados vs Audios Guedes DB
+
