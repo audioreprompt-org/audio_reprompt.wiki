@@ -2,11 +2,27 @@
 
 ## Justificación
 
-Como parte de las actividades de la tarea 1 (Generación de piezas musicales a partir del modelo `tasty-musicgen-small`) a partir de los prompts base utilizados en el estudio de Spanio, se identificaron las siguientes necesidades:
+Como punto de partida para el desarrollo del sistema inteligente de diseño y validación de prompts musicales, la primera actividad consistió en replicar experimentalmente las condiciones originales bajo las cuales fue evaluado el modelo tasty-musicgen-small (Spanio et al., 2025). Este proceso busca establecer una línea base de validación que sirva como referencia objetiva para las fases posteriores del proyecto, centradas en el enriquecimiento y evaluación automatizada de descriptores textuales.
 
-Construir un mecanismo para estructurar prompts a partir de cuatro sabores (`sweet`, `salty`, `bitter`, `sour`) para reproducir la misma línea base con la que Spanio probó su modelo `tasty-musicgen-small`.
+Durante el desarrollo de esta actividad se abordaron dos aspectos técnicos principales:
 
-Evaluación de diferentes modelos y pesos para extraer los embeddings de texto y audio, con lo que se calcularía el CLAP score. Esto es porque los modelos no han estado expuestos a escenarios con ejemplos de descriptores de sabor asociados a la música. 
+1. Generación automatizada de piezas musicales a partir de descriptores de sabor
+
+Los prompts empleados en esta etapa siguen la plantilla:
+"<sabor> music, ambient for fine restaurants",
+donde <sabor> corresponde a los descriptores sweet, salty, bitter y sour.
+
+Estos términos funcionan como ejes semánticos controlados, diseñados para evaluar la capacidad del modelo de generar variaciones expresivas y coherentes a partir de conceptos sensoriales abstractos. De esta manera, se busca analizar el grado en que el modelo puede traducir información lingüística relacionada con atributos gustativos en características sonoras distintivas.
+
+Para ello, se implementó un mecanismo automatizado de generación controlada de piezas musicales que, empleando el modelo afinado tasty-musicgen-small, produce 25 variaciones por descriptor. Este procedimiento garantiza diversidad lingüística y reproducibilidad experimental, permitiendo una evaluación sistemática del comportamiento del modelo ante cambios mínimos en la estructura del prompt.
+
+2. Evaluación de pesos para la extracción de embeddings
+
+Se llevó a cabo un experimento de validación para analizar el impacto de diferentes configuraciones de pesos dentro del wrapper de CLAP en la extracción de embeddings de texto y audio, utilizados para el cálculo del CLAPScore. En particular, se compararon los pesos por defecto con pesos especializados para música, con el objetivo de examinar cómo la especialización del modelo influye en la consistencia semántica entre descriptores textuales y piezas musicales.
+
+Este análisis permitió observar el efecto que tiene la exposición del modelo a escenarios más específicos del dominio musical, aportando información relevante sobre la precisión y sensibilidad del cálculo de similitud cross-modal.
+
+Finalmente, las piezas musicales generadas fueron procesadas para la extracción de embeddings y almacenadas en una base de datos, con el fin de habilitar su uso posterior en el cálculo de métricas cross-modales y en la validación comparativa de los resultados obtenidos en etapas subsiguientes del pipeline.
 
 
 ## Metodología
