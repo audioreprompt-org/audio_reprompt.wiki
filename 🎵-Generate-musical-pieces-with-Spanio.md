@@ -99,9 +99,7 @@ El cambio de signo también aparece aquí, aunque menos pronunciado. La desviaci
 
 - En cambio, bitter y sour mantienen o mejoran su coherencia, lo que podría sugerir que estos conceptos, al ser menos emocionalmente cargados, se benefician de la especialización musical.
 
-
-
-
+- El uso de pesos musicales en CLAP puede reducir la correlación semántica directa entre texto y audio, sobre todo en descriptores con connotaciones afectivas claras (sweet, salty). Resulta más adecuado para tareas de validación musical global, pero menos sensible a las sutilezas lingüísticas de prompts cortos y simples.
 
 ---
 
