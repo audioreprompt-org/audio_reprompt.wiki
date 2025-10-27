@@ -41,11 +41,11 @@ Para la experimentación se utilizó una semilla de aleatoriedad para reproducir
 
 1. Pesos por defecto
 
-<img width="1982" height="200" alt="image" src="https://github.com/user-attachments/assets/746ced9a-f310-4cfb-acf6-89ad4aaed970" />
+<img width="1982" height="150" alt="image" src="https://github.com/user-attachments/assets/746ced9a-f310-4cfb-acf6-89ad4aaed970" />
 
 2. Pesos especializados
 
-<img width="1982" height="200" alt="image" src="https://github.com/user-attachments/assets/8db78438-da2e-44c8-9bfc-ed6c50c72542" />
+<img width="1982" height="150" alt="image" src="https://github.com/user-attachments/assets/8db78438-da2e-44c8-9bfc-ed6c50c72542" />
 
 ### Comparación por descriptor
 
