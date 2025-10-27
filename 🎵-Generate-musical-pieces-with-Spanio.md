@@ -34,10 +34,20 @@ Para la experimentación se utilizó una semilla de aleatoriedad para reproducir
 
 <img width="989" height="500" alt="image" src="https://github.com/user-attachments/assets/9924a1d5-f5da-49db-bf16-6350c69ed9ad" />
 
-| Modelo                                   | Rango de valores             | Promedio general | Observaciones                                                           |
-| ---------------------------------------- | ---------------------------- | ---------------- | ----------------------------------------------------------------------- |
-| **Por defecto**                          | de **≈ -0.18** a **≈ +0.30** | **≈ 0.037**       | TBD |
-| **music_audioset_epoch_15_esc_90.14.pt** | de **≈ -0.012** a **≈ 0.14** | **≈ -0.036**      | TBD |
+Estadísticas:
+
+El cambio de pesos en el wrapper de CLAP produce una variación significativa en la distribución de los CLAPScores, lo que evidencia que la especialización del modelo afecta la forma en que se mide la similitud semántica entre texto y audio.
+
+- Con los pesos por defecto (BASE PROMPTS), los scores presentan una mayor amplitud de valores (std promedio ≈ 0.124) y una polarización positiva en el descriptor sweet, lo que sugiere una mayor sensibilidad a ciertos términos semánticos.
+
+- En contraste, los pesos especializados para música (MUSIC AUDIOSET) muestran menor dispersión (std promedio ≈ 0.060) y una contracción del rango de valores, lo que indica una evaluación más estable y consistente, aunque con menor contraste entre categorías.
+
+Esto sugiere que el modelo especializado tiende a homogeneizar la respuesta cross-modal, priorizando la correspondencia acústica sobre la semántica literal del prompt.
+
+| Modelo                                   | Rango de valores             | Promedio general |
+| ---------------------------------------- | ---------------------------- | ---------------- | 
+| **Por defecto**                          | de **≈ -0.18** a **≈ +0.30** | **≈ 0.037**       |
+| **music_audioset_epoch_15_esc_90.14.pt** | de **≈ -0.012** a **≈ 0.14** | **≈ -0.036**      |
 
 1. Pesos por defecto
 
