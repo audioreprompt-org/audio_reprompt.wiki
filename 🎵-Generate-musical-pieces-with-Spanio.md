@@ -16,7 +16,9 @@ donde <sabor> corresponde a los descriptores sweet, salty, bitter y sour.
 
 Estos términos funcionan como ejes semánticos controlados, diseñados para evaluar la capacidad del modelo de generar variaciones expresivas y coherentes a partir de conceptos sensoriales abstractos. De esta manera, se busca analizar el grado en que el modelo puede traducir información lingüística relacionada con atributos gustativos en características sonoras distintivas.
 
-Para ello, se implementó un mecanismo automatizado de generación controlada de piezas musicales que, empleando el modelo afinado tasty-musicgen-small, produce 25 variaciones por descriptor. Con el fin de lograr que el modelo presentara una mayor creatividad y variabilidad en las salidas generadas, se habilitó un muestreo estocástico durante el proceso de inferencia. Este procedimiento garantiza diversidad lingüística y reproducibilidad experimental, constituyendo además una línea base de referencia que permitirá comparar, en etapas posteriores, la efectividad de los prompts enriquecidos frente a los originales.
+Para ello, se implementó un mecanismo automatizado de generación controlada de piezas musicales que, empleando el modelo afinado tasty-musicgen-small, produce 25 variaciones por descriptor. Con el fin de lograr que el modelo presentara una mayor creatividad y variabilidad en las salidas generadas, se habilitó un muestreo estocástico durante el proceso de inferencia. 
+
+En conjunto, este proceso garantiza diversidad lingüística y reproducibilidad experimental, y establece una línea base de referencia que permitirá comparar, en etapas posteriores, la efectividad de los prompts enriquecidos frente a los originales.
 
 ### 2. Evaluación de pesos para la extracción de embeddings
 
