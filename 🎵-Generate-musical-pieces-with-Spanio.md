@@ -34,13 +34,61 @@ Para la experimentación se utilizó una semilla de aleatoriedad para reproducir
 
 <img width="989" height="500" alt="image" src="https://github.com/user-attachments/assets/9924a1d5-f5da-49db-bf16-6350c69ed9ad" />
 
-
-### Conclusiones:
-
 | Modelo                                   | Rango de valores             | Promedio general | Observaciones                                                           |
 | ---------------------------------------- | ---------------------------- | ---------------- | ----------------------------------------------------------------------- |
 | **Por defecto**                          | de **≈ -0.18** a **≈ +0.30** | **≈ 0.037**       | TBD |
 | **music_audioset_epoch_15_esc_90.14.pt** | de **≈ -0.012** a **≈ 0.14** | **≈ -0.036**      | TBD |
+
+1. Pesos por defecto
+
+<img width="1982" height="200" alt="image" src="https://github.com/user-attachments/assets/746ced9a-f310-4cfb-acf6-89ad4aaed970" />
+
+2. Pesos especializados
+
+<img width="1982" height="200" alt="image" src="https://github.com/user-attachments/assets/8db78438-da2e-44c8-9bfc-ed6c50c72542" />
+
+### Comparación por descriptor
+
+#### 1. Bitter
+
+BASE PROMPTS: media = –0.095
+
+MUSIC AUDIOSET: media = –0.047
+
+El uso de pesos musicales mejora el CLAPScore (menos negativo), reduciendo la desviación estándar y concentrando los valores en torno a la media. Esto indica una mejor alineación texto–audio y una menor variabilidad entre muestras, probablemente por una interpretación más musical del descriptor.
+
+#### 2.Sour
+
+BASE PROMPTS: media = 0.019
+
+MUSIC AUDIOSET: media = 0.024
+
+El cambio es leve, pero la desviación estándar se reduce notablemente (de 0.082 a 0.022). Esto sugiere que los pesos musicales mejoran la consistencia interna de la métrica sin alterar significativamente la tendencia del modelo. 
+
+#### 3. Sweet
+
+BASE PROMPTS: media = 0.210
+
+MUSIC AUDIOSET: media = –0.091
+
+Para este sabor se evidencia el impacto más drástico el CLAPScore pasa de positivo a negativo. Los pesos musicales reducen la variabilidad pero revierten la tendencia de correspondencia semántica. Esto puede indicar que el modelo especializado interpreta “sweet” musicalmente de forma diferente, priorizando patrones acústicos más neutrales o ajenos a la semántica afectiva del término.
+
+#### Salty
+
+BASE PROMPTS: media = 0.022
+
+MUSIC AUDIOSET: media = –0.033
+
+El cambio de signo también aparece aquí, aunque menos pronunciado. La desviación estándar se mantiene similar (≈ 0.05–0.78), pero los pesos musicales producen dos valores atípicos positivos, lo que podría reflejar casos específicos donde la interpretación musical coincide más fuertemente con el descriptor textual.
+
+### Conclusiones:
+
+- Los pesos especializados para música logran una evaluación más estable (menor varianza) y tienden a reducir los extremos del rango de similitud.
+
+- Sin embargo, esta estabilidad viene acompañada de una disminución de la sensibilidad semántica, especialmente visible en sweet y salty, donde el modelo deja de asociar positivamente los descriptores textuales con las características sonoras esperadas.
+
+- En cambio, bitter y sour mantienen o mejoran su coherencia, lo que podría sugerir que estos conceptos, al ser menos emocionalmente cargados, se benefician de la especialización musical.
+
 
 
 
