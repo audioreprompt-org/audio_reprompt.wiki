@@ -8,7 +8,7 @@ Como punto de partida para el desarrollo del sistema inteligente de diseño y va
 
 Durante el desarrollo de esta actividad se abordaron dos aspectos técnicos principales:
 
-1. Generación automatizada de piezas musicales a partir de descriptores de sabor
+### 1. Generación automatizada de piezas musicales a partir de descriptores de sabor
 
 Los prompts empleados en esta etapa siguen la plantilla:
 "<sabor> music, ambient for fine restaurants",
@@ -18,7 +18,7 @@ Estos términos funcionan como ejes semánticos controlados, diseñados para eva
 
 Para ello, se implementó un mecanismo automatizado de generación controlada de piezas musicales que, empleando el modelo afinado tasty-musicgen-small, produce 25 variaciones por descriptor. Con el fin de lograr que el modelo presentara una mayor creatividad y variabilidad en las salidas generadas, se habilitó un muestreo estocástico durante el proceso de inferencia. Este procedimiento garantiza diversidad lingüística y reproducibilidad experimental, constituyendo además una línea base de referencia que permitirá comparar, en etapas posteriores, la efectividad de los prompts enriquecidos frente a los originales.
 
-2. Evaluación de pesos para la extracción de embeddings
+### 2. Evaluación de pesos para la extracción de embeddings
 
 Se llevó a cabo un experimento de validación para analizar el impacto de diferentes configuraciones de pesos dentro del wrapper de CLAP en la extracción de embeddings de texto y audio, utilizados para el cálculo del CLAPScore. En particular, se compararon los pesos por defecto con pesos especializados para música, con el objetivo de examinar cómo la especialización del modelo influye en la consistencia semántica entre descriptores textuales y piezas musicales.
 
@@ -26,6 +26,28 @@ Este análisis permitió observar el efecto que tiene la exposición del modelo 
 
 Finalmente, las piezas musicales generadas fueron procesadas para la extracción de embeddings y almacenadas en una base de datos, con el fin de habilitar su uso posterior en el cálculo de métricas cross-modales y en la validación comparativa de los resultados obtenidos en etapas subsiguientes del pipeline.
 
+## Resultados
+
+Para la experimentación se utilizó una semilla de aleatoriedad para reproducir y comparar más fácilmente los resultados y observar el comportamiento del CLAP score.  Esta semilla de aleatoriedad no será usada en el pipeline de producción.
+
+<img width="989" height="590" alt="image" src="https://github.com/user-attachments/assets/15e8b6d4-0041-4054-a7b2-ed39477eb006" />
+
+
+
+<img width="989" height="590" alt="image" src="https://github.com/user-attachments/assets/061c856a-3027-4612-9195-02322399c44e" />
+
+
+### Conclusiones:
+
+| Modelo                                   | Rango de valores             | Promedio general | Observaciones                                                           |
+| ---------------------------------------- | ---------------------------- | ---------------- | ----------------------------------------------------------------------- |
+| **Por defecto**                          | de **≈ -0.18** a **≈ +0.30** | **≈ 0.037**       | TBD |
+| **music_audioset_epoch_15_esc_90.14.pt** | de **≈ -0.012** a **≈ 0.14** | **≈ -0.036**      | TBD |
+
+
+
+
+---
 
 
 **Cálculo CLAP**
@@ -45,24 +67,7 @@ Tras la evaluación podemos establecer el nivel de coherencia en la relación au
 
 
 
-## Resultados
---------------
 
-Para la experimentación se utilizó una semilla de aleatoriedad para reproducir y comparar más fácilmente los resultados y observar el comportamiento del CLAP score.  Esta semilla de aleatoriedad no será usada en el pipeline de producción.
-
-<img width="989" height="590" alt="image" src="https://github.com/user-attachments/assets/15e8b6d4-0041-4054-a7b2-ed39477eb006" />
-
-
-
-<img width="989" height="590" alt="image" src="https://github.com/user-attachments/assets/061c856a-3027-4612-9195-02322399c44e" />
-
-
-### Conclusiones:
-
-| Modelo                                   | Rango de valores             | Promedio general | Observaciones                                                           |
-| ---------------------------------------- | ---------------------------- | ---------------- | ----------------------------------------------------------------------- |
-| **Por defecto**                          | de **≈ -0.18** a **≈ +0.30** | **≈ 0.037**       | TBD |
-| **music_audioset_epoch_15_esc_90.14.pt** | de **≈ -0.012** a **≈ 0.14** | **≈ -0.036**      | TBD |
 
 
 ---------
