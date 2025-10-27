@@ -91,6 +91,20 @@ MUSIC AUDIOSET: media = –0.033
 
 El cambio de signo también aparece aquí, aunque menos pronunciado. La desviación estándar se mantiene similar (≈ 0.05–0.78), pero los pesos musicales producen dos valores atípicos positivos, lo que podría reflejar casos específicos donde la interpretación musical coincide más fuertemente con el descriptor textual.
 
+### Otras estadísticas
+
+#### Análisis de simetría y outliers
+
+En ambos casos hay muy pocos outliers, lo que sugiere que los procesos de generación fueron estables.
+
+Sin embargo, el único caso con outliers es salty en Music Audioset. Lo que indica que ciertas muestras de audio presentan características sonoras muy distintas (puede ser por el muestreo estocástico)
+
+#### IQR
+
+- Base Prompts: los IQR son mayores (hasta 0.105 para sour), lo que implica mayor variabilidad dentro de cada grupo.
+
+- Music Audioset: IQR más estrechos (0.02–0.08), lo que indica una mayor homogeneidad interna.
+
 ### Conclusiones:
 
 - Los pesos especializados para música logran una evaluación más estable (menor varianza) y tienden a reducir los extremos del rango de similitud.
