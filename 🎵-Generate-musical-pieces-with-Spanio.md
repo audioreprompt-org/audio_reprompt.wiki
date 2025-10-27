@@ -67,7 +67,7 @@ MUSIC AUDIOSET: media = –0.047
 
 El uso de pesos musicales mejora el CLAPScore (menos negativo), reduciendo la desviación estándar y concentrando los valores en torno a la media. Esto indica una mejor alineación texto–audio y una menor variabilidad entre muestras, probablemente por una interpretación más musical del descriptor.
 
-#### 2.Sour
+#### 2. Sour
 
 BASE PROMPTS: media = 0.019
 
@@ -114,29 +114,6 @@ Sin embargo, el único caso con outliers es salty en Music Audioset. Lo que indi
 - En cambio, bitter y sour mantienen o mejoran su coherencia, lo que podría sugerir que estos conceptos, al ser menos emocionalmente cargados, se benefician de la especialización musical.
 
 - El uso de pesos musicales en CLAP puede reducir la correlación semántica directa entre texto y audio, sobre todo en descriptores con connotaciones afectivas claras (sweet, salty). Resulta más adecuado para tareas de validación musical global, pero menos sensible a las sutilezas lingüísticas de prompts cortos y simples.
-
----
-
-
-**Cálculo CLAP**
-
-<img width="300" height="83" alt="Screenshot 2025-10-26 at 10 54 34 PM" src="https://github.com/user-attachments/assets/c8b26728-782b-47b0-99d8-3178ccc71f57" />
-
-
-
-Tras la evaluación podemos establecer el nivel de coherencia en la relación audio-texto de la siguiente manera:
-
-| Tipo de relación audio-texto | CLAP Score típico |
-| ---------------------------- | ----------------- |
-| Muy alta coherencia          | 0.7 – 0.9         |
-| Moderada coherencia          | 0.4 – 0.6         |
-| Poca coherencia              | 0.2 – 0.4         |
-| Ruido o sin relación         | < 0.2             |
-
-
-
-
-
 
 ---------
 
@@ -266,6 +243,44 @@ Ruta: data/scores/results_with_clap.csv
 Archivo CSV que almacena los CLAP Scores (métricas de similitud texto-audio) obtenidos para cada pieza generada.
 Estos valores permiten evaluar la coherencia semántica entre la descripción textual y el contenido sonoro producido.
 
+## Generación de audio
+
+Para la generación de los audios se generaron 25 variaciones por cada sabor, para un total de 100 audios generados. Para lograr que el modelo fuera más "creativo" durante la generación, se habilitó un muestreo estocástico.
+
+Ruta: models/tasty-musicgen-small
+
+Características:
+
+- Arquitectura: Transformer autoregresivo. [Ver link](https://huggingface.co/csc-unipd/tasty-musicgen-small/tree/main)
+
+- Frecuencia de muestreo: 32 kHz.
+
+## CLAP Score
+
+El CLAP Score (Contrastive Language-Audio Pretraining Score) evalúa la coherencia entre un audio generado y su descripción textual, midiendo qué tan bien se alinean en el espacio multimodal.
+
+`CLAP_Module`:
+
+Es un wrapper del modelo CLAP que permite el uso del modelo CLAP para obtener embeddings de audio y texto, calcular similitudes o entrenar nuevos modelos multimodales.
+
+Frecuencia de muestreo: 48 kHz.
+
+Parámetro:
+
+- `enable_fusion`: activa o desactiva un mecanismo interno del modelo CLAP que combina información de audio y texto en una representación conjunta, es decir, un embedding fusionado. Esto permite calcular de forma directa una similitud entre embeddings audio ↔ texto, sin necesidad de entrenar un modelo adicional. Si es False, el modelo cargaría solo el codificador de audio o texto, sin capacidad de comparar entre ellos, por lo que el cálculo de similitud coseno no tendría sentido.
+
+**Cálculo CLAP**
+
+<img width="300" height="83" alt="Screenshot 2025-10-26 at 10 54 34 PM" src="https://github.com/user-attachments/assets/c8b26728-782b-47b0-99d8-3178ccc71f57" />
+
+Tras la evaluación podemos establecer el nivel de coherencia en la relación audio-texto de la siguiente manera:
+
+| Tipo de relación audio-texto | CLAP Score típico |
+| ---------------------------- | ----------------- |
+| Muy alta coherencia          | 0.7 – 0.9         |
+| Moderada coherencia          | 0.4 – 0.6         |
+| Poca coherencia              | 0.2 – 0.4         |
+| Ruido o sin relación         | < 0.2             |
 
 ## Clap Score
 
@@ -282,7 +297,6 @@ Estos valores permiten evaluar la coherencia semántica entre la descripción te
 ```
 results_with_clap.csv → id, instrument, description, audio_path, clap_score
 ```
-
 
 ## Configuración (config.yaml)
 
@@ -363,34 +377,4 @@ dataset.records = dataset.records[3:4]
 <img width="1540" height="729" alt="image" src="https://github.com/user-attachments/assets/49996395-9002-4a11-b6bb-fc7e8dfcf105" />
 
 
-### Generación de audio
 
-Para la generación de los audios se generaron 25 variaciones por cada sabor, para un total de 100 audios generados. Para lograr que el modelo fuera más "creativo" durante la generación, se habilitó un muestreo estocástico.
-
-Ruta: models/tasty-musicgen-small
-
-
-Características:
-
-- Arquitectura: Transformer autoregresivo. [Ver link](https://huggingface.co/csc-unipd/tasty-musicgen-small/tree/main)
-
-- Frecuencia de muestreo: 32 kHz.
-
-### CLAP Score
-
-El CLAP Score (Contrastive Language-Audio Pretraining Score) evalúa la coherencia entre un audio generado y su descripción textual, midiendo qué tan bien se alinean en el espacio multimodal.
-
-`CLAP_Module`:
-
-Es un wrapper del modelo CLAP que permite el uso del modelo CLAP para obtener embeddings de audio y texto, calcular similitudes o entrenar nuevos modelos multimodales.
-
-Frecuencia de muestreo: 48 kHz.
-
-Parámetro:
-
-- `enable_fusion`: activa o desactiva un mecanismo interno del modelo CLAP que combina información de audio y texto en una representación conjunta, es decir, un embedding fusionado. Esto permite calcular de forma directa una similitud entre embeddings audio ↔ texto, sin necesidad de entrenar un modelo adicional. Si es False, el modelo cargaría solo el codificador de audio o texto, sin capacidad de comparar entre ellos, por lo que el cálculo de similitud coseno no tendría sentido.
-
-
-**Cálculo CLAP**
-
-<img width="300" height="83" alt="Screenshot 2025-10-26 at 10 54 34 PM" src="https://github.com/user-attachments/assets/c8b26728-782b-47b0-99d8-3178ccc71f57" />
