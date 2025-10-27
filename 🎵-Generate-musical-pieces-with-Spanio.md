@@ -14,7 +14,7 @@ Los prompts empleados en esta etapa siguen la plantilla:
 "<sabor> music, ambient for fine restaurants",
 donde <sabor> corresponde a los descriptores sweet, salty, bitter y sour.
 
-Estos términos funcionan como ejes semánticos controlados, diseñados para evaluar la capacidad del modelo de generar variaciones expresivas y coherentes a partir de conceptos sensoriales abstractos. De esta manera, se busca analizar el grado en que el modelo puede traducir información lingüística relacionada con atributos gustativos en características sonoras distintivas.
+Estos términos funcionan como ejes semánticos controlados, diseñados para evaluar la capacidad del modelo de generar variaciones expresivas y coherentes a partir de conceptos sensoriales simples y claramente delimitados.
 
 Para ello, se implementó un mecanismo automatizado de generación controlada de piezas musicales que, empleando el modelo afinado tasty-musicgen-small, produce 25 variaciones por descriptor. Con el fin de lograr que el modelo presentara una mayor creatividad y variabilidad en las salidas generadas, se habilitó un muestreo estocástico durante el proceso de inferencia. 
 
