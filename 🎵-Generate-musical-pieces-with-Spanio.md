@@ -4,6 +4,8 @@
 
 Como punto de partida para el desarrollo del sistema inteligente de diseño y validación de prompts musicales, la primera actividad consistió en replicar experimentalmente las condiciones originales bajo las cuales fue evaluado el modelo tasty-musicgen-small (Spanio et al., 2025). Este proceso busca establecer una línea base de validación que sirva como referencia objetiva para las fases posteriores del proyecto, centradas en el enriquecimiento y evaluación automatizada de descriptores textuales.
 
+## Metodología
+
 Durante el desarrollo de esta actividad se abordaron dos aspectos técnicos principales:
 
 1. Generación automatizada de piezas musicales a partir de descriptores de sabor
@@ -14,7 +16,7 @@ donde <sabor> corresponde a los descriptores sweet, salty, bitter y sour.
 
 Estos términos funcionan como ejes semánticos controlados, diseñados para evaluar la capacidad del modelo de generar variaciones expresivas y coherentes a partir de conceptos sensoriales abstractos. De esta manera, se busca analizar el grado en que el modelo puede traducir información lingüística relacionada con atributos gustativos en características sonoras distintivas.
 
-Para ello, se implementó un mecanismo automatizado de generación controlada de piezas musicales que, empleando el modelo afinado tasty-musicgen-small, produce 25 variaciones por descriptor. Este procedimiento garantiza diversidad lingüística y reproducibilidad experimental, permitiendo una evaluación sistemática del comportamiento del modelo ante cambios mínimos en la estructura del prompt.
+Para ello, se implementó un mecanismo automatizado de generación controlada de piezas musicales que, empleando el modelo afinado tasty-musicgen-small, produce 25 variaciones por descriptor. Este procedimiento garantiza diversidad lingüística y reproducibilidad experimental, constituyendo además una línea base de referencia que permitirá comparar, en etapas posteriores, la efectividad de los prompts enriquecidos frente a los originales.
 
 2. Evaluación de pesos para la extracción de embeddings
 
@@ -24,35 +26,6 @@ Este análisis permitió observar el efecto que tiene la exposición del modelo 
 
 Finalmente, las piezas musicales generadas fueron procesadas para la extracción de embeddings y almacenadas en una base de datos, con el fin de habilitar su uso posterior en el cálculo de métricas cross-modales y en la validación comparativa de los resultados obtenidos en etapas subsiguientes del pipeline.
 
-
-## Metodología
-
-### Generación de audio
-
-Para la generación de los audios se generaron 25 variaciones por cada sabor, para un total de 100 audios generados. Para lograr que el modelo fuera más "creativo" durante la generación, se habilitó un muestreo estocástico.
-
-Ruta: models/tasty-musicgen-small
-
-
-Características:
-
-- Arquitectura: Transformer autoregresivo. [Ver link](https://huggingface.co/csc-unipd/tasty-musicgen-small/tree/main)
-
-- Frecuencia de muestreo: 32 kHz.
-
-### CLAP Score
-
-El CLAP Score (Contrastive Language-Audio Pretraining Score) evalúa la coherencia entre un audio generado y su descripción textual, midiendo qué tan bien se alinean en el espacio multimodal.
-
-`CLAP_Module`:
-
-Es un wrapper del modelo CLAP que permite el uso del modelo CLAP para obtener embeddings de audio y texto, calcular similitudes o entrenar nuevos modelos multimodales.
-
-Frecuencia de muestreo: 48 kHz.
-
-Parámetro:
-
-- `enable_fusion`: activa o desactiva un mecanismo interno del modelo CLAP que combina información de audio y texto en una representación conjunta, es decir, un embedding fusionado. Esto permite calcular de forma directa una similitud entre embeddings audio ↔ texto, sin necesidad de entrenar un modelo adicional. Si es False, el modelo cargaría solo el codificador de audio o texto, sin capacidad de comparar entre ellos, por lo que el cálculo de similitud coseno no tendría sentido.
 
 
 **Cálculo CLAP**
@@ -315,3 +288,36 @@ dataset.records = dataset.records[3:4]
 ```
 
 <img width="1540" height="729" alt="image" src="https://github.com/user-attachments/assets/49996395-9002-4a11-b6bb-fc7e8dfcf105" />
+
+
+### Generación de audio
+
+Para la generación de los audios se generaron 25 variaciones por cada sabor, para un total de 100 audios generados. Para lograr que el modelo fuera más "creativo" durante la generación, se habilitó un muestreo estocástico.
+
+Ruta: models/tasty-musicgen-small
+
+
+Características:
+
+- Arquitectura: Transformer autoregresivo. [Ver link](https://huggingface.co/csc-unipd/tasty-musicgen-small/tree/main)
+
+- Frecuencia de muestreo: 32 kHz.
+
+### CLAP Score
+
+El CLAP Score (Contrastive Language-Audio Pretraining Score) evalúa la coherencia entre un audio generado y su descripción textual, midiendo qué tan bien se alinean en el espacio multimodal.
+
+`CLAP_Module`:
+
+Es un wrapper del modelo CLAP que permite el uso del modelo CLAP para obtener embeddings de audio y texto, calcular similitudes o entrenar nuevos modelos multimodales.
+
+Frecuencia de muestreo: 48 kHz.
+
+Parámetro:
+
+- `enable_fusion`: activa o desactiva un mecanismo interno del modelo CLAP que combina información de audio y texto en una representación conjunta, es decir, un embedding fusionado. Esto permite calcular de forma directa una similitud entre embeddings audio ↔ texto, sin necesidad de entrenar un modelo adicional. Si es False, el modelo cargaría solo el codificador de audio o texto, sin capacidad de comparar entre ellos, por lo que el cálculo de similitud coseno no tendría sentido.
+
+
+**Cálculo CLAP**
+
+<img width="300" height="83" alt="Screenshot 2025-10-26 at 10 54 34 PM" src="https://github.com/user-attachments/assets/c8b26728-782b-47b0-99d8-3178ccc71f57" />
