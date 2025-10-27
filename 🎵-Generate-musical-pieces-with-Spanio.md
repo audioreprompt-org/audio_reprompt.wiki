@@ -18,7 +18,7 @@ Estos términos funcionan como ejes semánticos controlados, diseñados para eva
 
 Para ello, se implementó un mecanismo automatizado de generación controlada de piezas musicales que, empleando el modelo afinado tasty-musicgen-small, produce 25 variaciones por descriptor. Con el fin de lograr que el modelo presentara una mayor creatividad y variabilidad en las salidas generadas, se habilitó un muestreo estocástico durante el proceso de inferencia. 
 
-En conjunto, este proceso garantiza diversidad lingüística y reproducibilidad experimental, y establece una línea base de referencia que permitirá comparar, en etapas posteriores, la efectividad de los prompts enriquecidos frente a los originales.
+En conjunto, establece una línea base de referencia que permitirá comparar, en etapas posteriores, la efectividad de los prompts enriquecidos frente a los originales.
 
 ### 2. Evaluación de pesos para la extracción de embeddings
 
