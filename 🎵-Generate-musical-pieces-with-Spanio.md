@@ -32,11 +32,7 @@ Finalmente, las piezas musicales generadas fueron procesadas para la extracción
 
 Para la experimentación se utilizó una semilla de aleatoriedad para reproducir y comparar más fácilmente los resultados y observar el comportamiento del CLAP score.  Esta semilla de aleatoriedad no será usada en el pipeline de producción.
 
-<img width="989" height="590" alt="image" src="https://github.com/user-attachments/assets/15e8b6d4-0041-4054-a7b2-ed39477eb006" />
-
-
-
-<img width="989" height="590" alt="image" src="https://github.com/user-attachments/assets/061c856a-3027-4612-9195-02322399c44e" />
+<img width="989" height="500" alt="image" src="https://github.com/user-attachments/assets/9924a1d5-f5da-49db-bf16-6350c69ed9ad" />
 
 
 ### Conclusiones:
