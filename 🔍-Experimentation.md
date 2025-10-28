@@ -116,10 +116,52 @@ Pero si queremos replicar el experimento de Spanio con los prompts base, lo reco
 
 #### Contexto
 
-do_sample es un parámetro del modelo generativo tasty-musicgen-small, que indica si el modelo debe muestrear aleatoriamente las próximas predicciones o tomar siempre la más probable.
+CLAP (“Contrastive Language-Audio Pretraining”) es un modelo cross-modal que aprende una representación compartida entre texto y audio.
 
+Internamente, el modelo tiene dos encoders:
 
+- Text Encoder: convierte texto en embeddings.
 
+- Audio Encoder: convierte audio en embeddings.
+
+La opción enable_fusion controla si se combinan (fusionan) ambas representaciones durante la inferencia o si se usan de manera independiente, como en el entrenamiento contrastivo original.
+
+##### enable_fusion=False
+
+Modo clásico (contrastivo puro)
+
+- Cada modalidad se procesa por separado.
+- Los embeddings de texto y audio se obtienen de sus respectivos encoders sin mezcla.
+
+Se usa cuando:
+
+- Quieres medir la similitud entre texto y audio directamente (por ejemplo, CLAPScore).
+
+- Buscas evaluar correspondencia semántica entre descripciones y sonidos.
+
+- No necesitas que una modalidad condicione a la otra durante la codificación.
+
+Ideal para evaluación cuantitativa (text–audio similarity).
+
+No agrega información contextual entre modalidades.
+
+##### enable_fusion=True
+
+Modo fusión multimodal (late fusion)
+
+- El modelo combina embeddings de texto y audio internamente, generando una representación más contextual o con conocimiento cruzado entre modalidades.
+
+Se usa cuando:
+
+- Quieres obtener embeddings enriquecidos que integren información conjunta.
+
+- Buscas analizar coherencia multimodal (cómo el audio “responde” al texto).
+
+- Se necesita robustez ante variaciones (por ejemplo, para clasificación conjunta audio+texto o generación condicionada).
+
+Útil para evaluaciones perceptuales o contextuales.
+
+Puede “homogeneizar” los resultados, perdiendo contraste entre prompts distintos (como observaste empíricamente).
 
 
 
