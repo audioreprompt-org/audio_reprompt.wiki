@@ -1,4 +1,4 @@
-# Generate musical pieces with Spanio
+# Generate musical pieces with Spanio Base Prompts
 
 ## Justificación
 
