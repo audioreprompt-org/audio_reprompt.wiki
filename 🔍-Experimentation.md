@@ -37,9 +37,6 @@ El diccionario forward_params se pasa como argumentos del método .generate(), e
 music = synthesiser("sweet music for fine restaurents", forward_params={"do_sample": True})
 ```
 
-
-
-
 ## Data: Base Prompts
 
 ### Experimentación con parámetro de do_sample = False
@@ -84,7 +81,7 @@ MusicGen es compatible con dos modos de generación: codicioso y de muestreo. En
 
 Los audios generados no presentan variabilidad, son los audios exactamente iguales, adicionalmente, las notas parecen constante, como si no lograran capturar la solicitud del prompt. 
 
-### Experimentación con parámetro de do_sample = True y otros parámetros del sintentizador
+### ¿Es necesario variar los otros parámetros del sintentizador?
 
 #### Contexto
 
@@ -98,6 +95,8 @@ Cuando do_sample=False, el modelo no “explora” diferentes posibilidades:
 
 - Ignora cualquier parámetro de muestreo como temperature, top_k o top_p.
 
+Los otros parámetros corresponden a:
+
 Parámetro | Descripción | Efecto
 -- | -- | --
 do_sample | Activa o desactiva el muestreo aleatorio. | Si está en False, ignora los otros parámetros de muestreo (como temperature).
@@ -107,8 +106,17 @@ top_p (nucleus sampling) | Similar a top_k, pero selecciona tokens cuya probabil
 max_new_tokens / max_length | Longitud máxima del audio generado (en “frames” o tokens). | Determina duración.
 guidance_scale (si usa classifier-free guidance) | Controla cuánto sigue el modelo al texto frente a la creatividad libre. | Alto → más literal; bajo → más libre.
 
-#### Resultados
+Pero si queremos replicar el experimento de Spanio con los prompts base, lo recomendable es utilizar la configuración por defecto, actualmente es la que maneja el proyecto:
 
+<img width="800" height="700" alt="image" src="https://github.com/user-attachments/assets/7de5a01b-cfad-454e-8083-cbf6b0ae8a1a" />
+
+<img width="800" height="700" alt="image" src="https://github.com/user-attachments/assets/c96d4df8-b8f0-40f1-b1d9-e5e6d8c3c9e0" />
+
+### Experimentación con parámetro de enable_fusion = True de CLAP
+
+#### Contexto
+
+do_sample es un parámetro del modelo generativo tasty-musicgen-small, que indica si el modelo debe muestrear aleatoriamente las próximas predicciones o tomar siempre la más probable.
 
 
 
