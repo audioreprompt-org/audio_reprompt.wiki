@@ -108,9 +108,9 @@ guidance_scale (si usa classifier-free guidance) | Controla cuánto sigue el mod
 
 Pero si queremos replicar el experimento de Spanio con los prompts base, lo recomendable es utilizar la configuración por defecto, actualmente es la que maneja el proyecto:
 
-<img width="800" height="700" alt="image" src="https://github.com/user-attachments/assets/7de5a01b-cfad-454e-8083-cbf6b0ae8a1a" />
+<img width="500" height="400" alt="image" src="https://github.com/user-attachments/assets/7de5a01b-cfad-454e-8083-cbf6b0ae8a1a" />
 
-<img width="800" height="700" alt="image" src="https://github.com/user-attachments/assets/c96d4df8-b8f0-40f1-b1d9-e5e6d8c3c9e0" />
+<img width="500" height="400" alt="image" src="https://github.com/user-attachments/assets/c96d4df8-b8f0-40f1-b1d9-e5e6d8c3c9e0" />
 
 ### Experimentación con parámetro de enable_fusion = True de CLAP
 
@@ -261,4 +261,105 @@ Idealmente:
 
 - intra ↓  (cercanos entre sí)
 - inter ↑  (lejos entre clases)
+
+#### Análisis del efecto de enable_fusion en los embeddings de audio
+
+Para evaluar el impacto del parámetro enable_fusion en las representaciones acústicas generadas por el modelo, se aplicó un análisis de reducción de dimensionalidad mediante t-distributed Stochastic Neighbor Embedding (t-SNE) sobre los embeddings de audio correspondientes a todas los datos de cada descriptor de sabor (sweet, salty, bitter, sour). El objetivo fue visualizar la estructura latente del espacio embebido y cuantificar la coherencia interna y la separación entre categorías semánticas.
+
+Nota: En realidad son 200 muestras, 100 de fusion=False y 100 de fusion=True, que da un total de 50 por cada sabor.
+
+<img width="700" height="150" alt="image" src="https://github.com/user-attachments/assets/c35f1cd2-d178-41d8-bd1d-4d67b870b288" />
+
+Gráfica de TSNE:
+
+<img width="700" height="400" alt="image" src="https://github.com/user-attachments/assets/ecb51b0c-398c-4ec4-ae45-45c29d583bca" />
+
+1. Distribución general de los embeddings
+
+En la visualización t-SNE se observaron dos conglomerados bien diferenciados:
+
+- A la derecha, las muestras generadas con enable_fusion=False (representadas con círculos).
+
+- A la izquierda, las muestras con enable_fusion=True (representadas con cruces “x”).
+
+Cada grupo presenta los cuatro descriptores de sabor distribuidos de manera reconocible, aunque con distintos grados de dispersión. Esta separación indica que el parámetro enable_fusion ejerce un efecto estructural notable en el espacio de representación, desplazando los embeddings de manera sistemática y alterando su organización interna.
+
+2. Resultados de métricas de agrupamiento
+
+Métrica | Sin fusión (False) | Con fusión (True)
+-- | -- | --
+Silhouette score | 0.0499 | 0.0714
+Distancia intra-cluster (media) | 0.62 | 0.63
+Distancia inter-cluster (media) | 0.67 | 0.67
+Desplazamiento promedio entre configuraciones | — | 45.36
+
+Aunque los valores del índice de Silhouette son relativamente bajos, el incremento observado al habilitar la fusión (de 0.0499 a 0.0714) sugiere una ligera mejora en la cohesión interna y la separación global de los embeddings. El desplazamiento promedio de 45.35 unidades evidencia que la fusión induce una reconfiguración sustancial del espacio latente.
+
+3. Interpretación conceptual
+
+- Con enable_fusion=False, los embeddings presentan una estructura más discreta y segmentada por descriptor, lo que indica una mayor discriminabilidad intramodal entre sabores.
+
+- Con enable_fusion=True, la representación se torna más continua y homogénea, favoreciendo la integración multimodal entre descriptores textuales y sonoros, aunque a costa de una menor diferenciación explícita entre categorías.
+
+Desde una perspectiva conceptual, el parámetro enable_fusion modula el grado de acoplamiento semántico entre las modalidades. Su activación promueve una codificación más unificada entre texto y audio, mientras que su desactivación conserva mayor independencia entre dominios.
+
+4. Conclusiones
+
+El análisis t-SNE evidencia que:
+
+- enable_fusion=False genera representaciones más estructuradas y separables por descriptor, adecuadas para tareas de clasificación o evaluación de consistencia intramodal.
+
+- enable_fusion=True produce un espacio más cohesivo y semánticamente alineado, favoreciendo la correspondencia entre texto y audio en contextos multimodales.
+
+En el contexto de este proyecto, orientado a la evaluación de la correspondencia entre descriptores de sabor y características acústicas, los resultados sugieren que la configuración con enable_fusion=True es más apropiada, al generar embeddings con mayor integración semántica entre ambas modalidades, condición deseable para un análisis de alineación multimodal robusto.
+
+#### Análisis del efecto de enable_fusion en los embeddings de texto
+
+Con el fin de evaluar el impacto del parámetro enable_fusion sobre las representaciones semánticas textuales, se aplicó una reducción de dimensionalidad mediante t-distributed Stochastic Neighbor Embedding (t-SNE) a los embeddings asociados a los descriptores de sabor (sweet, salty, bitter, sour).
+
+<img width="700" height="400" alt="image" src="https://github.com/user-attachments/assets/684852cc-97e0-4596-9419-f2e5c5851a94" />
+
+1. Distribución general de los embeddings
+
+La proyección t-SNE muestra una separación espacial clara entre las representaciones con y sin fusión, distribuidas en dos regiones bien definidas:
+
+- En el lado derecho, los embeddings con enable_fusion=False, representados por círculos.
+
+- En el lado izquierdo, los embeddings con enable_fusion=True, representados con cruces “x”.
+
+Dentro de cada región, los descriptores de sabor conforman agrupamientos extremadamente compactos y perfectamente delimitados, lo cual evidencia que el modelo textual distingue de forma nítida las categorías semánticas de sabor. A diferencia de los embeddings de audio que mostraban una integración multimodal más difusa, aquí la estructura es rígidamente separada, lo que sugiere una codificación puramente lingüística.
+
+2. Resultados de métricas de agrupamiento
+
+Métrica | Sin fusión (False) | Con fusión (True)
+-- | -- | --
+Silhouette score | 1.0000 | 1.0000
+Distancia intra-cluster (media) | 0.51 | 0.51
+Distancia inter-cluster (media) | 0.63 | 0.63
+Desplazamiento promedio entre configuraciones | — | 41.13
+
+Los valores del índice Silhouette alcanzan su máximo posible (1.0), indicando una separación perfecta entre categorías de sabor. La similitud entre las distancias intra e inter confirma una estructura de clusters bien definida y equidistante.
+
+El desplazamiento promedio de 41.13 unidades entre configuraciones refleja que el cambio en enable_fusion produce un desplazamiento global del espacio semántico, sin degradar la coherencia interna de los grupos.
+
+3. Interpretación conceptual
+
+- Sin fusión (enable_fusion=False), los embeddings preservan una estructura puramente lingüística, donde cada descriptor se representa de manera altamente separable y consistente. Esto refleja que el modelo textual opera en un espacio semántico estable, con mínima interferencia de la modalidad acústica.
+
+- Con fusión (enable_fusion=True), aunque la posición global del espacio cambia, los clusters mantienen su forma y cohesión, lo que indica una integración semántica controlada con la información multimodal, sin pérdida de separabilidad.
+
+En contraste con los resultados de audio, aquí la fusión no introduce mezcla entre categorías, sino que conserva la identidad lingüística, desplazando los embeddings de forma coherente hacia un subespacio alineado con el componente acústico.
+
+4. Conclusiones
+
+El análisis t-SNE de los embeddings de texto muestra que:
+
+- Ambos modos (True y False) mantienen una segmentación perfecta de las categorías de sabor.
+
+ La activación de enable_fusion reconfigura el espacio semántico sin alterar la cohesión, manteniendo una separación impecable entre sabores.
+
+En conjunto con los resultados del modelo de audio, se evidencia que la fusión actúa como un mecanismo de alineación modal, afectando fuertemente el dominio acústico pero preservando la estructura textual.
+
+Por tanto, desde una perspectiva multimodal, enable_fusion=True resulta favorable: integra el significado lingüístico y las propiedades sonoras en un espacio latente común, sin comprometer la semántica textual. Esto es particularmente valioso para tareas de correspondencia texto-audio o análisis de alineación semántica entre modalidades.
+
 
