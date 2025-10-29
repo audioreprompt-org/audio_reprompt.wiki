@@ -181,6 +181,16 @@ Se usa cuando:
 
 Puede “homogeneizar” los resultados, perdiendo contraste entre prompts distintos (como observaste empíricamente).
 
+##### t-SNE 
+
+t-SNE (t-Distributed Stochastic Neighbor Embedding) es una técnica de reducción de dimensionalidad que:
+
+- Toma datos de alta dimensión (ej: 512D) → los proyecta en 2D/3D
+
+- Preserva las relaciones de vecindad, NO las distancias absolutas
+
+- Las coordenadas resultantes no tienen significado cuantitativo
+
 #### Proceso realizado
 
 El pipeline realiza un análisis exploratorio de embeddings generados por el modelo CLAP, que representa en el espacio vectorial tanto audios como descripciones textuales de las piezas musicales.
@@ -274,6 +284,8 @@ Gráfica de TSNE:
 
 <img width="700" height="400" alt="image" src="https://github.com/user-attachments/assets/ecb51b0c-398c-4ec4-ae45-45c29d583bca" />
 
+Nota: La posición horizontal es arbitraria, si ejecuta t-SNE otra vez o con otro rango de valores, podrían invertirse las posiciones.
+
 1. Distribución general de los embeddings
 
 En la visualización t-SNE se observaron dos conglomerados bien diferenciados:
@@ -283,6 +295,8 @@ En la visualización t-SNE se observaron dos conglomerados bien diferenciados:
 - A la izquierda, las muestras con enable_fusion=True (representadas con cruces “x”).
 
 Cada grupo presenta los cuatro descriptores de sabor distribuidos de manera reconocible, aunque con distintos grados de dispersión. Esta separación indica que el parámetro enable_fusion ejerce un efecto estructural notable en el espacio de representación, desplazando los embeddings de manera sistemática y alterando su organización interna.
+
+
 
 2. Resultados de métricas de agrupamiento
 
@@ -312,6 +326,14 @@ El análisis t-SNE evidencia que:
 - enable_fusion=True produce un espacio más cohesivo y semánticamente alineado, favoreciendo la correspondencia entre texto y audio en contextos multimodales.
 
 En el contexto de este proyecto, orientado a la evaluación de la correspondencia entre descriptores de sabor y características acústicas, los resultados sugieren que la configuración con enable_fusion=True es más apropiada, al generar embeddings con mayor integración semántica entre ambas modalidades, condición deseable para un análisis de alineación multimodal robusto.
+
+En síntesis, aunque enable_fusion=True introduce un desplazamiento sustancial en el espacio de embeddings, esto no representa una pérdida de información, sino una reorganización hacia un espacio más unificado entre texto y audio.
+
+En el proyecto centrado en la evaluación de la correspondencia semántico–acústica, esta integración es deseable, ya que favorece la alineación multimodal y la posibilidad de medir coherencia entre descriptores lingüísticos y rasgos sonoros.
+
+El proyecto no busca clasificar sabores (como una tarea intramodal), sino evaluar la correspondencia semántica entre descriptores textuales y sus manifestaciones acústicas. Por tanto, el objetivo no es maximizar la separación entre categorías, sino lograr una alineación coherente y significativa entre las modalidades.
+
+🔸 En este contexto, la opción correcta y más coherente con el propósito del sistema es enable_fusion=True.
 
 #### Análisis del efecto de enable_fusion en los embeddings de texto
 
