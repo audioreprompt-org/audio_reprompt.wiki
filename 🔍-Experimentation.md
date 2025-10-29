@@ -114,6 +114,24 @@ Pero si queremos replicar el experimento de Spanio con los prompts base, lo reco
 
 ### Experimentación con parámetro de enable_fusion = True de CLAP
 
+#### Objetivo
+
+Evaluar cómo el parámetro enable_fusion afecta la distribución y contraste de los CLAP scores entre distintos descriptores de sabor (sweet, salty, bitter, sour). Para ello se utiliza t-SNE para validar si la fusión (enable_fusion=True) está “aplacando” la separación entre descriptores o si, por el contrario, los embeddings sin fusión mantienen mejor la discriminación semántica.
+
+Los pasos que se utilizan son:
+
+1. Generar embeddings para cada muestra en las dos configuraciones: enable_fusion=False y enable_fusion=True. Para cada configuración extrae:
+
+   - El embedding de audio
+   - El embedding de texto.
+
+2. Aplicar t-SNE (reducción a 2D) sobre:
+
+   - Embeddings de audio (comparar cómo se agrupan por descriptor).
+   - Embeddings de texto.
+
+3. Graficar los puntos coloreados por descriptor (sweet, salty, bitter, sour) y con distintos marcadores por fusion y no fusion.
+
 #### Contexto
 
 CLAP (“Contrastive Language-Audio Pretraining”) es un modelo cross-modal que aprende una representación compartida entre texto y audio.
@@ -163,12 +181,84 @@ Se usa cuando:
 
 Puede “homogeneizar” los resultados, perdiendo contraste entre prompts distintos (como observaste empíricamente).
 
+#### Proceso realizado
 
+El pipeline realiza un análisis exploratorio de embeddings generados por el modelo CLAP, que representa en el espacio vectorial tanto audios como descripciones textuales de las piezas musicales.
 
+El objetivo:
 
+Evaluar si los embeddings (representaciones numéricas) agrupan coherentemente las piezas por descriptor de sabor (sweet, salty, bitter, sour), y comparar esa estructura entre dos modos del modelo:
 
+- enable_fusion=False: audio y texto procesados de forma independiente.
+
+- enable_fusion=True: embeddings de audio y texto fusionados durante el cálculo.
   
+**1. Extracción de datos**
 
+Se construyó un DataFrame con esta información por pieza musical:
 
+columna | contenido
+-- | --
+id | nombre único, ej. sweet_01
+descriptor | sabor (sweet, bitter, etc.)
+audio_emb | vector del embedding del audio
+text_emb | vector del embedding del texto descriptivo
+fusion | si fue calculado con fusión (True/False)
 
+Cada audio_emb o text_emb es un vector de alta dimensión.
+
+**2 Filtrado**
+
+Para no sobrecargar el análisis visual, se filtran las primeras N piezas por descriptor. Esto garantiza equilibrio entre clases (mismo número de ejemplos por sabor).
+
+**3 Reducción de dimensionalidad**
+
+Los embeddings son de alta dimensión (512), por lo tanto se aplica una reducción en dos pasos:
+
+PCA (Principal Component Analysis): reduce de 512 a 50 dimensiones.
+
+t-SNE (t-Distributed Stochastic Neighbor Embedding): reduce de 50 a 2 dimensiones.
+
+**4. Interpretación del t-SNE**
+
+El resultado del t-SNE se visualiza como un mapa 2D donde cada punto representa un embedding.
+
+Visualización | Significado
+-- | --
+Color (hue=descriptor) | Indica el sabor o clase.
+Forma (style=fusion) | Indica si el embedding fue generado con o sin fusión.
+Cercanía entre puntos | Embeddings similares corresponden a puntos cercanos.
+
+**5. Métricas de validación**
+
+Se calculan métricas numéricas:
+
+5.1 Silhouette Score
+
+Evalúa qué tan bien separados están los clusters:
+
+Rango: −1 a +1
+
+- +1: grupos bien definidos
+- 0: solapados
+- −1: mezclados (mal clasificados)
+
+Se calcula por separado para:
+
+- fusion=False
+- fusion=True
+
+Si el silhouette_score mejora con fusion=True, significa que la fusión genera representaciones más discriminativas entre sabores.
+
+5.2 Distancias intra/inter-cluster
+
+Usando distancias coseno:
+
+- Intra-cluster mean: distancia promedio entre piezas del mismo sabor. (Bajo = buena coherencia interna)
+- Inter-cluster mean: distancia promedio entre piezas de diferentes sabores. (Alto = buena separación entre categorías)
+
+Idealmente:
+
+- intra ↓  (cercanos entre sí)
+- inter ↑  (lejos entre clases)
 
