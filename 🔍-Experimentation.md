@@ -356,9 +356,9 @@ El análisis t-SNE de los embeddings de texto muestra que:
 
 - Ambos modos (True y False) mantienen una segmentación perfecta de las categorías de sabor.
 
- La activación de enable_fusion reconfigura el espacio semántico sin alterar la cohesión, manteniendo una separación impecable entre sabores.
+- La activación de enable_fusion reconfigura el espacio semántico sin alterar la cohesión, manteniendo una separación impecable entre sabores.
 
-En conjunto con los resultados del modelo de audio, se evidencia que la fusión actúa como un mecanismo de alineación modal, afectando fuertemente el dominio acústico pero preservando la estructura textual.
+- En conjunto con los resultados del modelo de audio, se evidencia que la fusión actúa como un mecanismo de alineación modal, afectando fuertemente el dominio acústico pero preservando la estructura textual.
 
 Por tanto, desde una perspectiva multimodal, enable_fusion=True resulta favorable: integra el significado lingüístico y las propiedades sonoras en un espacio latente común, sin comprometer la semántica textual. Esto es particularmente valioso para tareas de correspondencia texto-audio o análisis de alineación semántica entre modalidades.
 
