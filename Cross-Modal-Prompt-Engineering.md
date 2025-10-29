@@ -1,10 +1,10 @@
 # Vocabularios de términos culinarios
 
-### Daily Food Nutrition Dataset
+## Daily Food Nutrition Dataset
 
 Fuente: [text](url)
 
-*Ejemplo de la entrada*
+***Ejemplo de la entrada***
 
 Food_Item | Category | Meal_Type
 -- | -- | --
@@ -14,7 +14,7 @@ Chicken Breast | Meat | Breakfast
 Banana | Fruits | Snack
 Banana | Fruits | Lunch
 
-*Vocabulario generado*
+***Vocabulario generado***
 
 Este vocabulario aporta términos únicos asociados a momentos del día en que se consumen alimentos como el desayuno, almuerzo, cena, snack. También asocia estos términos a categorías que permiten establecer la naturaleza o composición del alimento como bebidas, lacteos, carnes, etc.
 
