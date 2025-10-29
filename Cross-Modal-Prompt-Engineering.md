@@ -66,5 +66,13 @@ Este vocabulario aporta parejas llave-valor donde la llave es el nombre de la re
 
 TBD
 
+# Plantillas de propmts
 
+```
+I will give you a food item name. I want you map the top 3 main produced sensations 
+based on chemical flavor profile. From there, find out the top 3 human emotional responses. 
+Finally, map each identified emotion to a temperature and texture caption.
+``` Food Item: {}```
+Respond only with a concatenate string with captions for: senstations, human responses, temperature and texture. Each caption separated by coma and each dimension separated by a pipe
+```
 
