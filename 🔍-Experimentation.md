@@ -39,7 +39,7 @@ music = synthesiser("sweet music for fine restaurents", forward_params={"do_samp
 
 ## Data: Base Prompts
 
-### Experimentación con parámetro de do_sample = False
+### Experimentación con parámetro de do_sample con TSNE
 
 #### Contexto
 
@@ -362,4 +362,6 @@ El análisis t-SNE de los embeddings de texto muestra que:
 
 Por tanto, desde una perspectiva multimodal, enable_fusion=True resulta favorable: integra el significado lingüístico y las propiedades sonoras en un espacio latente común, sin comprometer la semántica textual. Esto es particularmente valioso para tareas de correspondencia texto-audio o análisis de alineación semántica entre modalidades.
 
+### Experimentación con parámetro de do_sample = False
 
+TODO: Daniel.
