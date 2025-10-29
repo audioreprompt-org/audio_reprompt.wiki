@@ -2,7 +2,7 @@
 
 ## Daily Food Nutrition Dataset
 
-Fuente: [text](url)
+Fuente: [Kaggle](https://www.kaggle.com/datasets/adilshamim8/daily-food-and-nutrition-dataset)
 
 ***Ejemplo de la entrada***
 
