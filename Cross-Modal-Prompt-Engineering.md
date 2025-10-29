@@ -16,6 +16,9 @@ Banana | Fruits | Lunch
 
 *Vocabulario generado*
 
+Este vocabulario aporta términos únicos asociados a momentos del día en que se consumen alimentos como el desayuno, almuerzo, cena, snack. También asocia estos términos a categorías que permiten establecer la naturaleza o composición del alimento como bebidas, lacteos, carnes, etc.
+
+El vocabulario está compuesto por listas únicas de (Unique_Food_Terms) agrupadas por tipo de comida (Meal Type) y categoría (Beverages, Dairy, Meat, etc).
 
 Category | Meal_Type | Unique_Food_Terms
 -- | -- | --
