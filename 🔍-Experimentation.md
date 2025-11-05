@@ -531,7 +531,7 @@ Al aplicar técnicas de normalización más avanzadas, como ABTT, el modelo mejo
 
 El mejor resultado correspondió a la configuración default_fusion_on con ABTT3 y similitud coseno, que alcanzó el valor de hubness más bajo. Esto significa que disminuyó la aparición constante de los mismos documentos en los primeros lugares, logrando una distribución más variada y representativa en los resultados. En conjunto, este enfoque ofrece un rendimiento sólido y un comportamiento más estable para extenderlo con etapas de re-ranking o evaluación final.
 
-<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/993661ee-b0a4-437d-94ef-cfbd1d6d6f4c" />
+<img width="600" height="800" alt="image" src="https://github.com/user-attachments/assets/993661ee-b0a4-437d-94ef-cfbd1d6d6f4c" />
 
 1. ´delta_k´: Mide la diferencia promedio entre el primer resultado y el décimo más similar (top-k separation). 
 
