@@ -514,4 +514,46 @@ No, no se puede descartar la existencia de un espacio denso en los embeddings. L
 
 Además, el valor moderadamente bajo del coeficiente de silueta y la identificación de solo dos clusters óptimos sugieren que la estructura del espacio es más continua que discreta, con una distribución de embeddings concentrada en una región densa donde las transiciones semánticas son graduales. En conjunto, estas evidencias respaldan la presencia de un **subespacio denso** en la representación de los embeddings.
 
+# Experimentación de densidad de texto a texto en embeddings.
 
+## ¿Qué se hizo?
+
+- Variantes de modelo: probamos CLAP Default vs pesos espcializados, y fusion on/off.
+- Transformaciones del espacio: raw, L2 y ABTT (p=1 y p=3), donde ABTT “limpia” direcciones dominantes de los embeddings.
+- Forma de comparar: evaluamos cosine y dot (producto punto).
+- Evaluación: medimos separación entre resultados, equilibrio del espacio (coseno medio aleatorio), colapso direccional (EVR₁) y repetición de documentos (hubness).
+
+## ¿Cuáles fueron los resultados?
+
+En los resultados se observa que las configuraciones con embeddings por defecto lograron los valores más altos de separación entre consultas y documentos. Esto indica que el modelo consiguió distinguir de forma efectiva los fragmentos más relevantes en comparación con los menos relacionados, mostrando una buena capacidad de discriminación dentro del espacio de búsqueda.
+
+Al aplicar técnicas de normalización más avanzadas, como ABTT, el modelo mejoró la estabilidad de las representaciones y redujo ligeramente la dependencia de ciertos patrones repetitivos. En particular, las combinaciones con activación de fusión y normalización ABTT demostraron un mejor balance entre precisión y diversidad, evidenciando un espacio más equilibrado y menos redundante.
+
+El mejor resultado correspondió a la configuración default_fusion_on con ABTT3 y similitud coseno, que alcanzó el valor de hubness más bajo. Esto significa que disminuyó la aparición constante de los mismos documentos en los primeros lugares, logrando una distribución más variada y representativa en los resultados. En conjunto, este enfoque ofrece un rendimiento sólido y un comportamiento más estable para extenderlo con etapas de re-ranking o evaluación final.
+
+<img width="1701" height="602" alt="image" src="https://github.com/user-attachments/assets/993661ee-b0a4-437d-94ef-cfbd1d6d6f4c" />
+
+1. ´delta_k´: Mide la diferencia promedio entre el primer resultado y el décimo más similar (top-k separation). 
+
+- Cuanto mayor, mejor. Indica que el modelo distingue bien los resultados más relevantes de los menos. 
+- En la tabla, los mejores valores (~0.10–0.11) significan mejor discriminación.
+
+2. ´hubness_gini´: Mide qué tanto se repiten los mismos documentos en los top-k de distintas queries.
+
+- Cuanto menor, mejor (menos repetición).
+- Aquí casi todos están cerca de 0.98–0.99, lo que indica poca diversidad (los mismos docs aparecen mucho).
+
+3. ´cosine_mean_random_docs´: Mide la similitud promedio entre documentos aleatorios.
+
+- Cuanto más cercano a 0, mejor, porque indica un espacio isotrópico y equilibrado.
+- En los mejores casos (≈0.0015–0.0027) el espacio está bien distribuido; en malos (≈0.99) está colapsado.
+
+
+4. ´pca_evr1_docs´: Indica cuánto del espacio está concentrado en la primera componente principal (colapso direccional).
+
+- Cuanto menor, mejor (menos colapso, más variedad).
+- Los buenos están en torno a 0.05–0.09, los malos pasan de 0.11.
+
+5. ´win_score´: Cuenta cuántas métricas mejoran frente al baseline.
+
+- Un 3 indica una configuración que mejora en casi todo.
