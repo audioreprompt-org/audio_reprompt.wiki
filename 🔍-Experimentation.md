@@ -418,7 +418,7 @@ El objetivo general fue explorar si los embeddings de AudioCaps forman regiones 
 
 1. Gráfica de Distribución t-SNE de Embeddings de Descriptores Musicales (MusicCaps)
 
-<img width="700" height="150" alt="image" src="https://github.com/user-attachments/assets/6dd6bdef-dfdb-4126-8722-50e87639890f" />
+<img width="700" height="400" alt="image" src="https://github.com/user-attachments/assets/6dd6bdef-dfdb-4126-8722-50e87639890f" />
 
 El análisis de t-SNE muestra una gran nube continua, sin fronteras definidas entre regiones, lo que visualmente ya anticipa una estructura semántica difusa y distribuida.
 
@@ -465,7 +465,7 @@ El embedding de MusicCaps parece organizarse en torno a un gradiente semántico 
 
 Gráfica 
 
-<img width="700" height="150" alt="image" src="https://github.com/user-attachments/assets/de7ea763-54f9-4d5d-8dc1-af767dd90e43" />
+<img width="700" height="400" alt="image" src="https://github.com/user-attachments/assets/de7ea763-54f9-4d5d-8dc1-af767dd90e43" />
 
 El “mejor número de clusters = 2” (según Silhouette)
 
