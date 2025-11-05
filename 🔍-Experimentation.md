@@ -387,3 +387,30 @@ Por tanto, desde una perspectiva multimodal, enable_fusion=True resulta favorabl
 ### Experimentación con parámetro de do_sample = False
 
 TODO: Daniel.
+
+
+## Data: Audio Caps
+
+### Verificar la existencia del espacio denso con TSNE
+
+#### Contexto
+
+En esta actividad se trabajó exclusivamente con los embeddings de AudioCaps, un conjunto de datos que contiene descripciones textuales asociadas a fragmentos de audio. El propósito principal fue analizar la estructura latente del espacio de embeddings generado a partir de estos datos, con el fin de identificar patrones semánticos y posibles agrupamientos naturales entre las representaciones vectoriales.
+
+Para ello, se aplicaron técnicas de reducción de dimensionalidad (como t-SNE y PCA) y métodos de agrupamiento (DBSCAN y K-Means) sobre los embeddings, evaluando la coherencia y densidad del espacio a través de métricas como la distancia intra e inter-cluster, el Silhouette Score y el Davies–Bouldin Index.
+
+#### Descripción de los datos
+
+El archivo audio_caps_embeddings.csv contiene una representación vectorial (embedding) para cada descriptor musical o caption del dataset MusicCaps, que se generó empleando el modelo CLAP_Module, que fue previamente entrenado para alinear información texto-audio.
+Cada embedding representa el contenido semántico de un descriptor musical en un espacio latente multimodal.
+
+El archivo tiene las columnas:
+
+- text: el descriptor o frase musical (“emphatic drumming”).
+
+- embedding: el vector de características correspondiente (normalizado y de dimensión 512).
+
+#### Objetivo
+
+El objetivo general fue explorar si los embeddings de AudioCaps forman regiones densas y coherentes en el espacio vectorial, lo que permitiría inferir que el modelo captura relaciones semánticas consistentes entre las descripciones textuales y los sonidos que representan. 
+
