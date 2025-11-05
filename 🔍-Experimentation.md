@@ -414,3 +414,104 @@ El archivo tiene las columnas:
 
 El objetivo general fue explorar si los embeddings de AudioCaps forman regiones densas y coherentes en el espacio vectorial, lo que permitiría inferir que el modelo captura relaciones semánticas consistentes entre las descripciones textuales y los sonidos que representan. 
 
+#### Resultados
+
+1. Gráfica de Distribución t-SNE de Embeddings de Descriptores Musicales (MusicCaps)
+
+<img width="700" height="150" alt="image" src="https://github.com/user-attachments/assets/6dd6bdef-dfdb-4126-8722-50e87639890f" />
+
+El análisis de t-SNE muestra una gran nube continua, sin fronteras definidas entre regiones, lo que visualmente ya anticipa una estructura semántica difusa y distribuida.
+
+Esto es característico de modelos contrastive multimodales (como CLAP o AudioCLIP), en los cuales los conceptos musicales no se organizan en categorías discretas, sino en un continuum semántico de similitud perceptual.
+
+
+2. Encontrar el número de clusters "indicado"
+
+- Silhouette
+
+<img width="687" height="499" alt="image" src="https://github.com/user-attachments/assets/c700ac76-580f-4bd5-8985-cf732e72d954" />
+
+El pico visual en la curva de silueta muestra el punto 4 como una buena estructura de clusters.
+
+- DBScan
+
+Indica un total de 32 clusters
+
+- KMeans
+
+Indica un total de 2 clusters.
+
+Análisis
+
+##### DBSCAN
+
+- Detecta 32 clusters, pero con Davies–Bouldin Index alto (3.35) y Silhouette muy bajo (0.0675).
+
+- Esto indica microestructuras densas locales (pequeños grupos de descriptores muy similares), pero sin coherencia global ni separaciones amplias.
+
+- DBSCAN, al ser sensible a densidades, revela islas locales, pero estas no corresponden a categorías semánticas estables, sino a zonas de alta densidad dentro de un espacio esencialmente continuo.
+
+##### Silhouette Method vs Silhouette Method con KMeans
+
+El máximo valor de silueta (≈ 0.11) se da para k = 4, aunque el mejor puntaje global se ubica en k = 2 (0.1163).
+
+Estos valores son bajos pero positivos, lo que implica:
+
+- Cierta coherencia local (los puntos dentro de un grupo son algo similares entre sí),
+
+- Pero superposición significativa entre clusters (espacio continuo y suavemente transicionado).
+
+El embedding de MusicCaps parece organizarse en torno a un gradiente semántico principal, más que a clusters discretos.
+
+Gráfica 
+
+<img width="700" height="150" alt="image" src="https://github.com/user-attachments/assets/de7ea763-54f9-4d5d-8dc1-af767dd90e43" />
+
+El “mejor número de clusters = 2” (según Silhouette)
+
+Esto no significa que existan dos categorías semánticas reales, sino que el modelo encuentra una única partición global débilmente separable.
+
+- El valor de Silhouette ≈ 0.11 sugiere ligera estructura binaria, pero muy difusa.
+
+- Posiblemente una división entre descriptores de alta energía (instrumentales, dinámicos) vs baja energía (suaves, ambientales), o algún otro eje latente dominante.
+
+
+3. Métricas para evaluar la calidad del espacio de embeddings
+
+**Distancias intra/inter-cluster**
+
+El espacio es continuo y denso, no discreto
+
+El hecho de que:
+
+- La distancia inter-cluster (0.0147) sea menor que la intra-cluster (0.0232)
+
+- Y que la relación inter/intra < 1 (0.633)
+
+Indica que los clusters se solapan fuertemente.
+
+No hay fronteras netas, sino una nube semántica continua, donde los embeddings de distintos tipos de descriptores o sonidos transicionan suavemente entre sí.
+
+Los valores intra-cluster por cluster son muy similares (≈ 0.022–0.025),
+lo que significa que los grupos identificados tienen distribuciones de densidad equivalentes, sin un cluster “ruidoso” o dominante.
+
+
+#### Desempeño enable_fusion = False
+
+El embedding de MusicCaps (sin fusión) refleja un espacio semántico denso, continuo y no categórico, donde:
+
+- No hay clases discretas o separaciones claras.
+
+- La estructura refleja gradientes semánticos, más que fronteras de clasificación.
+
+- Los descriptores están organizados de forma auto-consistente y contextual, ideal para tareas de búsqueda semántica, recuperación y alineación texto-audio,
+pero no para clasificación supervisada o clustering rígido.
+
+
+#### ¿Se puede descartar que hay un espacio denso en los embeddings?
+
+No, no se puede descartar la existencia de un espacio denso en los embeddings. Los resultados obtenidos en particular, la baja separación entre clusters (distancia inter-cluster media de 0.0147 frente a una intra-cluster de 0.0232) y la relación inter/intra menor que uno (0.633) indican que los puntos del espacio latente se encuentran fuertemente solapados, sin fronteras claras entre grupos. 
+
+Además, el valor moderadamente bajo del coeficiente de silueta y la identificación de solo dos clusters óptimos sugieren que la estructura del espacio es más continua que discreta, con una distribución de embeddings concentrada en una región densa donde las transiciones semánticas son graduales. En conjunto, estas evidencias respaldan la presencia de un **subespacio denso** en la representación de los embeddings.
+
+
