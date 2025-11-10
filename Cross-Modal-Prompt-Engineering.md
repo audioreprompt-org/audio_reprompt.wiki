@@ -42,26 +42,61 @@ Este conjunto de datos fue preparada a partir de las siguientes fuentes de datos
 ## Base
 
 ```
-I will give you a food item name. I want you map the top 3 main produced sensations 
-based on chemical flavor profile. From there, find out the top 3 human emotional responses. 
-Finally, map each identified emotion to a temperature and texture caption.
-``` Food Item: {}```
-Respond only with a concatenate string with captions for: senstations, human responses, temperature and texture. Each caption separated by coma and each dimension separated by a pipe
+This is a survey on associations between sensations, emotions, and tastes. I would like to inquire about the sensations the {food_item} produces in you by answering the following questions:
+
+1.  Chemical flavor profile: What are the top 3 terms that better describe the sensations related to the {food_item} chemical profile?
+2. Human responses: What are the top 3 terms that better describe the physiological effects related to eating {food_item}?
+3. Temperature:  Among the following temperature terms (hot, warm, cold, iced), which term do you think goes best with {food_item}?
+4. Texture: What are the top 3 terms that better describe the texture of {food_item}?
+5. Emotions: Among the following emotions (anger, disgust, fear, happiness, sadness, and surprise), which emotion do you think goes best with {food_item}?
+6. Color: Among the following colors (black, blue, brown, green, gray, orange, pink, purple, red,  white, yellow), which color do you think goes best with {food_item}?
+7. Taste: Among the following basic tastes (sweet, bitter, salty, sour), which taste do you think goes best with {food_item}?
+
+For each question, please provide up to 3 terms.
+
+Reduce your answers to single terms in a coma-separated list, and format your response as follows: `Chemical flavor profile` | `Human responses` | `Temperature` | `Texture` | `Emotions` | `Color` | `Taste`
 ```
 
 ## Variación 1
 
 ```
-I will give you a food item name, compounded by Category, Meal Type, and Unique Food Terms. I want you to map the top 3 main produced sensations based on the chemical flavor profile. From there, find out the top 3 human emotional responses. Finally, map each identified emotion to a temperature and texture caption.
-``` Food Item: {}```
-Respond only with a concatenate string with captions for: senstations, human responses, temperature and texture. Each caption separated by coma and each dimension separated by a pipe
+Survey on associations between sensations, emotions, and tastes of `{food_item}`. Answer briefly:
+
+1. Chemical flavor profile - top 3 sensation terms  
+2. Human responses - top 3 physiological effects  
+3. Temperature - choose: hot, warm, cold, iced  
+4. Texture - top 3 texture terms  
+5. Emotions - choose: anger, disgust, fear, happiness, sadness, surprise  
+6. Color - choose: black, blue, brown, green, gray, orange, pink, purple, red, white, yellow  
+7. Taste - choose: sweet, bitter, salty, sour  
+
+Respond with single terms, comma-separated, formatted as:  
+`Chemical flavor profile` | `Human responses` | `Temperature` | `Texture` | `Emotions` | `Color` | `Taste`
 ```
 
-### Etiquetas generadas
+## Variación 2
 
-Las siguientes etiquetas fueron generadas reemplazando la variable `{}` con los términos del vocabulario [Daily Food Nutrition Dataset](#vocabulario-daily-food-nutrition).  Por ejemplo:
+```
+Survey on associations between sensations, emotions, and tastes of `{food_item}`. Answer briefly:
 
-``` Food Item: Beverages | Breakfast |[Water, Green Tea, Milkshake, Coffee, Orange Juice]``` 
+        1. Chemical flavor profile - top 3 sensation terms
+        2. Human responses - top 3 physiological effects
+        3. Temperature - choose: hot, warm, cold, iced
+        4. Texture - top 3 texture terms
+        5. Emotions - choose: anger, disgust, fear, happiness, sadness, surprise
+        6. Color - choose: black, blue, brown, green, gray, orange, pink, purple, red, white, yellow
+        7. Taste - choose: sweet, bitter, salty, sour
+
+        Respond with single terms, comma-separated, formatted as:
+        Chemical flavor profile|Human responses|Temperature|Texture|Emotions|Color|Taste
+        In case the `food_item` is not a food returns only `No Label`. If any dimension cannot answered, use the label `No Label`
+```
+
+### Ejemplo de formato de respuesta:
+
+```
+rich, creamy, sweet | indulgence, satisfaction | warm | smooth, velvety | happiness | brown | sweet
+```
 
 # ANOVA
 
