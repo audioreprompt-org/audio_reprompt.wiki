@@ -215,7 +215,7 @@ Los resultados de la ANOVA por variable se pueden apreciar en la siguiente tabla
 | **Taste**          | F = 98.14 | 2.55e-22 | 0.0336 (pequeño) | F = 7.50 | 1.80e-55 | 0.1744 (grande) | F = 6.26 | 4.87e-44 | 0.1455 (grande) | Efectos significativos y grandes en todas las fuentes |
 
 En general, se evidencia que:
-- El modelo generativo tiene un efecto significativo en las respuestas de **temperature, texture, color y taste**, aunque ese efecto efecto es pequeño, dado que el $\eta<0.04.
+- El modelo generativo tiene un efecto significativo en las respuestas de **temperature, texture, color y taste**, aunque ese efecto efecto es pequeño, dado que el $\eta$<0.04.
 - El tipo de alimento muestra un efecto relevante principalmente en las respuestas de **human_responses, color y taste** con efectos medianos a grandes.
 - Las interacciones entre modelo y alimento fueron significativas en la mayoría de respuestas a excepción de sensations, indicando que las respuestas del de los modelos dependen del tipo de alimento.
 - Los mayores tamaños de efecto se observaron en taste, lo que indica que la respuesta gustativa es la más sensible para diferenciar el estiloo generativo de los modelos.
