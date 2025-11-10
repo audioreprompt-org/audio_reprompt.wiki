@@ -204,7 +204,7 @@ Con 7 dimensiones y 3 efectos por dimensión (21 pruebas estadísticas):
 Los resultados de la ANOVA por variable se pueden apreciar en la siguiente tabla:
 
 
-| Dimensión        | Efecto Principal (Model) | p (Model) | η² (Model) | Efecto Principal (Food) | p (Food) | η² (Food) | Interacción Model×Food | p (Interacción) | η² (Interacción) | Interpretación General |
+| Dimensión | Efecto Principal (Model) | p (Model) | η² (Model) | Efecto Principal (Food) | p (Food) | η² (Food) | Interacción Model×Food | p Interacción) | η² (Interacción) | Interpretación General |
 |------------------|---------------------------|------------|-------------|--------------------------|------------|-------------|-------------------------|-------------------|---------------------|
 | **Sensations**     | F = 4.15  | 0.0419 | 0.0019 (pequeño) | F = 0.22  | 1.0000 | 0.0069 (pequeño) | F = 1.30  | 0.0548 | 0.0406 (pequeño) | Efecto pequeño del modelo; sin efecto del alimento |
 | **Human Responses**| F = 1.08  | 0.2982 | 0.0006 (pequeño) | F = 1.60  | 0.0017 | 0.0636 (mediano) | F = 3.29  | 1.34e-16 | 0.1307 (mediano) | Efecto del alimento y de la interacción |
