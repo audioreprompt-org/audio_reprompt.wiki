@@ -161,11 +161,13 @@ Dado que las dimensiones son textuales (ej: "rich_creamy_aromatic"), se extrajer
 ### 4. Efectos Analizados
 
 #### A. Efecto Principal del Modelo
-- **Hipótesis nula (H₀)**: No hay diferencia entre modelos
-- **Interpretación**: ¿Los modelos generan respuestas con diferente número de términos?
+- **Hipótesis nula (H_0)**: M_1=M_2
+- **Hipótesis alterna (H_1)**: $ M1 \neq M_2$
+- **Interpretación**: Las respuestas de los modelos son significativamente diferentes con respecto al número de términos
 
 #### B. Efecto Principal del Alimento
-- **Hipótesis nula (H₀)**: No hay diferencia entre alimentos
+- **Hipótesis nula (H₀)**: $A_i = A_j,\ \forall\, i, j \text{ con } i \ne j$
+- **Hipótesis alterna (H_1)**: $\exists\, i, j \text{ con } a_i \ne a_j$
 - **Interpretación**: ¿Diferentes alimentos producen respuestas de diferente complejidad?
 
 #### C. Efecto de Interacción
