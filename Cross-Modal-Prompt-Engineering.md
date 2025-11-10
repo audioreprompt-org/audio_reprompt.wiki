@@ -102,7 +102,7 @@ Las siguientes etiquetas fueron generadas reemplazando la variable `{}` con los 
 
 ---
 
-## 🔬 Estrategia Metodológica
+## Estrategia Metodológica
 
 ### 1. Diseño Experimental
 
