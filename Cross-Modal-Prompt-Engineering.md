@@ -167,9 +167,8 @@ Dado que las dimensiones son textuales (ej: "rich_creamy_aromatic"), se extrajer
 
 #### B. Efecto Principal del Alimento
 - **Hipótesis nula ($H_0$)**: $A_i = A_j,\ \forall\, i, j \text{ con } i \ne j$
-- **Hipótesis alterna ($H_1$)**: $\exists\, i, j \text{ con } a_i \ne a_j$
-- **Interpretación**: Los alimentos tienen un impacto significativo sobre la respuesta generada
-
+- **Hipótesis alterna ($H_1$)**: $\exists\, i, j \text{ con } A_i \ne A_j$
+- **Interpretación**: Al menos un alimento produce una respuesta significativamente diferente en las variables analizadas, lo que indica que el tipo de alimento tiene un efecto significativo sobre la respuesta generada
 #### C. Efecto de Interacción
 - **Hipótesis nula (H₀)**: No hay interacción modelo × alimento
 - **Interpretación**: ¿El comportamiento del modelo depende del tipo de alimento?
@@ -200,4 +199,39 @@ Con 7 dimensiones y 3 efectos por dimensión (21 pruebas estadísticas):
 - **Nivel de significancia ajustado**: α = 0.05 / 21 ≈ 0.0024 (corrección de Bonferroni)
 - **Enfoque práctico**: Reportar tanto significancia nominal (p < 0.05) como ajustada
 
-Resultados:
+### 8. Resultados:
+
+Los resultados de la ANOVA por variable se pueden apreciar en la siguiente tabla:
+| Dimensión        | Efecto Principal (Model) | p (Model) | η² (Model) | Efecto Principal (Food) | p (Food) | η² (Food) | Interacción Model×Food | p (Interacción) | η² (Interacción) | Interpretación General |
+|------------------|---------------------------|------------|-------------|--------------------------|------------|-------------|-------------------------|-------------------|---------------------|
+| **Sensations**     | F = 4.15  | 0.0419 | 0.0019 (pequeño) | F = 0.22  | 1.0000 | 0.0069 (pequeño) | F = 1.30  | 0.0548 | 0.0406 (pequeño) | Efecto pequeño del modelo; sin efecto del alimento |
+| **Human Responses**| F = 1.08  | 0.2982 | 0.0006 (pequeño) | F = 1.60  | 0.0017 | 0.0636 (mediano) | F = 3.29  | 1.34e-16 | 0.1307 (mediano) | Efecto del alimento y de la interacción |
+| **Temperature**    | F = 23.46 | 1.43e-06 | 0.0114 (pequeño) | F = 0.08 | 1.0000 | 0.0025 (pequeño) | F = 3.88 | 7.50e-22 | 0.1283 (mediano) | Efecto del modelo y de la interacción |
+| **Texture**        | F = 17.33 | 3.36e-05 | 0.0085 (pequeño) | F = 0.62 | 0.9933 | 0.0208 (pequeño) | F = 3.53 | 1.06e-18 | 0.1183 (mediano) | Efecto del modelo y de la interacción |
+| **Emotions**       | F = 0.31  | 0.5808 | 0.0002 (pequeño) | F = 0.01 | 1.0000 | 0.0004 (pequeño) | F = 1.87 | 3.59e-05 | 0.0890 (mediano) | Sin efecto principal; interacción moderada |
+| **Color**          | F = 12.17 | 5.04e-04 | 0.0061 (pequeño) | F = 3.34 | 5.61e-17 | 0.1143 (mediano) | F = 3.44 | 6.12e-18 | 0.1180 (mediano) | Efectos significativos de alimento e interacción |
+| **Taste**          | F = 98.14 | 2.55e-22 | 0.0336 (pequeño) | F = 7.50 | 1.80e-55 | 0.1744 (grande) | F = 6.26 | 4.87e-44 | 0.1455 (grande) | Efectos significativos y grandes en todas las fuentes |
+
+En general, se evidencia que:
+- El modelo generativo tiene un efecto significativo en las respuestas de **temperature, texture, color y taste**, aunque ese efecto efecto es pequeño, dado que el $\eta<0.04.
+- El tipo de alimento muestra un efecto relevante principalmente en las respuestas de **human_responses, color y taste** con efectos medianos a grandes.
+- Las interacciones entre modelo y alimento fueron significativas en la mayoría de respuestas a excepción de sensations, indicando que las respuestas del de los modelos dependen del tipo de alimento.
+- Los mayores tamaños de efecto se observaron en taste, lo que indica que la respuesta gustativa es la más sensible para diferenciar el estiloo generativo de los modelos.
+
+### 9. Análisis Adicionales:
+
+Adicional al ANOVA, se realizaron análisis visuales sobre las respuestas de los modelos:
+
+**Nube de palabras:**
+<img width="966" height="253" alt="image" src="https://github.com/user-attachments/assets/889afefa-518a-471c-abdd-2c616f63cf26" />
+
+Tambien se realizó un análisis de coherencia semántica entre los términos dentro de una respuesta y sobre la consistencia la cual mide la estabilidad de las respuestas del modelo frente a diferentes entradas del mismo alimento. 
+El serultado se puede apreciar en la siguiente imagen:
+<img width="581" height="384" alt="image" src="https://github.com/user-attachments/assets/39a7ce22-c939-4d28-8740-0f1a9d226a30" />
+
+De lo cual tenemos que:
+- Ambos modelos tienen valores bajos ($<0.03$), lo cual indica que las respuestas son diversas o semánticamente dispersas, algo esperable en modelos generativos.
+- El modelo GPT5 nano muestra un aumento leve ($+0.0048$) lo que sugiere mayor cohesión semántica en sus respuestas.
+- El modelo GPT4 logra una consistencia más alta (0.53 vs 0.44) lo cual indica que sus respuestas son más uniformes.
+- El modelo GPT5, aunque es levemente más coherente, presenta mayor variabilidad, ya que sus descriptores fluctúan más entre alimentos,
+
