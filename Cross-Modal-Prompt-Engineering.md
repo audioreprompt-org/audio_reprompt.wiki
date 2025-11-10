@@ -161,14 +161,14 @@ Dado que las dimensiones son textuales (ej: "rich_creamy_aromatic"), se extrajer
 ### 4. Efectos Analizados
 
 #### A. Efecto Principal del Modelo
-- **Hipótesis nula (H_0)**: M_1=M_2
-- **Hipótesis alterna (H_1)**: $ M1 \neq M_2$
+- **Hipótesis nula ($H_0$)**: $M_1=M_2$
+- **Hipótesis alterna ($H_1$)**: $M1 \neq M_2$
 - **Interpretación**: Las respuestas de los modelos son significativamente diferentes con respecto al número de términos
 
 #### B. Efecto Principal del Alimento
-- **Hipótesis nula (H₀)**: $A_i = A_j,\ \forall\, i, j \text{ con } i \ne j$
-- **Hipótesis alterna (H_1)**: $\exists\, i, j \text{ con } a_i \ne a_j$
-- **Interpretación**: ¿Diferentes alimentos producen respuestas de diferente complejidad?
+- **Hipótesis nula ($H_0$)**: $A_i = A_j,\ \forall\, i, j \text{ con } i \ne j$
+- **Hipótesis alterna ($H_1$)**: $\exists\, i, j \text{ con } a_i \ne a_j$
+- **Interpretación**: Los alimentos tienen un impacto significativo sobre la respuesta generada
 
 #### C. Efecto de Interacción
 - **Hipótesis nula (H₀)**: No hay interacción modelo × alimento
@@ -182,7 +182,7 @@ Para cada análisis se verificaron:
 2. **Homogeneidad de varianzas**: Test de Levene
 3. **Independencia**: Garantizada por el diseño experimental
 
-**Nota**: El ANOVA es robusto ante violaciones moderadas de normalidad, especialmente con muestras grandes.
+**Nota**: El ANOVA es robusto ante violaciones moderadas de normalidad, especialmente con muestras grandes. En este caso tenemos una muestra de 1400 resultados.
 
 ### 6. Tamaño del Efecto (Effect Size)
 
@@ -199,3 +199,5 @@ Se calculó **Eta-cuadrado (η²)** para medir la magnitud práctica de las dife
 Con 7 dimensiones y 3 efectos por dimensión (21 pruebas estadísticas):
 - **Nivel de significancia ajustado**: α = 0.05 / 21 ≈ 0.0024 (corrección de Bonferroni)
 - **Enfoque práctico**: Reportar tanto significancia nominal (p < 0.05) como ajustada
+
+Resultados:
