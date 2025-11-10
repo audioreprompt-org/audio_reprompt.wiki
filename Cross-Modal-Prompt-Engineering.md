@@ -92,88 +92,108 @@ Las siguientes etiquetas fueron generadas reemplazando la variable `{}` con los 
 
 ``` Food Item: Beverages | Breakfast |[Water, Green Tea, Milkshake, Coffee, Orange Juice]``` 
 
-Se usó el modelo GPT-5
+# ANOVA
 
-1. **Beverages, Breakfast**  
-Clean-refreshing, Bitter-earthy, Sweet-citrusy | Calm-focus, Comfort-nostalgia, Energized-optimism | Cool-crisp, Warm-creamy, Bright-smooth  
+### Objetivos del Análisis
 
-2. **Beverages, Dinner**  
-Sweet-citrusy, Bitter-roasted, Creamy-sweet | Relaxed-content, Reflective-warmth, Invigorated-alert | Cool-bright, Warm-bold, Smooth-rich  
+1. **Evaluar diferencias entre modelos**: Determinar si los modelos generan respuestas significativamente diferentes
+2. **Analizar variabilidad por alimento**: Identificar si diferentes alimentos producen respuestas distintas
+3. **Detectar interacciones**: Descubrir si el comportamiento del modelo varía según el tipo de alimento
 
-3. **Beverages, Lunch**  
-Creamy-sweet, Bitter-earthy, Refreshing-light | Comfort-indulgence, Focused-calm, Uplifted-fresh | Smooth-cool, Warm-balanced, Crisp-light  
+---
 
-4. **Beverages, Snack**  
-Sweet-citrusy, Clean-refreshing, Bitter-earthy | Cheerful-energized, Calm-focus, Comfort-nostalgia | Bright-smooth, Cool-crisp, Warm-creamy  
+## 🔬 Estrategia Metodológica
 
-5. **Dairy, Breakfast**  
-Savory-rich, Creamy-mild, Tangy-fresh | Comforting-homely, Nurtured-calm, Cheerful-light | Warm-soft, Smooth-creamy, Cool-bright  
+### 1. Diseño Experimental
 
-6. **Dairy, Dinner**  
-Tangy-fresh, Creamy-mild, Buttery-rich | Relaxed-soothed, Comfort-nostalgia, Content-warm | Cool-smooth, Warm-soft, Rich-silky  
+#### Dataset Analizado
+- **Total de muestras**: 1,399 observaciones
+- **Modelos comparados**: 2
+  - `gpt-4o-mini-2024-07-18`
+  - `gpt-5-nano-2025-08-07`
+- **Items de comida**: 70 alimentos únicos
+- **Muestras por alimento**: ~10 por modelo (~20 total)
+- **Dimensiones semánticas**: 7
+  - `sensations` (sensaciones químicas)
+  - `human_responses` (respuestas fisiológicas)
+  - `temperature` (temperatura asociada)
+  - `texture` (características de textura)
+  - `emotions` (emociones evocadas)
+  - `color` (color asociado)
+  - `taste` (sabor básico)
 
-7. **Dairy, Lunch**  
-Savory-rich, Buttery-smooth, Creamy-mild | Comforting-homely, Relaxed-content, Cheerful-light | Warm-soft, Silky-rich, Smooth-creamy  
+### 2. Tipo de ANOVA: Dos Vías (Two-Way ANOVA)
 
-8. **Dairy, Snack**  
-Tangy-fresh, Buttery-rich, Savory-creamy | Cheerful-light, Comfort-nostalgia, Relaxed-soothed | Cool-bright, Warm-soft, Smooth-creamy  
+#### Justificación
+Se eligió ANOVA de dos vías porque tenemos:
+- **Dos factores independientes**:
+  1. **Factor A**: `model_used` (2 niveles)
+  2. **Factor B**: `food_item` (70 niveles)
+- **Una variable dependiente**: Métricas numéricas extraídas de cada dimensión
 
-9. **Fruits, Breakfast**  
-Crisp-sweet, Juicy-fresh, Tangy-bright | Energized-optimism, Cheerful-joy, Refreshed-light | Cool-crisp, Bright-smooth, Juicy-fresh  
+#### Modelo Estadístico
 
-10. **Fruits, Dinner**  
-Sweet-juicy, Tangy-bright, Crisp-fresh | Relaxed-content, Cheerful-joy, Light-uplifted | Smooth-bright, Cool-fresh, Crisp-light  
+```
+Y_ijk = μ + α_i + β_j + (αβ)_ij + ε_ijk
 
-11. **Fruits, Lunch**  
-Crisp-sweet, Creamy-soft, Tangy-bright | Comfort-indulgence, Cheerful-joy, Energized-light | Cool-crisp, Smooth-soft, Bright-fresh  
+Donde:
+- Y_ijk = variable dependiente (métrica numérica)
+- μ = media global
+- α_i = efecto del modelo i
+- β_j = efecto del food_item j
+- (αβ)_ij = interacción modelo × food_item
+- ε_ijk = error aleatorio
+```
 
-12. **Fruits, Snack**  
-Creamy-soft, Tangy-bright, Crisp-sweet | Cheerful-joy, Energized-light, Comfort-indulgence | Smooth-soft, Bright-fresh, Cool-crisp  
+### 3. Transformación de Datos: Texto → Numérico
 
-13. **Grains, Breakfast**  
-Nutty-earthy, Warm-hearty, Mild-sweet | Comfort-grounded, Energized-steadfast, Calm-focus | Warm-soft, Hearty-chewy, Smooth-light  
+Dado que las dimensiones son textuales (ej: "rich_creamy_aromatic"), se extrajeron las siguientes métricas cuantitativas:
 
-14. **Grains, Dinner**  
-Nutty-earthy, Chewy-hearty, Mild-sweet | Relaxed-content, Comfort-grounded, Steady-calm | Warm-soft, Hearty-rich, Smooth-light  
+| Métrica | Descripción | Interpretación |
+|---------|-------------|----------------|
+| **term_count** | Número de términos separados por underscore | Mayor = respuesta más detallada |
+| **avg_term_length** | Longitud promedio de los términos | Mayor = términos más complejos |
+| **unique_term_ratio** | Ratio de términos únicos / total | Mayor = mayor diversidad léxica |
+| **total_char_length** | Longitud total de la cadena | Mayor = respuesta más extensa |
 
-15. **Grains, Lunch**  
-Nutty-earthy, Mild-sweet, Hearty-soft | Comfort-grounded, Energized-steadfast, Relaxed-content | Warm-soft, Smooth-light, Hearty-chewy  
+**Análisis principal**: Se utilizó `term_count` como variable dependiente primaria.
 
-16. **Grains, Snack**  
-Nutty-earthy, Chewy-soft, Mild-sweet | Calm-focus, Comfort-grounded, Relaxed-content | Warm-soft, Hearty-light, Smooth-balanced  
+### 4. Efectos Analizados
 
-17. **Meat, Breakfast**  
-Savory-umami, Rich-protein, Smoky-warm | Energized-strong, Comfort-grounded, Satisfied-bold | Warm-hearty, Juicy-rich, Firm-savory  
+#### A. Efecto Principal del Modelo
+- **Hipótesis nula (H₀)**: No hay diferencia entre modelos
+- **Interpretación**: ¿Los modelos generan respuestas con diferente número de términos?
 
-18. **Meat, Dinner**  
-Rich-umami, Savory-juicy, Smoky-bold | Relaxed-satisfied, Comfort-grounded, Strong-energized | Warm-hearty, Juicy-rich, Bold-firm  
+#### B. Efecto Principal del Alimento
+- **Hipótesis nula (H₀)**: No hay diferencia entre alimentos
+- **Interpretación**: ¿Diferentes alimentos producen respuestas de diferente complejidad?
 
-19. **Meat, Lunch**  
-Savory-umami, Rich-protein, Smoky-warm | Comfort-grounded, Energized-strong, Satisfied-bold | Warm-hearty, Juicy-rich, Firm-savory  
+#### C. Efecto de Interacción
+- **Hipótesis nula (H₀)**: No hay interacción modelo × alimento
+- **Interpretación**: ¿El comportamiento del modelo depende del tipo de alimento?
 
-20. **Meat, Snack**  
-Rich-umami, Smoky-bold, Savory-juicy | Bold-satisfied, Comfort-grounded, Energized-strong | Warm-hearty, Juicy-rich, Firm-savory  
+### 5. Verificación de Supuestos
 
-21. **Snacks, Breakfast**  
-Crunchy-nutty, Sweet-indulgent, Salty-savory | Cheerful-joy, Comfort-indulgence, Energized-playful | Crisp-light, Smooth-rich, Crunchy-bold  
+Para cada análisis se verificaron:
 
-22. **Snacks, Dinner**  
-Crunchy-nutty, Salty-savory, Sweet-indulgent | Relaxed-playful, Comfort-indulgence, Cheerful-joy | Crisp-light, Bold-crunchy, Smooth-rich  
+1. **Normalidad**: Test de Shapiro-Wilk por grupo
+2. **Homogeneidad de varianzas**: Test de Levene
+3. **Independencia**: Garantizada por el diseño experimental
 
-23. **Snacks, Lunch**  
-Sweet-indulgent, Crunchy-nutty, Salty-savory | Cheerful-joy, Comfort-indulgence, Energized-playful | Smooth-rich, Crisp-light, Bold-crunchy  
+**Nota**: El ANOVA es robusto ante violaciones moderadas de normalidad, especialmente con muestras grandes.
 
-24. **Snacks, Snack**  
-Sweet-indulgent, Crunchy-nutty, Salty-savory | Cheerful-joy, Comfort-indulgence, Playful-light | Smooth-rich, Crisp-light, Bold-crunchy  
+### 6. Tamaño del Efecto (Effect Size)
 
-25. **Vegetables, Breakfast**  
-Green-earthy, Fresh-crisp, Sweet-mild | Energized-light, Calm-focus, Cheerful-fresh | Cool-crisp, Bright-fresh, Smooth-light  
+Se calculó **Eta-cuadrado (η²)** para medir la magnitud práctica de las diferencias:
 
-26. **Vegetables, Dinner**  
-Sweet-earthy, Juicy-fresh, Mild-savory | Relaxed-content, Comfort-grounded, Cheerful-light | Warm-soft, Bright-fresh, Smooth-light  
+- **η² < 0.06**: Efecto pequeño
+- **0.06 ≤ η² < 0.14**: Efecto mediano
+- **η² ≥ 0.14**: Efecto grande
 
-27. **Vegetables, Lunch**  
-Green-earthy, Hearty-soft, Sweet-mild | Comfort-grounded, Energized-light, Calm-focus | Warm-soft, Cool-crisp, Smooth-light  
+> **Importancia**: Un efecto estadísticamente significativo (p < 0.05) puede no ser prácticamente relevante si η² es pequeño.
 
-28. **Vegetables, Snack**  
-Sweet-earthy, Hearty-soft, Fresh-crisp | Cheerful-light, Comfort-grounded, Energized-fresh | Warm-soft, Cool-crisp, Bright-fresh  
+### 7. Corrección por Comparaciones Múltiples
+
+Con 7 dimensiones y 3 efectos por dimensión (21 pruebas estadísticas):
+- **Nivel de significancia ajustado**: α = 0.05 / 21 ≈ 0.0024 (corrección de Bonferroni)
+- **Enfoque práctico**: Reportar tanto significancia nominal (p < 0.05) como ajustada
