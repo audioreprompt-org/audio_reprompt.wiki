@@ -20,7 +20,24 @@ Este conjunto de datos fue preparada a partir de las siguientes fuentes de datos
 |Vocabulario Daily Food Nutrition|[Kaggle](https://www.kaggle.com/datasets/utsavdey1410/food-nutrition-dataset/data)|
 |Food.com - Recipes and Reviews Dataset|[Kaggle](https://www.kaggle.com/datasets/irkaal/foodcom-recipes-and-reviews)|
 
-# Plantillas de propmts
+
+# Metodología
+
+## Fase 1: Construcción de prompt
+
+- Definir variaciones de __prompts__ que pidan descripciones semánticas de alimentos `food_item` que contengan correspondencias crosmodales de experiencias sensoriales.
+- Generar 10 muestras sintéticas a partir de los __prompts__ diseñados para un sub conjunto de `food_item` usando __ChatGPT-4o__.
+- Evaluar que las respuestas generadas contengan correspondencias cross modales entre sensaciones físicas y cognitivas a través de validación de expertos.
+- Evaluar la consistencia y coherencia del __prompt__ entre las muestras sintéticas para un mismo item mediante ANOVA.
+- Elegir el propmpt que mejor se ajuste a las expectativas de formato, criterio de expertos y consistencia.
+
+> Nota:  Se parte del suspuesto que los LLMs inherentemente capturan interelaciones sesoriales complejas (como aquellas entre sabores, formas, colores, emociones) debido a que han sido expuestos datos lingüísticos, reflejando potencialmente las sutilezas emocionales y perceptuales de las correspondencias crosmodales a través de sus salidas generadas (Prickett et al., 2024, [doi.org/10.1017/langcog.2024.19](https://doi.org/10.1017/langcog.2024.19)).
+
+## Fase 2: Elección del modelo generativo
+
+- Generar muestras sintéticas para la totalidad `food_item` del [vocabulario de términos](https://github.com/audioreprompt-org/audio_reprompt/wiki/Cross-Modal-Prompt-Engineering#vocabularios-de-t%C3%A9rminos-culinarios) usando los modelos Chat-GPT4o y Chat-GPT5-nano.
+- Evaluar la consistencia y coherencia de las respuestas generadas para cada `food_item` y cada modelo mediante ANOVA.
+
 
 ## Base
 
