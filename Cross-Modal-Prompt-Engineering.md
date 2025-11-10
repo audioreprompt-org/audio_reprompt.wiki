@@ -203,17 +203,23 @@ Con 7 dimensiones y 3 efectos por dimensión (21 pruebas estadísticas):
 
 Los resultados de la ANOVA por variable se pueden apreciar en la siguiente tabla:
 
-
 | Dimensión | Efecto Principal (Model) | $p$ (Model) | $\eta^2$ (Model) | Efecto Principal (Food) | $p$ (Food) | $\eta^2$ (Food) | Interacción Model $\times$ Food | $p$ (Interacción) | $\eta^2$ (Interacción) | Interpretación General |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Sensations** | F = 4.15 | 0.0419 | 0.0019 (pequeño) | F = 0.22 | 1.0000 | 0.0069 (pequeño) | F = 1.30 | 0.0548 | 0.0406 (pequeño) | Efecto pequeño del modelo; sin efecto del alimento |
-| **Human Responses** | F = 1.08 | 0.2982 | 0.0006 (pequeño) | F = 1.60 | 0.0017 | 0.0636 (mediano) | F = 3.29 | 1.34e-16 | 0.1307 (mediano) | Efecto del alimento y de la interacción |
-| **Temperature** | F = 23.46 | 1.43e-06 | 0.0114 (pequeño) | F = 0.08 | 1.0000 | 0.0025 (pequeño) | F = 3.88 | 7.50e-22 | 0.1283 (mediano) | Efecto del modelo y de la interacción |
-| **Texture** | F = 17.33 | 3.36e-05 | 0.0085 (pequeño) | F = 0.62 | 0.9933 | 0.0208 (pequeño) | F = 3.53 | 1.06e-18 | 0.1183 (mediano) | Efecto del modelo y de la interacción |
-| **Emotions** | F = 0.31 | 0.5808 | 0.0002 (pequeño) | F = 0.01 | 1.0000 | 0.0004 (pequeño) | F = 1.87 | 3.59e-05 | 0.0890 (mediano) | Sin efecto principal; interacción moderada |
-| **Color** | F = 12.17 | 5.04e-04 | 0.0061 (pequeño) | F = 3.34 | 5.61e-17 | 0.1143 (mediano) | F = 3.44 | 6.12e-18 | 0.1180 (mediano) | Efectos significativos de alimento e interacción |
-| **Taste** | F = 98.14 | 2.55e-22 | 0.0336 (pequeño) | F = 7.50 | 1.80e-55 | 0.1744 (grande) | F = 6.26 | 4.87e-44 | 0.1455 (grande) | Efectos significativos y grandes en todas las fuentes |
 
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+
+| **Sensations** | F = 4.15 | 0.0419 | 0.0019 (pequeño) | F = 0.22 | 1.0000 | 0.0069 (pequeño) | F = 1.30 | 0.0548 | 0.0406 (pequeño) | Efecto pequeño del modelo; sin efecto del alimento |
+
+| **Human Responses** | F = 1.08 | 0.2982 | 0.0006 (pequeño) | F = 1.60 | 0.0017 | 0.0636 (mediano) | F = 3.29 | 1.34e-16 | 0.1307 (mediano) | Efecto del alimento y de la interacción |
+
+| **Temperature** | F = 23.46 | 1.43e-06 | 0.0114 (pequeño) | F = 0.08 | 1.0000 | 0.0025 (pequeño) | F = 3.88 | 7.50e-22 | 0.1283 (mediano) | Efecto del modelo y de la interacción |
+
+| **Texture** | F = 17.33 | 3.36e-05 | 0.0085 (pequeño) | F = 0.62 | 0.9933 | 0.0208 (pequeño) | F = 3.53 | 1.06e-18 | 0.1183 (mediano) | Efecto del modelo y de la interacción |
+
+| **Emotions** | F = 0.31 | 0.5808 | 0.0002 (pequeño) | F = 0.01 | 1.0000 | 0.0004 (pequeño) | F = 1.87 | 3.59e-05 | 0.0890 (mediano) | Sin efecto principal; interacción moderada |
+
+| **Color** | F = 12.17 | 5.04e-04 | 0.0061 (pequeño) | F = 3.34 | 5.61e-17 | 0.1143 (mediano) | F = 3.44 | 6.12e-18 | 0.1180 (mediano) | Efectos significativos de alimento e interacción |
+
+| **Taste** | F = 98.14 | 2.55e-22 | 0.0336 (pequeño) | F = 7.50 | 1.80e-55 | 0.1744 (grande) | F = 6.26 | 4.87e-44 | 0.1455 (grande) | Efectos significativos y grandes en todas las fuentes |
 
 En general, se evidencia que:
 - El modelo generativo tiene un efecto significativo en las respuestas de **temperature, texture, color y taste**, aunque ese efecto efecto es pequeño, dado que el $\eta<0.04$.
