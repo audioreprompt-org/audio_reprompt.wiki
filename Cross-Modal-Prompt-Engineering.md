@@ -33,13 +33,7 @@ Este conjunto de datos fue preparada a partir de las siguientes fuentes de datos
 
 > Nota:  Se parte del suspuesto que los LLMs inherentemente capturan interelaciones sesoriales complejas (como aquellas entre sabores, formas, colores, emociones) debido a que han sido expuestos datos lingüísticos, reflejando potencialmente las sutilezas emocionales y perceptuales de las correspondencias crosmodales a través de sus salidas generadas (Prickett et al., 2024, [doi.org/10.1017/langcog.2024.19](https://doi.org/10.1017/langcog.2024.19)).
 
-## Fase 2: Elección del modelo generativo
-
-- Generar muestras sintéticas para la totalidad `food_item` del [vocabulario de términos](https://github.com/audioreprompt-org/audio_reprompt/wiki/Cross-Modal-Prompt-Engineering#vocabularios-de-t%C3%A9rminos-culinarios) usando los modelos Chat-GPT4o y Chat-GPT5-nano.
-- Evaluar la consistencia y coherencia de las respuestas generadas para cada `food_item` y cada modelo mediante ANOVA.
-
-
-## Base
+### Base
 
 ```
 This is a survey on associations between sensations, emotions, and tastes. I would like to inquire about the sensations the {food_item} produces in you by answering the following questions:
@@ -57,7 +51,7 @@ For each question, please provide up to 3 terms.
 Reduce your answers to single terms in a coma-separated list, and format your response as follows: `Chemical flavor profile` | `Human responses` | `Temperature` | `Texture` | `Emotions` | `Color` | `Taste`
 ```
 
-## Variación 1
+### Variación 1
 
 ```
 Survey on associations between sensations, emotions, and tastes of `{food_item}`. Answer briefly:
@@ -74,7 +68,7 @@ Respond with single terms, comma-separated, formatted as:
 `Chemical flavor profile` | `Human responses` | `Temperature` | `Texture` | `Emotions` | `Color` | `Taste`
 ```
 
-## Variación 2
+### Variación 2
 
 ```
 Survey on associations between sensations, emotions, and tastes of `{food_item}`. Answer briefly:
@@ -97,6 +91,50 @@ Survey on associations between sensations, emotions, and tastes of `{food_item}`
 ```
 rich, creamy, sweet | indulgence, satisfaction | warm | smooth, velvety | happiness | brown | sweet
 ```
+
+### Anova Fase 1
+
+Objetivos del Análisis
+
+- Examinar la variabilidad de términos en diferentes dimensiones semánticas de respuestas generadas por un LLM para múltiples muestras de un mismo `food_item`.
+
+### 1. Diseño Experimental
+
+#### Dataset Analizado
+- **Total de muestras**: 10 observaciones
+- **Modelos usado**: `gpt-4o-mini-2024-07-18`
+- **Items de comida**: 1 alimentos únicos (Chocolate)
+- **Muestras por alimento**: 10
+- **Dimensiones semánticas**: 7
+  - `sensations` (sensaciones químicas)
+  - `human_responses` (respuestas fisiológicas)
+  - `temperature` (temperatura asociada)
+  - `texture` (características de textura)
+  - `emotions` (emociones evocadas)
+  - `color` (color asociado)
+  - `taste` (sabor básico)
+
+
+<img width="1589" height="1180" alt="image" src="https://github.com/user-attachments/assets/80b658e0-6735-4356-8a13-21762c3ab5af" />
+
+#### Resultados
+
+- F-statistic: 1.1130
+- P-value: 0.4063
+- Resultado: No significativo
+
+
+### Diversidad léxica
+
+<img width="1489" height="593" alt="image" src="https://github.com/user-attachments/assets/066709cc-c437-420c-a36f-114bd93234fe" />
+
+
+## Fase 2: Elección del modelo generativo
+
+- Generar muestras sintéticas para la totalidad `food_item` del [vocabulario de términos](https://github.com/audioreprompt-org/audio_reprompt/wiki/Cross-Modal-Prompt-Engineering#vocabularios-de-t%C3%A9rminos-culinarios) usando los modelos Chat-GPT4o y Chat-GPT5-nano.
+- Evaluar la consistencia y coherencia de las respuestas generadas para cada `food_item` y cada modelo mediante ANOVA.
+
+
 
 # ANOVA
 
