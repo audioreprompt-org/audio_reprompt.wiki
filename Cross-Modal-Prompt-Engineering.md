@@ -128,6 +128,10 @@ rich, creamy, sweet | indulgence, satisfaction | warm | smooth, velvety | happin
   - `color` (color asociado)
   - `taste` (sabor básico)
 
+
+<img width="1480" height="480" alt="image" src="https://github.com/user-attachments/assets/71c66bd9-a894-4a2d-80b0-e47304f7c5a9" />
+
+
 ### 2. Tipo de ANOVA: Dos Vías (Two-Way ANOVA)
 
 #### Justificación
@@ -151,9 +155,9 @@ Donde:
 - ε_ijk = error aleatorio
 ```
 
-### 3. Transformación de Datos: Texto → Numérico
+### 3. Transformación de Datos: Texto a Numérico
 
-Dado que las dimensiones son textuales (ej: "rich_creamy_aromatic"), se extrajeron las siguientes métricas cuantitativas:
+Dado que las dimensiones son textuales (ej: "rich, creamy, aromatic"), se extrajeron las siguientes métricas cuantitativas:
 
 | Métrica | Descripción | Interpretación |
 |---------|-------------|----------------|
@@ -169,12 +173,13 @@ Dado que las dimensiones son textuales (ej: "rich_creamy_aromatic"), se extrajer
 #### A. Efecto Principal del Modelo
 - **Hipótesis nula ($H_0$)**: $M_1=M_2$
 - **Hipótesis alterna ($H_1$)**: $M1 \neq M_2$
-- **Interpretación**: Las respuestas de los modelos son significativamente diferentes con respecto al número de términos
+- **Interpretación**: ¿Los modelos generan respuestas significativamente diferentes?
 
 #### B. Efecto Principal del Alimento
 - **Hipótesis nula ($H_0$)**: $A_i = A_j,\ \forall\, i, j \text{ con } i \ne j$
 - **Hipótesis alterna ($H_1$)**: $\exists\, i, j \text{ con } A_i \ne A_j$
-- **Interpretación**: Al menos un alimento produce una respuesta significativamente diferente en las variables analizadas, lo que indica que el tipo de alimento tiene un efecto significativo sobre la respuesta generada
+- **Interpretación**: ¿Los diferentes alimentos producen respuestas significativamente diferentes?
+
 #### C. Efecto de Interacción
 - **Hipótesis nula (H₀)**: No hay interacción modelo × alimento
 - **Interpretación**: ¿El comportamiento del modelo depende del tipo de alimento?
@@ -227,6 +232,10 @@ En general, se evidencia que:
 - Los mayores tamaños de efecto se observaron en taste, lo que indica que la respuesta gustativa es la más sensible para diferenciar el estiloo generativo de los modelos.
 
 
+<img width="1979" height="1176" alt="image" src="https://github.com/user-attachments/assets/9b547382-d0d7-4a6b-b2b7-dda4f9a9d04d" />
+
+> Significancia: *** p<0.001, ** p<0.01, * p<0.05, ns = no significativo
+
 ### 9. Análisis Adicionales:
 
 Adicional al ANOVA, se realizaron análisis visuales sobre las respuestas de los modelos:
@@ -240,7 +249,8 @@ El serultado se puede apreciar en la siguiente imagen:
 
 <img width="581" height="384" alt="image" src="https://github.com/user-attachments/assets/39a7ce22-c939-4d28-8740-0f1a9d226a30" />
 
-De lo cual tenemos que:
+De lo cual concluimos que:
+
 - Ambos modelos tienen valores bajos ($<0.03$), lo cual indica que las respuestas son diversas o semánticamente dispersas, algo esperable en modelos generativos.
 - El modelo GPT5 nano muestra un aumento leve ($+0.0048$ 0.021 vs 0.016) lo que sugiere mayor cohesión semántica en sus respuestas.
 - El modelo GPT4 logra una consistencia más alta (0.53 vs 0.44) lo cual indica que sus respuestas son más uniformes.
