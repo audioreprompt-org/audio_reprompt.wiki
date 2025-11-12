@@ -4,7 +4,7 @@ Este proyecto corresponde a la aplicación del sistema de generación de piezas 
 
 Está compuesto por dos servicios:
 
-- Frontend: Dashboard desarrollado en Vue.
+- Frontend: Dashboard desarrollado en Vue y Javascript.
 - Backend: API en FastAPI que expone los datos y genera las piezas musicales.
 
 ## Frontend
