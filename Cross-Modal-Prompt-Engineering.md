@@ -103,7 +103,7 @@ Objetivos del Análisis
 #### Dataset Analizado
 - **Total de muestras**: 10 observaciones
 - **Modelos usado**: `gpt-4o-mini-2024-07-18`
-- **Items de comida**: 1 alimentos únicos (Chocolate)
+- **Items de comida**: 1 (Chocolate)
 - **Muestras por alimento**: 10
 - **Dimensiones semánticas**: 7
   - `sensations` (sensaciones químicas)
@@ -117,17 +117,23 @@ Objetivos del Análisis
 
 <img width="1589" height="1180" alt="image" src="https://github.com/user-attachments/assets/80b658e0-6735-4356-8a13-21762c3ab5af" />
 
-#### Resultados
-
-- F-statistic: 1.1130
-- P-value: 0.4063
-- Resultado: No significativo
+> F-statistic: 1.1130. P-value: 0.4063. Resultado: No significativo
 
 
 ### Diversidad léxica
 
 <img width="1489" height="593" alt="image" src="https://github.com/user-attachments/assets/066709cc-c437-420c-a36f-114bd93234fe" />
 
+### Nube de palabras
+
+<img width="1489" height="1474" alt="image" src="https://github.com/user-attachments/assets/ee9ac7f9-79db-4909-91f0-be392ab7073f" />
+
+### Resultados
+
+- Observamos una mayor variabilidad en las dimensiones de sensaciones químicas, respuestas fisiológicas y textura.  Estas presentan un mayor número de términos únicos entre las muestras generadas para `Chocolate`.
+- Las dimensiones temperatura, color, emoción y sabor cuyo espacio de respuesta estaba delimitado por una lista  presentaron una alta consistencia.
+
+> **Nota**: En una revisión con los expertos, se validó que las muestras generadas reflejaban las correspondencias crossmodales de experiencias sensoriales para el `food_item` evaluado.
 
 ## Fase 2: Elección del modelo generativo
 
@@ -136,7 +142,7 @@ Objetivos del Análisis
 
 
 
-# ANOVA
+### ANOVA Fase 2
 
 ### Objetivos del Análisis
 
