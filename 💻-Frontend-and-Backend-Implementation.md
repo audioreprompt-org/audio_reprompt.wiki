@@ -23,9 +23,15 @@ Los componentes son:
 
 #### 3. Incluye validaciones automáticas:
 
-- Longitud mínima y máxima de caracteres.
+- El área de texto debe de tener un prompt del usuario para ser enviado.
 
 <img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/12e3c669-2b81-43e3-9e2f-0141144ad5b7" />
+
+- Longitud mínima y máxima de caracteres.
+
+<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/e43d36e0-082c-46a8-ab89-8e67ba28d2f9" />
+
+<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/7672acb2-1f3e-4416-a95f-c7576142a1a5" />
 
 - Detección de idioma (solo inglés, alfabeto latino).
 
