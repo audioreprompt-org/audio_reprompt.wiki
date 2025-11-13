@@ -258,6 +258,7 @@ Con 7 dimensiones y 3 efectos por dimensión (21 pruebas estadísticas):
 
 Los resultados de la ANOVA por variable se pueden apreciar en la siguiente tabla:
 
+> Significancia: grande p < 0.001, mediano p < 0.01, bajo p <= 0.05, p > 0.05 no significativo
 
 | Dimensión | Efecto Principal (Model) | $p$ (Model) | $\eta^2$ (Model) | Efecto Principal (Food) | $p$ (Food) | $\eta^2$ (Food) | Interacción Model $\times$ Food | $p$ (Interacción) | $\eta^2$ (Interacción) | Interpretación General |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
