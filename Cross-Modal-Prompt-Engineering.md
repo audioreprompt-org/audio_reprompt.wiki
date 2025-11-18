@@ -35,6 +35,10 @@ Este conjunto de datos fue preparada a partir de las siguientes fuentes de datos
 
 ### Base
 
+Este prompt fue construido a partir de los prompts utilizados por Motoki et al (2024) [Colour/shape-taste correspondences across three languages in ChatGPT, Cognition, Volume 253](https://doi.org/10.1016/j.cognition.2024.105936).  Se establece una pregunta tipo encuesta para pedirle al LLM que responda como si fuera una persona que es sujeto de estudio.  Aunque no se menciona de manera explícita el rol, el contexto de la pregunta guía al LLM a asumirlo.
+
+Se delimita el espacio de respuesta para las dimensiones: _Temperature_, _Emotions_, _Color_ y _Taste_.
+
 ```
 This is a survey on associations between sensations, emotions, and tastes. I would like to inquire about the sensations the {food_item} produces in you by answering the following questions:
 
@@ -51,7 +55,13 @@ For each question, please provide up to 3 terms.
 Reduce your answers to single terms in a coma-separated list, and format your response as follows: `Chemical flavor profile` | `Human responses` | `Temperature` | `Texture` | `Emotions` | `Color` | `Taste`
 ```
 
+***Hallazgos***
+
+Con este prompt observamos que el LLM suele responder con párrafos de texto en las dimensiones _Chemical flavor profile_, _Human responses_, y _Texture_, ignorando la petición de reducir la respuesta a 3 términos.  También suele usar términos fuera del espacio de respuesta en las dimensiones: _Temperature_, _Emotions_, _Color_ y _Taste_.
+
 ### Variación 1
+
+Conserva el contexto de la encuesta y simplifica la redacción con el fin de disminuir la cantidad de tokens a procesar por parte del LLM.
 
 ```
 Survey on associations between sensations, emotions, and tastes of `{food_item}`. Answer briefly:
@@ -69,6 +79,8 @@ Respond with single terms, comma-separated, formatted as:
 ```
 
 ### Variación 2
+
+Similar a la [variación 1](https://github.com/audioreprompt-org/audio_reprompt/wiki/Cross-Modal-Prompt-Engineering/_edit#variaci%C3%B3n-1), agrega una regla para guiar al LLM a establecer la etiqueta `No Label` cuando no pueda reconocer un `food_item` como una comida o cuando no pueda dar una respuesta dentro del espacio de respuesta.
 
 ```
 Survey on associations between sensations, emotions, and tastes of `{food_item}`. Answer briefly:
