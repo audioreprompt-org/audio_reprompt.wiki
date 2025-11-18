@@ -136,12 +136,8 @@ Objetivos del Análisis
   - `color` (color asociado)
   - `taste` (sabor básico)
 
-
-### Diversidad léxica
-
 <img width="1489" height="593" alt="image" src="https://github.com/user-attachments/assets/066709cc-c437-420c-a36f-114bd93234fe" />
 
-### Nube de palabras
 
 <img width="1489" height="1474" alt="image" src="https://github.com/user-attachments/assets/ee9ac7f9-79db-4909-91f0-be392ab7073f" />
 
@@ -151,6 +147,29 @@ Objetivos del Análisis
 - Las dimensiones temperatura, color, emoción y sabor cuyo espacio de respuesta estaba delimitado por una lista  presentaron una alta consistencia.
 
 > **Nota**: En una revisión con los expertos, se validó que las muestras generadas reflejaban las correspondencias crossmodales de experiencias sensoriales para el `food_item` evaluado.
+
+#### Dataset Analizado
+- **Total de muestras**: 300 observaciones
+- **Modelos usado**: `gpt-4o-mini-2024-07-18`
+- **Items de comida**: 30
+- **Muestras por alimento**: 10
+- **Dimensiones semánticas**: 7
+  - `sensations` (sensaciones químicas)
+  - `human_responses` (respuestas fisiológicas)
+  - `temperature` (temperatura asociada)
+  - `texture` (características de textura)
+  - `emotions` (emociones evocadas)
+  - `color` (color asociado)
+  - `taste` (sabor básico)
+
+<img width="1585" height="1573" alt="image" src="https://github.com/user-attachments/assets/c8ae623e-9dfa-4442-a3b4-09cf08394685" />
+
+<img width="1490" height="593" alt="image" src="https://github.com/user-attachments/assets/53715fbe-881d-4788-a105-0f6be86d3455" />
+
+> Más diversa: human_responses (0.075)
+> Menos diversa: emotions (0.003)
+
+***
 
 ## Fase 2: Elección del modelo generativo
 
