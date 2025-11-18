@@ -78,6 +78,11 @@ Respond with single terms, comma-separated, formatted as:
 `Chemical flavor profile` | `Human responses` | `Temperature` | `Texture` | `Emotions` | `Color` | `Taste`
 ```
 
+***Hallazgos***
+
+Con este prompt observamos que el LLM responde respetando el formato de salida en todas las dimensiones. Al igual que con el _prompt_ base, suele usar términos fuera del espacio de respuesta en las dimensiones: _Temperature_, _Emotions_, _Color_ y _Taste_.
+
+
 ### Variación 2
 
 Similar a la [variación 1](https://github.com/audioreprompt-org/audio_reprompt/wiki/Cross-Modal-Prompt-Engineering/_edit#variaci%C3%B3n-1), agrega una regla para guiar al LLM a establecer la etiqueta `No Label` cuando no pueda reconocer un `food_item` como una comida o cuando no pueda dar una respuesta dentro del espacio de respuesta.
@@ -97,6 +102,11 @@ Survey on associations between sensations, emotions, and tastes of `{food_item}`
         Chemical flavor profile|Human responses|Temperature|Texture|Emotions|Color|Taste
         In case the `food_item` is not a food returns only `No Label`. If any dimension cannot answered, use the label `No Label`
 ```
+
+***Hallazgos***
+
+Con este prompt observamos que el LLM responde respetando el formato de salida en todas las dimensiones. Al igual que con el _prompt_ base, suele usar términos fuera del espacio de respuesta en las dimensiones: _Temperature_, _Emotions_, _Color_ y _Taste_, aunque con mucha menor incidencia.
+
 
 ### Ejemplo de formato de respuesta:
 
