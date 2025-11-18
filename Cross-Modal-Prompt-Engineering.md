@@ -105,7 +105,7 @@ Survey on associations between sensations, emotions, and tastes of `{food_item}`
 
 ***Hallazgos***
 
-Con este prompt observamos que el LLM responde respetando el formato de salida en todas las dimensiones. Al igual que con el _prompt_ base, suele usar términos fuera del espacio de respuesta en las dimensiones: _Temperature_, _Emotions_, _Color_ y _Taste_, aunque con mucha menor incidencia.
+Con este prompt observamos que el LLM responde respetando el formato de salida en todas las dimensiones. Al igual que con el _prompt_ base, suele usar términos fuera del espacio de respuesta en las dimensiones: _Color_ y _Taste_, aunque con mucha menor incidencia con respecto a la [variación 2](https://github.com/audioreprompt-org/audio_reprompt/wiki/Cross-Modal-Prompt-Engineering/_edit#variaci%C3%B3n-2).
 
 
 ### Ejemplo de formato de respuesta:
