@@ -28,10 +28,10 @@ Este conjunto de datos fue preparada a partir de las siguientes fuentes de datos
 - Definir variaciones de __prompts__ que pidan descripciones semánticas de alimentos `food_item` que contengan correspondencias crosmodales de experiencias sensoriales.
 - Generar 10 muestras sintéticas a partir de los __prompts__ diseñados para un sub conjunto de `food_item` usando __ChatGPT-4o__.
 - Evaluar que las respuestas generadas contengan correspondencias cross modales entre sensaciones físicas y cognitivas a través de validación de expertos.
-- Evaluar la consistencia y coherencia del __prompt__ entre las muestras sintéticas para un mismo item mediante ANOVA.
-- Elegir el propmpt que mejor se ajuste a las expectativas de formato, criterio de expertos y consistencia.
+- Evaluar la consistencia y coherencia del __prompt__ entre las muestras sintéticas para un mismo ítem mediante análisis de diversidad léxica.
+- Elegir el prompt que mejor se ajuste a las expectativas de formato, criterio de expertos y consistencia.
 
-> Nota:  Se parte del suspuesto que los LLMs inherentemente capturan interelaciones sesoriales complejas (como aquellas entre sabores, formas, colores, emociones) debido a que han sido expuestos datos lingüísticos, reflejando potencialmente las sutilezas emocionales y perceptuales de las correspondencias crosmodales a través de sus salidas generadas (Prickett et al., 2024, [doi.org/10.1017/langcog.2024.19](https://doi.org/10.1017/langcog.2024.19)).
+> Nota:  Se parte del supuesto de que los LLMs inherentemente capturan interrelaciones sensoriales complejas (como aquellas entre sabores, formas, colores, emociones) debido a que han sido expuestos a datos lingüísticos, reflejando potencialmente las sutilezas emocionales y perceptuales de las correspondencias crosmodales a través de sus salidas generadas (Prickett et al., 2024, [doi.org/10.1017/langcog.2024.19](https://doi.org/10.1017/langcog.2024.19)).
 
 ### Base
 
@@ -105,7 +105,7 @@ Survey on associations between sensations, emotions, and tastes of `{food_item}`
 
 ***Hallazgos***
 
-Con este prompt observamos que el LLM responde respetando el formato de salida en todas las dimensiones. Al igual que con el _prompt_ base, suele usar términos fuera del espacio de respuesta en las dimensiones: _Color_ y _Taste_, aunque con mucha menor incidencia con respecto a la [variación 2](https://github.com/audioreprompt-org/audio_reprompt/wiki/Cross-Modal-Prompt-Engineering/_edit#variaci%C3%B3n-2).
+Con este prompt observamos que el LLM responde respetando el formato de salida en todas las dimensiones. Al igual que con el _prompt_ base, suele usar términos fuera del espacio de respuesta en las dimensiones: _Color_ y _Taste_, aunque con mucha menor incidencia con respecto a la [variación 1](https://github.com/audioreprompt-org/audio_reprompt/wiki/Cross-Modal-Prompt-Engineering/_edit#variaci%C3%B3n-1).
 
 
 ### Ejemplo de formato de respuesta:
@@ -114,11 +114,11 @@ Con este prompt observamos que el LLM responde respetando el formato de salida e
 rich, creamy, sweet | indulgence, satisfaction | warm | smooth, velvety | happiness | brown | sweet
 ```
 
-### Anova Fase 1
+### Análisis de diversidad léxica
 
 Objetivos del Análisis
 
-- Examinar la variabilidad de términos en diferentes dimensiones semánticas de respuestas generadas por un LLM para múltiples muestras de un mismo `food_item`.
+- Examinar la diversidad léxica de términos en las diferentes dimensiones semánticas de respuestas generadas por un LLM para múltiples muestras de un mismo `food_item`.
 
 ### 1. Diseño Experimental
 
@@ -135,11 +135,6 @@ Objetivos del Análisis
   - `emotions` (emociones evocadas)
   - `color` (color asociado)
   - `taste` (sabor básico)
-
-
-<img width="1589" height="1180" alt="image" src="https://github.com/user-attachments/assets/80b658e0-6735-4356-8a13-21762c3ab5af" />
-
-> F-statistic: 1.1130. P-value: 0.4063. Resultado: No significativo
 
 
 ### Diversidad léxica
