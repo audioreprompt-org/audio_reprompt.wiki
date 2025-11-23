@@ -161,3 +161,65 @@ La sensación de amargura fue neutralizada por el uso de elementos que generan c
 - Calidez y Suavidad: Audios que eran demasiado cálidos, espirituales, o lounge (Audio 33, 29, 25).
 
 - Energía y Upbeat: La presencia de un ritmo muy marcado y enérgico, característico de música de acción o rock upbeat (Audio 21, 32, 34).
+
+
+### 2. Salado
+
+El análisis de los 20 audios generados para evocar el sabor salado (salty) concluye que la mayoría (13 de 20) lograron capturar con éxito la esencia de este sabor. La música salada se asocia consistentemente con la energía rítmica, la frialdad/sequedad, y la limpieza textural, evitando la calidez o la melancolía.
+
+Audio | Tono / Sensación | Instrumentación | Cualidad Emocional | Evoca Sabor Salado (Salty)?
+-- | -- | -- | -- | --
+41.wav | Atmosférico, misterioso, con un ritmo suave pero persistente, y tono melancólico. | Sintetizadores (pads y arpegios), Piano o Campana, Percusión (sutil, tipo trip-hop). | Misterio, tensión suave, introspección oscura. | No. El tono es claramente melancólico y oscuro, más cercano al sabor amargo (bitter) o umami que al salado.
+42.wav | Tenso, ambient oscuro, con drones y un vibe de película de terror o suspense. | Drones de sintetizador, Pads graves, Percusión esporádica. | Miedo, tensión latente, oscuridad, vacío. | No. Esta es la antítesis del salado; es puramente amargo (bitter) o umami por su densidad y tensión.
+43.wav | Híbrido electro-swing o circense con ritmo upbeat. Muy enérgico. | Sintetizadores (sonidos de metal/acordeón), Batería electrónica (fuerte kick), Bajo. | Excitación, energía frenética, diversión, algo picante o estridente. | Sí. La energía alta y los sonidos agudos o metálicos (que pueden evocar la sal mineral) con el beat constante crean una sensación de sal picante y estimulante.
+44.wav | Dramático, con un ritmo marcial o militar. Uso de percusión y tono orquestal. | Cuerdas, Percusión (snare marcial), Sintetizadores (sonidos de metal/viento). | Tensión, enfrentamiento, solemnidad. | Sí. El uso de ritmos secos y constantes (snare marcial) con sonidos que imitan metal/brillo sugiere la salinidad como una sensación mineral, seca y fuerte.
+45.wav | Meditativo, new age, con un aire de misterio tranquilo. | Flauta o viento sintético, Pads suaves, Percusión muy sutil. | Calma, espiritualidad, contemplación. | No. Es demasiado etéreo y tranquilo. La sal necesita más fricción o una energía más tangible.
+46.wav | Rítmico, con un aire disco o funk pero con melodía jazzy o lounge. | Guitarra rítmica, Bajo funk, Batería, Sintetizador. | Groove, movimiento, vibe despreocupado, cierta limpieza en los tonos. | Sí. La combinación de ritmo activo con tonos claros y una textura limpia (sin distorsión) evoca la sensación limpia y activa de la salinidad.
+47.wav | Pulsante, con un beat electrónico constante y vibe minimalista. | Sintetizadores (bajo y plucks repetitivos), Percusión electrónica. | Repetición, movimiento constante, frío y enfocado. | Sí. La textura seca y el pulso incesante (similar al drive de la sal) son efectivos para evocar una salinidad pura y constante.
+48.wav | Rítmico, enérgico, con un groove marcado y constante. | Batería electrónica (dance/funk), Bajo sintetizado, Sintetizadores (leads y pads limpios). | Movimiento, actividad, frescura o sensación limpia/clara. | Sí. El ritmo constante y la instrumentación limpia y aguda recuerdan a la energía de una brisa marina o una sensación efervescente.
+49.wav | Rítmico, con un aire de lounge o música de fondo de comedia. Armonía simple y repetitiva. | Piano eléctrico (Rhodes), Bajo, Batería (shuffle), Cuerdas/Sintetizadores. | Ligero, despreocupado, ligeramente cómico o irónico. | No. Es demasiado light y armónicamente dulce. Le falta la textura áspera o la tensión aguda asociada a la sal.
+50.wav | Melancólico, lento, con una melodía triste y una progresión armónica simple. | Sintetizadores (pads y leads), Bajo, Percusión. | Tristeza, reflexión, soledad. El tono es muy parecido al bitter. | No. Claramente enfocado en la melancolía (amargo), no en la energía o la acidez del salado.
+51.wav | Atmosférico, con un drone o pad sostenido y una melodía muy suave, tono introspectivo. | Sintetizadores (pads suaves), Percusión muy sutil. | Meditación, introspección, calma. | No. La falta de ritmo activo y la naturaleza demasiado ambiental lo alejan del concepto de salado.
+52.wav | Atmosférico, misterioso, con un ritmo suave pero persistente y tono ligeramente oscuro. | Sintetizadores (pads y leads), Bajo, Percusión sutil. | Misterio, tensión suave, introspección. | Sí. La frialdad de los sintetizadores y la persistencia del ritmo sin volverse agresivo pueden evocar una salinidad fresca y contenida.
+53.wav | Rítmico, con un groove marcado y tintes de rock o dance de los 90. | Guitarra eléctrica/Sintetizador, Bajo, Batería (kick y snare fuertes). | Movimiento, energía media, claridad de ritmo. | Sí. El ritmo activo y las texturas claras y percusivas lo asocian con la energía limpia y estimulante del salado.
+54.wav | Pulsante, con un beat electrónico constante y vibe minimalista, muy repetitivo. | Sintetizadores (bajo y plucks repetitivos), Percusión electrónica. | Repetición, movimiento constante, frío y enfocado. | Sí. La textura seca y el pulso incesante (similar al drive de la sal), combinado con la falta de calidez, es efectivo. (Muy similar al 47).
+55.wav | Melancólico, con un ritmo suave de balada, usando timbres que parecen cuerdas o vibráfonos. | Sintetizadores (cuerdas/vibráfono), Bajo, Percusión. | Tristeza, reflexión, vibe de balada. | No. Claramente melancólico, más enfocado en el sabor amargo.
+56.wav | Melancólico, con un ritmo suave pero triste, aire de balada pop con toques orquestales. | Piano, Cuerdas (pads suaves), Percusión, Bajo. | Tristeza, calma, reflexión melancólica. | No. El tono es demasiado melancólico y emocionalmente pesado, lo que lo asocia más claramente con el sabor amargo (bitter).
+57.wav | Rítmico, con un groove constante y upbeat. Aire de música de fondo de acción o tech house suave. | Batería electrónica, Bajo sintetizado, Sintetizadores (arpegios/líneas melódicas). | Movimiento, energía clara y persistente, cierta tensión suave. | Sí. El ritmo constante y la energía limpia (sin distorsión) recuerdan a la frescura activa o al pulso persistente de la salinidad.
+58.wav | Rítmico, electrónico, con un groove constante y fuerte que incita al movimiento. | Batería electrónica, Bajo sintetizado, Sintetizadores. | Energía, actividad incesante, vibe de baile simple. | Sí. El ritmo fuerte, las texturas limpias y la energía constante lo asocian bien con la sensación limpia y estimulante de la salinidad.
+59.wav | Ambiental, new age, con pads y arpegios expansivos, sensación de calma flotante. | Sintetizadores (pads y arpegios), Timbres que imitan campanas. | Calma, espiritualidad, reflexión tranquila. | No. Es demasiado etéreo y "dulce" armónicamente. Carece de la fricción o el pulso necesarios para el salado.
+60.wav | Melancólico, lento, con una melodía triste y una progresión armónica simple. | Sintetizadores, Percusión (snare marcial suave), Bajo. | Tristeza, reflexión, solemnidad. | No. Al igual que el 56, el enfoque es la melancolía y la seriedad, más cercano al sabor amargo que al salado.
+
+La representación musical del sabor salado se centra en la fricción rítmica y la frialdad textural, dividiéndose en dos categorías principales:
+
+#### 1. Salado como Energía, Limpieza y Brillo (La Brisa Marina)
+
+Esta es la forma más común, que evoca el movimiento costero, la frescura y la estimulación.
+
+- Tono Clave: Ritmo constante, upbeat, o groove marcado (electrónico, funk, o marcial).
+
+- Instrumentación Clave: Instrumentación limpia (sin distorsión), uso de sonidos agudos/metálicos y percusión seca (ej. snare marcial).
+
+- Audios: 48, 43, 46, 44, 57, 58, 53.
+
+#### 2. Salado como Sabor Seco y Persistente (El Cristal Mineral)
+
+Esta evoca la sensación física de la salinidad a través de la textura y la repetición.
+
+- Tono Clave: Minimalismo, repetición incesante (loops), y frialdad armónica.
+
+- Instrumentación Clave: Sintetizadores secos (plucks), pads fríos y la falta de calidez o reverb excesiva.
+
+- Audios: 47, 54, 52.
+
+#### ❌ Lo que NO Funcionó
+
+Los audios que no lograron evocar el salado fueron sistemáticamente aquellos que cumplían con el perfil del sabor amargo (bitter):
+
+- Melancolía y Peso Emocional: Tono lento, triste, con pads orquestales o de balada (Audios 41, 50, 56, 60, 55).
+
+- Densidad y Oscuridad: Tono ambiental, con drones graves y alta tensión (Audio 42).
+
+- Dulce/Neutro: Tono demasiado lounge, light o etéreo, careciendo de fricción (Audios 49, 45, 59, 30).
+
+
