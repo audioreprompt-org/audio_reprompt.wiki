@@ -122,7 +122,7 @@ El análisis de los audios (21 a 40) generados para evocar el "sabor bitter" o a
 
 La música que logró evocar el sabor "bitter" se clasificó en tres categorías principales basadas en la cualidad de la amargura que representaban:
 
-1. Amargura Melancólica y Reflexiva (Bitter Introspectivo)
+#### 1. Amargura Melancólica y Reflexiva (Bitter Introspectivo)
 
 Esta es la forma más común, lograda a través de la tristeza aceptada o la nostalgia agridulce.
 
@@ -132,7 +132,7 @@ Esta es la forma más común, lograda a través de la tristeza aceptada o la nos
 
 - Ejemplos: Audio 23, 24, 28, 36.
 
-2. Amargura Áspera y Activa (Bitter Tensional)
+#### 2. Amargura Áspera y Activa (Bitter Tensional)
 
 Esta evoca una sensación de frustración, cinismo o un sabor químico/quemado.
 
@@ -142,7 +142,7 @@ Esta evoca una sensación de frustración, cinismo o un sabor químico/quemado.
 
 - Ejemplos: Audio 26, 27, 22, 38, 35.
 
-3. Amargura Existencial y Dramática (Bitter Denso)
+#### 3. Amargura Existencial y Dramática (Bitter Denso)
 
 Esta representa la desolación, el vacío o el conflicto emocional intenso.
 
@@ -152,7 +152,7 @@ Esta representa la desolación, el vacío o el conflicto emocional intenso.
 
 - Ejemplos: Audio 39, 40.
 
-❌ Lo que NO es Amargo
+#### ❌ Lo que NO es Amargo
 
 Los audios que fallaron típicamente se inclinaron hacia emociones o sensaciones que neutralizan la amargura:
 
