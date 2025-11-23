@@ -32,3 +32,24 @@ El estudio establece un punto de referencia clave en sus experimentos:
 - Interpretación Relativa: La interpretación se basa en la tendencia: se espera que, para una función de distorsión dada, las configuraciones que distorsionan más el audio tengan una puntuación FAD más alta.
 
 Los resultados de FAD se interpretan de forma relativa, se utiliza una puntuación base (o la puntuación FAD de una línea base/modelo de control) para determinar cuánto mejor o peor es una nueva configuración. Las puntuaciones más cercanas a cero (o al FAD del audio limpio, 0.2) indican una mayor calidad percibida.
+
+## Análisis de resultados
+
+###  1. FAD General: Prompt vs. Reprompt
+
+La distancia FAD entre los audios generados con el prompt original (audios_without_reprompt) y los audios generados con la estrategia de reprompting (audios_with_reprompt) es de 0.1264. Este valor, al ser inferior al umbral de audio limpio (0.2), indica una **alta similitud perceptual** entre los dos conjuntos de audios. Esto sugiere que las diferencias introducidas por el proceso de reprompting fueron mínimas en términos de las características de audio subyacentes. En otras palabras, la manipulación de la estructura textual del prompt no alteró drásticamente la distribución sónica global de los audios generados. 
+
+Por lo tanto:
+
+- El reprompting produce audios cuyo espacio de embeddings está muy cerca del de los audios originales.
+
+- La transformación introducida por el reprompting no altera significativamente la estructura estadística del audio.
+
+- Los embeddings de CLAP para ambos conjuntos se solapan bien, lo que indica una buena preservación del estilo/acústica global.
+
+Conclusión: El reprompting no distorsiona ni cambia demasiado el perfil general del audio, más bien actúa como una refinación suave, conservando propiedades globales del sonido.
+
+
+
+
+
