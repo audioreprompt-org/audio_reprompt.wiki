@@ -79,3 +79,4 @@ Comparación de Conjuntos de Audio | FAD Score | Interpretación
 Prompt vs. Reprompt | 0.1264 | Alta similitud sónica, el reprompting actúa como refinación.
 Spanio vs. Reprompt | 0.4397 | Divergencia significativa, la ingeniería de prompts altera el perfil sónico respecto a la línea base.
 
+La comparación entre los audios generados con el prompt original y aquellos obtenidos mediante la estrategia de refinamiento obtuvo un FAD de 0.1264. Este valor es notablemente inferior al umbral de 0.2 establecido para el audio limpio en la literatura de FAD, lo que indica una alta similitud perceptual entre ambos conjuntos de audio. Este hallazgo sugiere que la manipulación de la estructura textual no introdujo distorsiones significativas ni alteró drásticamente la estructura estadística de las características de audio subyacentes. El proceso de reprompting actúa como una refinación suave, conservando las propiedades acústicas y el estilo global del sonido.
