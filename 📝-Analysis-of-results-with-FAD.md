@@ -10,7 +10,7 @@ La distancia Fréchet mide la similitud entre las distribuciones multivariadas d
 
 ### Fórmula
 
-La fórmula mide la distancia entre las dos distribuciones gaussianas multivariadas, teniendo en cuenta tanto las diferencias en la media como las diferencias en la covarianza. Un valor de $F$ más bajo indica una mayor similitud entre la música generada y la música limpia de referencia1313.
+La fórmula mide la distancia entre las dos distribuciones gaussianas multivariadas, teniendo en cuenta tanto las diferencias en la media como las diferencias en la covarianza. Un valor de $F$ más bajo indica una mayor similitud entre la música generada y la música limpia de referencia.
 
 $$F = ||\mu_e - \mu_r||^2 + \text{tr}(\Sigma_e + \Sigma_r - 2\sqrt{\Sigma_e \Sigma_r})$$
 
