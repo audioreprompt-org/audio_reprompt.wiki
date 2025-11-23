@@ -69,3 +69,13 @@ La tendencia observada en los puntajes FAD por sabor revela una divergencia sign
 - Salado (Salty) y Dulce (Sweet): Estos sabores mostraron distancias FAD elevadas (0.5969 y 0.5893, respectivamente), indicando que la nueva estrategia de prompting indujo una diferenciación sónica robusta respecto a la línea base para estas categorías, validando la influencia del prompting en la generación de características asociadas (consonancia, legato para dulce, y staccato, tono medio para salado).
 
 - Acidez (Sour): Aunque el puntaje 0.5381 sigue siendo alto, representa la menor divergencia sónica entre los sabores evaluados. Esto sugiere que, o bien el perfil de acidez del conjunto base de Spanio era intrínsecamente similar al perfil generado por el reprompting, o que el prompting fue marginalmente menos efectivo para manipular las características acústicas asociadas a la acidez (como tono alto, disonancia) en comparación con los otros sabores.
+
+## Sección de resultados para el paper
+
+El análisis de la Distancia de Audio Fréchet (FAD) se empleó para cuantificar la distancia perceptual y la calidad sónica de los audios generados, utilizando la métrica que ha demostrado correlacionar mejor con la percepción humana en tareas de evaluación de audio. Un puntaje FAD inferior indica una mayor similitud perceptual entre los conjuntos de audio comparados **Kilgour, Zuluaga, Roblek y Sharifi (2019)**.
+
+Comparación de Conjuntos de Audio | FAD Score | Interpretación
+-- | -- | --
+Prompt vs. Reprompt | 0.1264 | Alta similitud sónica, el reprompting actúa como refinación.
+Spanio vs. Reprompt | 0.4397 | Divergencia significativa, la ingeniería de prompts altera el perfil sónico respecto a la línea base.
+
