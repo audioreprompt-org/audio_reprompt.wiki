@@ -165,8 +165,6 @@ La sensación de amargura fue neutralizada por el uso de elementos que generan c
 
 ### 2. Salado
 
-El análisis de los 20 audios generados para evocar el sabor salado (salty) concluye que la mayoría (13 de 20) lograron capturar con éxito la esencia de este sabor. La música salada se asocia consistentemente con la energía rítmica, la frialdad/sequedad, y la limpieza textural, evitando la calidez o la melancolía.
-
 Audio | Tono / Sensación | Instrumentación | Cualidad Emocional | Evoca Sabor Salado (Salty)?
 -- | -- | -- | -- | --
 41.wav | Atmosférico, misterioso, con un ritmo suave pero persistente, y tono melancólico. | Sintetizadores (pads y arpegios), Piano o Campana, Percusión (sutil, tipo trip-hop). | Misterio, tensión suave, introspección oscura. | No. El tono es claramente melancólico y oscuro, más cercano al sabor amargo (bitter) o umami que al salado.
@@ -189,6 +187,8 @@ Audio | Tono / Sensación | Instrumentación | Cualidad Emocional | Evoca Sabor 
 58.wav | Rítmico, electrónico, con un groove constante y fuerte que incita al movimiento. | Batería electrónica, Bajo sintetizado, Sintetizadores. | Energía, actividad incesante, vibe de baile simple. | Sí. El ritmo fuerte, las texturas limpias y la energía constante lo asocian bien con la sensación limpia y estimulante de la salinidad.
 59.wav | Ambiental, new age, con pads y arpegios expansivos, sensación de calma flotante. | Sintetizadores (pads y arpegios), Timbres que imitan campanas. | Calma, espiritualidad, reflexión tranquila. | No. Es demasiado etéreo y "dulce" armónicamente. Carece de la fricción o el pulso necesarios para el salado.
 60.wav | Melancólico, lento, con una melodía triste y una progresión armónica simple. | Sintetizadores, Percusión (snare marcial suave), Bajo. | Tristeza, reflexión, solemnidad. | No. Al igual que el 56, el enfoque es la melancolía y la seriedad, más cercano al sabor amargo que al salado.
+
+El análisis de los 20 audios generados para evocar el sabor salado (salty) concluye que la mayoría (13 de 20) lograron capturar con éxito la esencia de este sabor. La música salada se asocia consistentemente con la energía rítmica, la frialdad/sequedad, y la limpieza textural, evitando la calidez o la melancolía.
 
 La representación musical del sabor salado se centra en la fricción rítmica y la frialdad textural, dividiéndose en dos categorías principales:
 
@@ -223,3 +223,61 @@ Los audios que no lograron evocar el salado fueron sistemáticamente aquellos qu
 - Dulce/Neutro: Tono demasiado lounge, light o etéreo, careciendo de fricción (Audios 49, 45, 59, 30).
 
 
+### 3. Dulce
+
+Audio | Tono / Sensación | Instrumentación | Cualidad Emocional | Evoca Sabor Dulce (Sweet)?
+-- | -- | -- | -- | --
+1.wav | Rítmico, con un groove constante, tono melancólico con melodía destacada. | Piano, Bajo, Cuerdas, Percusión. | Introspección, misterio, fluidez. | No. Al igual que el 8, el tono es más melancólico/misterioso y menos enfocado en la alegría o calidez pura que requiere el dulzor.
+2.wav | Lento, ambiental, con una melodía que suena a música para una caja de música o nanas. | Sintetizadores (como campanas o celesta), Pads suaves, Bajo. | Inocencia, calma, terna melancolía. | Sí. El uso de timbres que recuerdan a una caja de música es un arquetipo musical del dulzor e inocencia.
+3.wav | Ambiental, con un vibe de película de aventuras o world music, ritmo suave de balada. | Flauta, Cuerdas (pads suaves), Percusión suave, Teclados. | Expansión, esperanza, calidez, aventura. | Sí. El uso de la tonalidad mayor, la fluidez de la melodía y la calidez de los timbres evocan una dulzura suave y reconfortante.
+4.wav | Atmosférico, con un vibe oriental o de trance, tonalidad menor pero fluida. | Sintetizadores (pads y leads), Percusión suave. | Misterio, introspección, meditación. | No. La atmósfera oscura y el trance introspectivo lo colocan en la categoría de amargo/umami, no de dulzor.
+5.wav | Rítmico, marcial, con un vibe de tensión o confrontación. | Percusión fuerte (snare marcial), Bajo, Sintetizadores. | Tensión, enfrentamiento, seriedad. | No. El ritmo marcial y el tono serio/conflictivo son típicos del sabor salado mineral o amargo.
+6.wav | Rítmico, épico, con una atmósfera de acción o conflicto latente. | Sintetizadores (arpegios y leads fuertes), Batería electrónica. | Tensión, misterio activo, conflicto. | No. El drive rítmico, la percusión constante y la atmósfera de conflicto lo alejan del dulzor, acercándolo a la tensión salada o amarga.
+7.wav | Rítmico, con un groove constante y simple, atmósfera de lounge o música de fondo ligera. | Bajo, Batería, Sintetizadores (arpegios y plucks). | Movimiento, simplicidad, fluidez constante. | Sí. La simplicidad rítmica y la fluidez de los timbres, junto con una armonía mayor o neutra, sugieren un dulzor ligero y consistente.
+8.wav | Rítmico, con un groove constante, tono menor pero con melodía catchy. | Bajo, Sintetizadores (plucks, arpegios), Batería electrónica. | Introspección activa, misterio, cierta fluidez. | No. El tono es demasiado minorista y misterioso, más cercano a la amargura sofisticada o al umami que al dulzor.
+9.wav | Atmosférico, con uso de campanas y arpegios, vibe de banda sonora fantástica o mágica. | Campanas, Arpegios de Sintetizador, Pads suaves, Percusión ligera. | Misterio, inocencia, magia, fantasía. | Sí. La instrumentación que evoca campanas y el tono etéreo/mágico son fuertes indicadores de una dulzura infantil o inocente.
+10.wav | Melancólico, lento y atmosférico, con gran uso de reverb. | Cuerdas, Sintetizadores (grandes pads), Piano, Percusión sutil. | Tristeza, reflexión, vacío melancólico. | No. Claramente enfocado en la melancolía profunda, que es el opuesto directo del dulzor. Tono amargo (bitter).
+11.wav | Ambiental, lento, con pads profundos y timbres que imitan cuerdas y campanas. | Sintetizadores (Cuerdas, Pads), Campanas/Celesta. | Introspección, seriedad, elegancia melancólica. | No. El tono es demasiado serio y melancólico a pesar de los timbres de campana. Evoca la amargura sofisticada.
+12.wav | Rítmico, con un groove marcado y constante, tono menor y misterioso. | Sintetizadores (bajo y leads), Batería electrónica. | Introspección activa, tensión suave. | No. El groove constante y la tensión en clave menor son típicos del sabor amargo sofisticado o salado.
+13.wav | Lento, atmosférico, con una melodía que suena a música de película, tono solemne. | Sintetizadores (Cuerdas, Viento), Piano. | Soledad, reflexión, solemnidad, melancolía. | No. Claramente enfocado en la melancolía profunda y la seriedad, más cercano al amargo.
+14.wav | Rítmico, con un groove constante y vibe minimalista, algo tenso. | Sintetizadores (plucks repetitivos), Batería electrónica. | Repetición, movimiento constante, frío y enfocado. | No. La textura fría y el loop tenso son característicos del sabor salado mineral (como los audios 47 y 54).
+15.wav | Suave, con un vibe de película de romance antiguo o valses lentos. Armonía rica y cálida. | Cuerdas, Piano, Campanas, Percusión suave. | Calidez, romance, nostalgia suave, fluidez. | Sí. La armonía rica, el tempo de vals y la calidez de las cuerdas crean una dulzura romántica y confortante.
+16.wav | Suave, con un vibe de canción de cuna o melodía infantil. Armonía cálida. | Celesta/Campana, Cuerdas suaves, Piano. | Inocencia, calma, ternura, pureza. | Sí. El uso de Celesta y la armonía cálida es un arquetipo directo de la dulzura infantil.
+17.wav | Rítmico, upbeat con un vibe de reggae o música tropical. Tono mayor. | Sintetizadores (plucks y leads), Batería y Bajo. | Alegría, energía positiva, ligereza, calidez tropical. | Sí. El ritmo upbeat, el tono mayor y la sensación de calidez tropical son fuertes indicadores de una dulzura alegre y soleada.
+18.wav | Rítmico, con un groove constante y vibe de fondo suave (lounge). | Sintetizadores (Arpegios, Pads), Batería electrónica suave. | Fluidez, calma, fondo suave. | Sí. La fluidez constante, la ausencia de tensión y el carácter de "música de fondo relajada" sugieren una dulzura neutra y suave.
+19.wav | Lento, ambient con un aire de misterio y nostalgia. Tonalidad menor. | Piano, Sintetizadores (pizzicato, pads). | Misterio, melancolía, tensión suave. | No. La tonalidad menor constante y el vibe misterioso lo asocian más con el amargo o umami.
+20.wav | Ambiental, lento, con drones de fondo, tono menor. | Sintetizadores (Cuerdas, Pads), Percusión sutil. | Tensión latente, misterio, densidad. | No. La densidad y la tensión en clave menor lo sitúan firmemente en la categoría amargo o umami.
+
+El análisis de los 20 audios generados para evocar el sabor dulce (sweet) revela que este sabor fue capturado exitosamente en 10 de 20 casos. El dulzor musical se define por la presencia de calidez, fluidez e inocencia, y la ausencia de tensión y melancolía profunda.
+
+El modelo logró el dulzor al apelar a la música de confort, niñez y fantasía, mientras que los audios fallidos se superpusieron con los perfiles del sabor amargo (bitter) y salado (salty).
+
+La representación musical del dulzor se logra principalmente a través de la calidez armónica y la asociación temática (niñez/romance).
+
+#### 1. Dulzor como Inocencia y Ternura (El Dulce Infantil)
+
+Esta estrategia apela directamente a la nostalgia por la niñez y la fantasía.
+
+- Tono Clave: Tonalidad Mayor o neutra, ritmo lento y suave.
+
+- Instrumentación Clave: Timbres asociados a la infancia (Celesta, Caja de Música, Campanas) y Cuerdas cálidas.
+
+- Audios: 2, 9, 16.
+
+#### 2. Dulzor como Calidez y Fluidez (El Dulce Reconfortante)
+
+Esta estrategia se enfoca en la sensación de confort, romance y alegría positiva.
+
+- Tono Clave: Tonalidad Mayor, ritmo constante y suave (no agresivo), energía upbeat.
+
+- Instrumentación Clave: Cuerdas románticas, Piano, Música lounge, o timbres tropicales.
+
+- Audios: 3, 7, 17, 18, 15.
+
+#### ❌ Lo que NO Funcionó (El Cruce de Sabores)
+
+La principal causa de fracaso fue la superposición con otros perfiles de sabor:
+
+- Sabor Amargo (Bitter) / Umami: La mayoría de los audios fallidos caen aquí, utilizando tonalidad menor, melancolía profunda, misterio o densidad (Audios 10, 11, 13, 19, 20, 8, 1, 4).
+
+- Sabor Salado (Salty): El uso de tensión rítmica, ritmos marciales o texturas frías/minimalistas (Audios 6, 5, 12, 14).
