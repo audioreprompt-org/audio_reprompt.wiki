@@ -298,22 +298,14 @@ Cabe resaltar que las alucinaciones en las respuestas son inherentes a los LLM, 
 
 ## Fase 2: Elección del modelo generativo
 
+### Estrategia Metodológica
+
 - Generar muestras sintéticas para la totalidad `food_item` del [vocabulario de términos](https://github.com/audioreprompt-org/audio_reprompt/wiki/Cross-Modal-Prompt-Engineering#vocabularios-de-t%C3%A9rminos-culinarios) usando los modelos Chat-GPT4o y Chat-GPT5-nano.
 - Evaluar la consistencia y coherencia de las respuestas generadas para cada `food_item` y cada modelo mediante ANOVA.
+- Evaluar diferencias entre modelos para determinar si los modelos generan respuestas significativamente diferentes
+- Analizar variabilidad por alimento para identificar si diferentes alimentos producen respuestas distintas
+- Detectar interacciones para descubrir si el comportamiento del modelo varía según el tipo de alimento
 
-
-
-### ANOVA Fase 2
-
-### Objetivos del Análisis
-
-1. **Evaluar diferencias entre modelos**: Determinar si los modelos generan respuestas significativamente diferentes
-2. **Analizar variabilidad por alimento**: Identificar si diferentes alimentos producen respuestas distintas
-3. **Detectar interacciones**: Descubrir si el comportamiento del modelo varía según el tipo de alimento
-
----
-
-## Estrategia Metodológica
 
 ### 1. Diseño Experimental
 
