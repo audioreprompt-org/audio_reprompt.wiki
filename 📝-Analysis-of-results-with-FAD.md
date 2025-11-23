@@ -109,53 +109,55 @@ Audio | Tono / Sensación | Instrumentación | Cualidad Emocional | Evoca Sabor 
 28.wav | Elegante, nostálgico, ritmo suave. | Guitarra acústica con delay, pads, percusión suave. | Nostalgia, agridulce, reflexión tranquila. | Sí. Amargura sofisticada y melancólica, tipo “agridulce”.
 29.wav | Meditativo, lento, con influencia oriental/new age. | Sintetizador (flauta/campanas), arpegios, pads, vibráfono. | Reflexión, contemplación, calma; tono ambiguo. | No. Demasiado etéreo; evoca paz más que amargura.
 30.wav | Relajado, chill, beat suave y simple. | Teclado (Rhodes), batería electrónica suave, bajo simple. | Relax, simplicidad, desenfoque. | No. Falta tensión o melancolía; más neutral que amargo.
+31.wav | Dreamy, introspective, sad, atmospheric. | Synthesizer (soft pads, clear lead melody), Light percussion. | Melancholy, quiet sadness, a sense of loss. | Sí (Amargura melancólica y resignada).
 32.wav | Enérgico, rítmico, con un groove marcado y un aire de música para videojuegos o action movie. | Bajo y batería (ritmo funk o breakbeat), Sintetizadores (leads y arpegios). | Urgencia, movimiento, tensión activa, pero en un contexto de acción, no de melancolía. | No. Aunque tiene tensión y es menor, la energía rítmica y el drive son más característicos de la acción o el suspense que del sabor amargo, que suele ser más estático o reflexivo.
 33.wav | Ambiental, expansivo, con un aire de new age o meditación, pero con un fondo ambiguo. | Sintetizadores (pads cálidos), Voces sintéticas (choir), Ruido de fondo sutil. | Calma, espiritualidad, trascendencia. El sonido es muy full y rico armónicamente, pero estático. | No. A pesar de ser algo introspectivo, la calidez y plenitud de los pads y la falta de tensión activa lo alejan de la amargura; es demasiado dulce o neutralmente espiritual.
 34.wav | Rítmico, rock alternativo o indie, con un groove constante y melodía simple. | Guitarra eléctrica (con drive), Bajo, Batería, Teclado (capas de fondo). | Energía media, movimiento, familiaridad. Es catchy pero usa acordes menores. | No. Aunque tiene un tono menor, el groove y la estructura de canción pop/rock lo hacen demasiado accesible y upbeat (a pesar de la armonía). Le falta la densidad o la introspección del sabor bitter.
 35.wav | Simple, rítmico, minimalista, con una melodía repetitiva que da un aire de ensueño. | Sintetizadores (plucks y pads), Batería simple (caja, hi-hat), Bajo. | Sueño, repetición, cierta frialdad. La armonía es menor pero no agresiva. | Sí. La cualidad repetitiva, la instrumentación sintética "fría" y el loop constante crean una amargura monótona y persistente, como la de estar atrapado en un mismo pensamiento.
 36.wav | Melancólico, contemplativo, con una sensación de misterio sutil. Tonalidad menor. | Flauta o Oboe (melodía principal), Piano (arpegios y acordes de fondo), Cuerdas suaves. | Introspección, tristeza resignada, calma. La disonancia es suave, más una tensión armónica que un conflicto. | Sí. La melodía pausada y la textura suave pero fría del piano y el viento evocan una amargura tranquila y reflexiva, como el regusto persistente de un error pasado.
+37.wav | Relentless, mechanical, focused. | Synthesizer (clean bass and high melody), Drum machine. | Focus, anxiety, mechanical precision, lack of warmth. | Sí (Amargura fría/química).
 38.wav | Híbrido entre música de circo o cabaret y rock tenso. Muy rítmico y con cambios dinámicos. | Piano, Sintetizador (como acordeón o clave), Percusión (fuerte beat), Bajo. | Frenesí, excitación, locura, tensión teatral. Tonalidad menor. | Sí. El tono "loco" y la combinación de elementos circenses con el beat insistente genera una amargura irónica o cínica, el sabor de una risa vacía.
 39.wav | Denso, misterioso, con un drone persistente y un feeling de banda sonora oscura. | Sintetizadores (drones de fondo), Piano o Campana (notas aisladas), Cuerdas (notas largas y graves). | Soledad, miedo, desolación, profunda tristeza. El drone genera una tensión continua y latente. | Sí. La inmensa sensación de vacío y la resonancia profunda de las notas graves crean una amargura existencial y solitaria, como un desierto emocional.
 40.wav | Melodramático, con influencias de tango o cabaret oscuro, muy teatral. | Piano (melodía principal y acordes pesados), Percusión (ritmo marcado), Cuerdas (frases largas). | Drama, tensión emocional, conflicto interno. El piano es muy dominante y el tempo es lento y reflexivo. | Sí. El tono pesado del piano, la lentitud dramática y la fuerte sensación de conflicto emocional encajan muy bien con la amargura teatral y doliente.
 
-El análisis de los audios (21 a 40) generados para evocar el "sabor bitter" o amargo revela que la mayoría (13 de 18) lograron capturar exitosamente esta sensación, utilizando un conjunto consistente de técnicas musicales centradas en la tensión, la melancolía, y la frialdad/disonancia.
+El análisis de los 20 audios revela que la mayoría (15 de 20) lograron capturar con éxito la sensación de amargura, utilizando la tensión, la melancolía, y la frialdad/disonancia como herramientas clave.
 
-La música que logró evocar el sabor "bitter" se clasificó en tres categorías principales basadas en la cualidad de la amargura que representaban:
+El modelo utilizó consistentemente el modo menor y el tempo lento/estático para transmitir la sensación de amargura. Los audios se dividieron en tres categorías principales, que representan diferentes matices del sabor bitter:
 
 #### 1. Amargura Melancólica y Reflexiva (Bitter Introspectivo)
 
-Esta es la forma más común, lograda a través de la tristeza aceptada o la nostalgia agridulce.
+Esta representa una tristeza aceptada o una nostalgia agridulce, la forma más clásica de amargura.
 
 - Tono: Lento, Tonalidad Menor, Baja dinámica.
 
-- Instrumentación: Instrumentos acústicos o clásicos (Piano, Cuerdas, Vientos), a menudo con reverb o delay.
+- Instrumentación Clave: Instrumentos acústicos o clásicos (Piano, Cuerdas, Vientos), que añaden una textura orgánica a la tristeza.
 
-- Ejemplos: Audio 23, 24, 28, 36.
+- Audios: 23, 24, 28, 36, 31.
 
 #### 2. Amargura Áspera y Activa (Bitter Tensional)
 
-Esta evoca una sensación de frustración, cinismo o un sabor químico/quemado.
+Esta evoca una sensación de frustración, cinismo, o un sabor químico y persistente.
 
-- Tono: Alto nivel de tensión armónica (disonancia sutil o drone), o groove insistente/frenético.
+- Tono Clave: Ritmo insistente, drones o disonancia activa, groove frenético.
 
-- Instrumentación: Guitarras con drive, Percusión fuerte/rápida, Sintetizadores fríos, Noise y efectos de distorsión.
+- Instrumentación Clave: Guitarras con drive, Sintetizadores fríos o metálicos, Percusión rápida y Noise.
 
-- Ejemplos: Audio 26, 27, 22, 38, 35.
+- Audios: 26, 27, 22, 38, 35, 37.
 
 #### 3. Amargura Existencial y Dramática (Bitter Denso)
 
-Esta representa la desolación, el vacío o el conflicto emocional intenso.
+Esta representa la desolación, el vacío o el conflicto emocional intenso y teatral.
 
-- Tono: Muy grave, lento, con sensación de peso y amplitud.
+- Tono Clave: Muy grave, lento, con fuerte resonancia y peso.
 
-- Instrumentación: Drones de sintetizador o cuerdas muy bajas, Pads atmosféricos amplios, Piano muy pesado y resonante.
+- Instrumentación Clave: Drones de sintetizador o cuerdas muy bajas, Piano muy pesado y Teatralidad dramática.
 
 - Ejemplos: Audio 39, 40.
 
 #### ❌ Lo que NO es Amargo
 
-Los audios que fallaron típicamente se inclinaron hacia emociones o sensaciones que neutralizan la amargura:
+La sensación de amargura fue neutralizada por el uso de elementos que generan calidez, accesibilidad o acción:
 
-- Calidez y Espiritualidad: El uso de pads amplios y armónicos sin tensión (Audio 33, 29, 25).
+- Calidez y Suavidad: Audios que eran demasiado cálidos, espirituales, o lounge (Audio 33, 29, 25).
 
-- Acción y Drive: La presencia de un ritmo muy marcado y energético, característico de bandas sonoras de acción o rock catchy, que impide la reflexión (Audio 21, 32, 34).
+- Energía y Upbeat: La presencia de un ritmo muy marcado y enérgico, característico de música de acción o rock upbeat (Audio 21, 32, 34).
