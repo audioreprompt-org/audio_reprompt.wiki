@@ -88,7 +88,7 @@ Con este prompt observamos que el LLM responde respetando el formato de salida e
 Similar a la [variación 1](https://github.com/audioreprompt-org/audio_reprompt/wiki/Cross-Modal-Prompt-Engineering/_edit#variaci%C3%B3n-1), agrega una regla para guiar al LLM a establecer la etiqueta `No Label` cuando no pueda reconocer un `food_item` como una comida o cuando no pueda dar una respuesta dentro del espacio de respuesta.
 
 ```
-Survey on associations between sensations, emotions, and tastes of `{}`. Answer briefly:
+Survey on associations between sensations, emotions, and tastes of `{food_item}`. Answer briefly:
 
 1. Chemical flavor profile - top 3 sensation terms
 2. Human responses - top 3 physiological effects
@@ -284,9 +284,9 @@ Objetivos del Análisis
 |----|----|
 |<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/3b0c9d48-28a6-430a-b0c0-d369832a2141" />|<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/d993751d-3277-4564-8261-eb173b4d83ce" />|
 
-- El LLM asignó la emoción (Emotion) "hapiness" consistentemente para todas las muestras con la variación 2, mientras que con la variación 3 hubo algunas muestras con `No Label` o con un formato no válido.
-- En comparación a la variación 2, la variación 3 presentó una mayor incidencia de respuestas `No Label` para las dimensiones Temperature, Taste, Color.
-- Ambas variaciones presentan distribuciones de términos similares en todas las dimensiones. Lo que indica que su consistencia en las respuestas es similar cuando no hay alucionaciones.
+- Con la variación 3, el LLM asignó la emoción (Emotion) "happiness" consistentemente para todas la mayoría de muestras y algunas con "No Label".  Por otra parte, con la variación 2 observamos un mejor comportamiento para Emotions con valores como "happiness" y "nostalgic".
+- En comparación a la variación 2, la variación 3 presentó una mayor incidencia de respuestas `No Label` para las dimensiones Temperature, Emotions, Taste, Color.
+- Ambas variaciones presentan distribuciones de términos similares en todas las dimensiones. Lo que indica que su consistencia en las respuestas es similar cuando no hay alucinaciones.
 
 **Comparativa de la diversidad léxica**
 
@@ -352,30 +352,15 @@ Cabe resaltar que las alucinaciones en las respuestas son inherentes a los LLM, 
 - Detectar interacciones para descubrir si el comportamiento del modelo varía según el tipo de alimento
 
 
-### 1. Diseño Experimental
+#### Diseño Experimental
 
-#### Dataset Analizado
-- **Total de muestras**: 1,399 observaciones
-- **Modelos comparados**: 2
-  - `gpt-4o-mini-2024-07-18`
-  - `gpt-5-nano-2025-08-07`
-- **Items de comida**: 70 alimentos únicos
-- **Muestras por alimento**: ~10 por modelo (~20 total)
-- **Dimensiones semánticas**: `sensations` (sensaciones químicas), `human_responses` (respuestas fisiológicas), `temperature` (temperatura asociada), `texture` (características de textura), `emotions` (emociones evocadas), `color` (color asociado), `taste` (sabor básico).
-
-<img width="1480" height="480" alt="image" src="https://github.com/user-attachments/assets/71c66bd9-a894-4a2d-80b0-e47304f7c5a9" />
-
-
-### 2. Tipo de ANOVA: Dos Vías (Two-Way ANOVA)
-
-#### Justificación
 Se eligió ANOVA de dos vías porque tenemos:
 - **Dos factores independientes**:
   1. **Factor A**: `model_used` (2 niveles)
   2. **Factor B**: `food_item` (70 niveles)
 - **Una variable dependiente**: Métricas numéricas extraídas de cada dimensión
 
-#### Modelo Estadístico
+**Modelo Estadístico**
 
 ```
 Y_ijk = μ + α_i + β_j + (αβ)_ij + ε_ijk
@@ -388,21 +373,16 @@ Donde:
 - (αβ)_ij = interacción modelo × food_item
 - ε_ijk = error aleatorio
 ```
-
-### 3. Transformación de Datos: Texto a Numérico
-
 Dado que las dimensiones son textuales (ej: "rich, creamy, aromatic"), se extrajeron las siguientes métricas cuantitativas:
 
 | Métrica | Descripción | Interpretación |
 |---------|-------------|----------------|
 | **term_count** | Número de términos separados por underscore | Mayor = respuesta más detallada |
-| **avg_term_length** | Longitud promedio de los términos | Mayor = términos más complejos |
 | **unique_term_ratio** | Ratio de términos únicos / total | Mayor = mayor diversidad léxica |
-| **total_char_length** | Longitud total de la cadena | Mayor = respuesta más extensa |
 
-**Análisis principal**: Se utilizó `unique_term_ratio` como variable dependiente primaria.
+> Análisis principal: Se utilizó `unique_term_ratio` como variable dependiente primaria.
 
-### 4. Efectos Analizados
+**Efectos Analizados**
 
 |Efecto|Hipótesis nula|Hipótesis alterna|Interpretación|
 | :--- | :---: | :---: | :---: |
@@ -410,17 +390,7 @@ Dado que las dimensiones son textuales (ej: "rich, creamy, aromatic"), se extraj
 |Efecto Principal del Alimento|($H_0$)**: $A_i = A_j,\ \forall\, i, j \text{ con } i \ne j$|($H_1$)**: $\exists\, i, j \text{ con } A_i \ne A_j$|¿Los diferentes alimentos producen respuestas significativamente diferentes?|
 |Efecto de Interacción|No hay interacción modelo × alimento||¿El comportamiento del modelo depende del tipo de alimento?|
 
-### 5. Verificación de Supuestos
-
-Para cada análisis se verificaron:
-
-1. **Normalidad**: Test de Shapiro-Wilk por grupo
-2. **Homogeneidad de varianzas**: Test de Levene
-3. **Independencia**: Garantizada por el diseño experimental
-
-**Nota**: El ANOVA es robusto ante violaciones moderadas de normalidad, especialmente con muestras grandes. En este caso tenemos una muestra de 1400 resultados.
-
-### 6. Tamaño del Efecto (Effect Size)
+**Tamaño del Efecto (Effect Size)**
 
 Se calculó **Eta-cuadrado (η²)** para medir la magnitud práctica de las diferencias:
 
@@ -430,13 +400,24 @@ Se calculó **Eta-cuadrado (η²)** para medir la magnitud práctica de las dife
 
 > **Importancia**: Un efecto estadísticamente significativo (p < 0.05) puede no ser prácticamente relevante si η² es pequeño.
 
-### 7. Corrección por Comparaciones Múltiples
-
 Con 7 dimensiones y 3 efectos por dimensión (21 pruebas estadísticas):
 - **Nivel de significancia ajustado**: α = 0.05 / 21 ≈ 0.0024 (corrección de Bonferroni)
 - **Enfoque práctico**: Reportar tanto significancia nominal (p < 0.05) como ajustada
 
-### 8. Resultados:
+**Dataset Analizado**
+- **Total de muestras**: 1,399 observaciones
+- **Modelos comparados**: 2
+  - `gpt-4o-mini-2024-07-18`
+  - `gpt-5-nano-2025-08-07`
+- **Items de comida**: 70 alimentos únicos
+- **Muestras por alimento**: ~10 por modelo (~20 total)
+- **Dimensiones semánticas**: `sensations` (sensaciones químicas), `human_responses` (respuestas fisiológicas), `temperature` (temperatura asociada), `texture` (características de textura), `emotions` (emociones evocadas), `color` (color asociado), `taste` (sabor básico).
+
+<img width="1480" height="480" alt="image" src="https://github.com/user-attachments/assets/71c66bd9-a894-4a2d-80b0-e47304f7c5a9" />
+
+
+
+### Resultados:
 
 Los resultados de la ANOVA por variable se pueden apreciar en la siguiente tabla:
 
@@ -466,7 +447,7 @@ En general, se evidencia que:
 
 > Significancia: *** p<0.001, ** p<0.01, * p<0.05, ns = no significativo
 
-### 9. Análisis Adicionales:
+### Análisis Adicionales:
 
 Adicional al ANOVA, se realizaron análisis visuales sobre las respuestas de los modelos:
 
@@ -479,7 +460,7 @@ El serultado se puede apreciar en la siguiente imagen:
 
 <img width="581" height="384" alt="image" src="https://github.com/user-attachments/assets/39a7ce22-c939-4d28-8740-0f1a9d226a30" />
 
-De lo cual concluimos que:
+### Conclusiones
 
 - Ambos modelos tienen valores bajos ($<0.03$), lo cual indica que las respuestas son diversas o semánticamente dispersas, algo esperable en modelos generativos.
 - El modelo GPT5 nano muestra un aumento leve ($+0.0048$ 0.021 vs 0.016) lo que sugiere mayor cohesión semántica en sus respuestas.
