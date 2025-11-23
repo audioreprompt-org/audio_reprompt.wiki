@@ -417,7 +417,7 @@ Con 7 dimensiones y 3 efectos por dimensión (21 pruebas estadísticas):
 
 
 
-### Resultados:
+### Resultados
 
 Los resultados de la ANOVA por variable se pueden apreciar en la siguiente tabla:
 
@@ -447,7 +447,7 @@ En general, se evidencia que:
 
 > Significancia: *** p<0.001, ** p<0.01, * p<0.05, ns = no significativo
 
-### Análisis Adicionales:
+### Análisis Adicionales
 
 Adicional al ANOVA, se realizaron análisis visuales sobre las respuestas de los modelos:
 
@@ -460,10 +460,12 @@ El serultado se puede apreciar en la siguiente imagen:
 
 <img width="581" height="384" alt="image" src="https://github.com/user-attachments/assets/39a7ce22-c939-4d28-8740-0f1a9d226a30" />
 
-### Conclusiones
+### Conclusiones y mejor modelo
 
 - Ambos modelos tienen valores bajos ($<0.03$), lo cual indica que las respuestas son diversas o semánticamente dispersas, algo esperable en modelos generativos.
 - El modelo GPT5 nano muestra un aumento leve ($+0.0048$ 0.021 vs 0.016) lo que sugiere mayor cohesión semántica en sus respuestas.
 - El modelo GPT4 logra una consistencia más alta (0.53 vs 0.44) lo cual indica que sus respuestas son más uniformes.
 - El modelo GPT5, aunque es levemente más coherente, presenta mayor variabilidad, ya que sus descriptores fluctúan más entre alimentos.
+
+El modelo seleccionado para la generación de muestras sintéticas es **gpt-4o-mini-2024-07-18**.
 
