@@ -94,7 +94,7 @@ Survey on associations between sensations, emotions, and tastes of `{food_item}`
         2. Human responses - top 3 physiological effects
         3. Temperature - choose: hot, warm, cold, iced
         4. Texture - top 3 texture terms
-        5. Emotions - choose: anger, disgust, fear, happiness, sadness, surprise
+        5. Emotions - choose: anger, disgust, fear, happiness, sadness, surprise, nostalgia
         6. Color - choose: black, blue, brown, green, gray, orange, pink, purple, red, white, yellow
         7. Taste - choose: sweet, bitter, salty, sour
 
@@ -127,14 +127,7 @@ Objetivos del Análisis
 - **Modelos usado**: `gpt-4o-mini-2024-07-18`
 - **Items de comida**: 1 (Chocolate)
 - **Muestras por alimento**: 10
-- **Dimensiones semánticas**: 7
-  - `sensations` (sensaciones químicas)
-  - `human_responses` (respuestas fisiológicas)
-  - `temperature` (temperatura asociada)
-  - `texture` (características de textura)
-  - `emotions` (emociones evocadas)
-  - `color` (color asociado)
-  - `taste` (sabor básico)
+- **Dimensiones semánticas**: `sensations` (sensaciones químicas), `human_responses` (respuestas fisiológicas), `temperature` (temperatura asociada), `texture` (características de textura), `emotions` (emociones evocadas), `color` (color asociado), `taste` (sabor básico).
 
 <img width="1489" height="593" alt="image" src="https://github.com/user-attachments/assets/066709cc-c437-420c-a36f-114bd93234fe" />
 
@@ -153,14 +146,7 @@ Objetivos del Análisis
 - **Modelos usado**: `gpt-4o-mini-2024-07-18`
 - **Items de comida**: 30
 - **Muestras por alimento**: 10
-- **Dimensiones semánticas**: 7
-  - `sensations` (sensaciones químicas)
-  - `human_responses` (respuestas fisiológicas)
-  - `temperature` (temperatura asociada)
-  - `texture` (características de textura)
-  - `emotions` (emociones evocadas)
-  - `color` (color asociado)
-  - `taste` (sabor básico)
+- **Dimensiones semánticas**: `sensations` (sensaciones químicas), `human_responses` (respuestas fisiológicas), `temperature` (temperatura asociada), `texture` (características de textura), `emotions` (emociones evocadas), `color` (color asociado), `taste` (sabor básico).
 
 <img width="1585" height="1573" alt="image" src="https://github.com/user-attachments/assets/c8ae623e-9dfa-4442-a3b4-09cf08394685" />
 
@@ -199,15 +185,7 @@ Objetivos del Análisis
   - `gpt-5-nano-2025-08-07`
 - **Items de comida**: 70 alimentos únicos
 - **Muestras por alimento**: ~10 por modelo (~20 total)
-- **Dimensiones semánticas**: 7
-  - `sensations` (sensaciones químicas)
-  - `human_responses` (respuestas fisiológicas)
-  - `temperature` (temperatura asociada)
-  - `texture` (características de textura)
-  - `emotions` (emociones evocadas)
-  - `color` (color asociado)
-  - `taste` (sabor básico)
-
+- **Dimensiones semánticas**: `sensations` (sensaciones químicas), `human_responses` (respuestas fisiológicas), `temperature` (temperatura asociada), `texture` (características de textura), `emotions` (emociones evocadas), `color` (color asociado), `taste` (sabor básico).
 
 <img width="1480" height="480" alt="image" src="https://github.com/user-attachments/assets/71c66bd9-a894-4a2d-80b0-e47304f7c5a9" />
 
@@ -250,19 +228,11 @@ Dado que las dimensiones son textuales (ej: "rich, creamy, aromatic"), se extraj
 
 ### 4. Efectos Analizados
 
-#### A. Efecto Principal del Modelo
-- **Hipótesis nula ($H_0$)**: $M_1=M_2$
-- **Hipótesis alterna ($H_1$)**: $M1 \neq M_2$
-- **Interpretación**: ¿Los modelos generan respuestas significativamente diferentes?
-
-#### B. Efecto Principal del Alimento
-- **Hipótesis nula ($H_0$)**: $A_i = A_j,\ \forall\, i, j \text{ con } i \ne j$
-- **Hipótesis alterna ($H_1$)**: $\exists\, i, j \text{ con } A_i \ne A_j$
-- **Interpretación**: ¿Los diferentes alimentos producen respuestas significativamente diferentes?
-
-#### C. Efecto de Interacción
-- **Hipótesis nula (H₀)**: No hay interacción modelo × alimento
-- **Interpretación**: ¿El comportamiento del modelo depende del tipo de alimento?
+|Efecto|Hipótesis nula|Hipótesis alterna|Interpretación|
+| :--- | :---: | :---: | :---: |
+|Efecto Principal del Modelo|($H_0$)**: $M_1=M_2$|($H_1$)**: $M1 \neq M_2$|¿Los modelos generan respuestas significativamente diferentes?|
+|Efecto Principal del Alimento|($H_0$)**: $A_i = A_j,\ \forall\, i, j \text{ con } i \ne j$|($H_1$)**: $\exists\, i, j \text{ con } A_i \ne A_j$|¿Los diferentes alimentos producen respuestas significativamente diferentes?|
+|Efecto de Interacción|No hay interacción modelo × alimento||¿El comportamiento del modelo depende del tipo de alimento?|
 
 ### 5. Verificación de Supuestos
 
