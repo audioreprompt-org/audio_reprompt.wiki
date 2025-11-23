@@ -276,12 +276,17 @@ Objetivos del Análisis
   </tbody>
 </table>
 
-- 
+- Observamos que, para ambas variaciones del prompt, en la dimensiones Temperature, Texture, Color y Taste presentan un número de términos únicos que excede su correspondiente espacio de respuesta.  Esto nos indica que hay alimentos `food_item` cuyas respuestas pueden tener alucinaciones generadas por LLM.
+- También vemos que la variación 3 presenta ligeramente menor número de términos en las respuestas, lo que indica respuestas menos detalladas para algunas comidas `food_item`.  Esto se observó sobretodo en las dimensiones Sensations, Human responses y Texture donde el LLM respondió con menos de 3 términos.
+- La variación 3 presenta una diversidad léxica ligeramente mayor.  Aunque, al revisar la distribución de los términos observamos que esa mayor diversidad viene de alucinaciones.
 
 |Variación 2|Variación 3|
 |----|----|
 |<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/c8ae623e-9dfa-4442-a3b4-09cf08394685" />|<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/48845bec-57a5-4697-a869-a8031a04f529" />|
 
+- El LLM asignó la emoción (Emotion) "hapiness" consistentemente para todas las muestras con la variación 2, mientras que con la variación 3 hubo algunas muestras con `No Label` o con un formato no válido.
+- En comparación a la variación 2, la variación 3 presentó una mayor incidencia de respuestas `No Label` para las dimensiones Temperature, Taste, Color.
+- Ambas variaciones presentan distribuciones de términos similares en todas las dimensiones. Lo que indica que su consistencia en las respuestas es similar cuando no hay alucionaciones.
 
 ***
 
