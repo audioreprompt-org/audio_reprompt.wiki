@@ -157,7 +157,7 @@ Objetivos del Análisis
 - **Modelos usado**: `gpt-4o-mini-2024-07-18`
 - **Items de comida**: 1 (Chocolate)
 - **Muestras por alimento**: 10
-- **Prompt utilizados**: Variación 2
+- **Prompt utilizados**: [Variación 2](https://github.com/audioreprompt-org/audio_reprompt/wiki/Cross-Modal-Prompt-Engineering/_edit#variaci%C3%B3n-2)
 - **Dimensiones semánticas**: `sensations` (sensaciones químicas), `human_responses` (respuestas fisiológicas), `temperature` (temperatura asociada), `texture` (características de textura), `emotions` (emociones evocadas), `color` (color asociado), `taste` (sabor básico).
 
 ***Resultados***
@@ -172,10 +172,11 @@ Objetivos del Análisis
 |**Color**            |10|1|0.10|
 |**Taste**            |10|1|0.10|
 
-- Observamos una mayor variabilidad en las dimensiones de sensaciones químicas, respuestas fisiológicas y textura.  Estas presentan un mayor número de términos únicos entre las muestras generadas para `Chocolate`.
-- Las dimensiones temperatura, color, emoción y sabor cuyo espacio de respuesta estaba delimitado por una lista  presentaron una alta consistencia.
+- Observamos una mayor diversidad léxica en las dimensiones Sensations y Human Responses y Texture.  Estas presentan un mayor número de términos únicos entre las muestras generadas para `Chocolate`.   
+- Las dimensiones Temperature, Color, Emotions y Taste, cuyo espacio de respuesta estaba delimitado por una lista, presentaron una alta consistencia asignando un mismo descriptor respectivo a cada dimensión en todas las muestras.
+- Observamos entonces que el LLM genera muestras sintéticas de descriptores cross modales de manera consistente y manteniendo una diversidad léxica moderada a baja lo que permite reproducir el patrón de respuesta para un alimento dado.
 
-> **Nota**: En una revisión con los expertos, se validó que las muestras generadas reflejaban las correspondencias crossmodales de experiencias sensoriales para el `food_item` evaluado.
+> **Nota**: En una revisión con los expertos, se validó que las muestras generadas reflejaban las correspondencias crossmodales de experiencias sensoriales para el alimento `food_item` evaluado (Chocolate).
 
 <img width="1589" height="1573" alt="image" src="https://github.com/user-attachments/assets/53218d8a-a555-4c0f-8dfa-a4cf4225d6af" />
 
@@ -186,7 +187,7 @@ Objetivos del Análisis
 - **Modelos usado**: `gpt-4o-mini-2024-07-18`
 - **Items de comida**: 30
 - **Muestras por alimento**: 10
-- **Prompt utilizados**: Variación 2 y variación 3
+- **Prompt utilizados**: [Variación 2](https://github.com/audioreprompt-org/audio_reprompt/wiki/Cross-Modal-Prompt-Engineering/_edit#variaci%C3%B3n-2) y [variación 3](https://github.com/audioreprompt-org/audio_reprompt/wiki/Cross-Modal-Prompt-Engineering/_edit#variaci%C3%B3n-3)
 - **Dimensiones semánticas**: `sensations` (sensaciones químicas), `human_responses` (respuestas fisiológicas), `temperature` (temperatura asociada), `texture` (características de textura), `emotions` (emociones evocadas), `color` (color asociado), `taste` (sabor básico).
 
 ***Resultados***
@@ -258,7 +259,7 @@ Objetivos del Análisis
       <td>Color</td>
       <td>302</td>
       <td>296</td> 
-      <td>1</td>
+      <td>9</td>
       <td>14</td> 
       <td>0.03</td>
       <td>0.047</td> 
@@ -267,7 +268,7 @@ Objetivos del Análisis
       <td>Taste</td>
       <td>314</td>
       <td>304</td> 
-      <td>1</td>
+      <td>9</td>
       <td>10</td> 
       <td>0.029</td>
       <td>0.033</td> 
@@ -275,10 +276,11 @@ Objetivos del Análisis
   </tbody>
 </table>
 
+- 
+
 |Variación 2|Variación 3|
 |----|----|
 |<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/c8ae623e-9dfa-4442-a3b4-09cf08394685" />|<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/48845bec-57a5-4697-a869-a8031a04f529" />|
-**Variación 2**
 
 
 ***
