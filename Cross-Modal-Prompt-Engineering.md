@@ -288,6 +288,51 @@ Objetivos del Análisis
 - En comparación a la variación 2, la variación 3 presentó una mayor incidencia de respuestas `No Label` para las dimensiones Temperature, Taste, Color.
 - Ambas variaciones presentan distribuciones de términos similares en todas las dimensiones. Lo que indica que su consistencia en las respuestas es similar cuando no hay alucionaciones.
 
+**Comparativa de la diversidad léxica**
+
+**Por item de comida**
+
+|Food Item| Mean (Variación 2) | Var (Variación 2) | Min (Variación 2) | Max (Variación 2) |Mean (Variación 3) | Var (Variación 3) | Min (Variación 3) | Max (Variación 3) |
+| :--- | :---: | :---: | :---: | :---: |:---: | :---: | :---: | :---: |
+|Chocolate | 0.961538 | 0.001644 | 0.923077 | 1.0| 0.984615 | 0.001052 | 0.923077 | 1.0|
+|Orange Juice | 0.984615 | 0.001052 | 0.923077 | 1.0| 0.992308 | 0.000592 | 0.923077 | 1.0|
+|Popcorn | 0.961538 | 0.001644 | 0.923077 | 1.0| 0.946154 | 0.002696 | 0.846154 | 1.0|
+|Yogurt | 0.923077 | 0.0 | 0.923077 | 0.923077| 0.923077 | 0.0 | 0.923077 | 0.923077|
+|aperol | 0.969231 | 0.002893 | 0.846154 | 1.0| 0.802814 | 0.124067 | 0.142857 | 1.0|
+|brazilian caipiriña | 0.915385 | 0.003222 | 0.846154 | 1.0| 0.947253 | 0.002463 | 0.857143 | 1.0|
+|brazilian feijoada | 1.0 | 0.0 | 1.0 | 1.0| 0.984615 | 0.001052 | 0.923077 | 1.0|
+|chocolate cookies | 0.984615 | 0.001052 | 0.923077 | 1.0| 0.984615 | 0.001052 | 0.923077 | 1.0|
+|coffee | 0.992308 | 0.000592 | 0.923077 | 1.0| 0.984615 | 0.001052 | 0.923077 | 1.0|
+|creamy peas | 0.930769 | 0.001907 | 0.846154 | 1.0| 0.976923 | 0.001381 | 0.923077 | 1.0|
+|croissant | 0.976923 | 0.001381 | 0.923077 | 1.0| 0.946154 | 0.001381 | 0.923077 | 1.0|
+|curry chicken | 0.946154 | 0.001381 | 0.923077 | 1.0| 0.938462 | 0.001052 | 0.923077 | 1.0|
+|fish and chips | 0.961538 | 0.001644 | 0.923077 | 1.0| 0.946154 | 0.001381 | 0.923077 | 1.0|
+|honey apple cake | 0.992308 | 0.000592 | 0.923077 | 1.0| 0.961538 | 0.001644 | 0.923077 | 1.0|
+|lavender sorbet | 0.992308 | 0.000592 | 0.923077 | 1.0| 0.938462 | 0.002367 | 0.846154 | 1.0|
+|mascarpone tiramisu | 0.869231 | 0.002696 | 0.846154 | 1.0| 0.884615 | 0.002959 | 0.846154 | 1.0|
+|meatballs | 0.930769 | 0.001907 | 0.846154 | 1.0| 0.938462 | 0.001052 | 0.923077 | 1.0|
+|pasta carbonara | 0.923077 | 0.0 | 0.923077 | 0.923077| 0.907692 | 0.001052 | 0.846154 | 0.923077|
+|pistachio cake | 0.930769 | 0.000592 | 0.923077 | 1.0| 0.930769 | 0.000592 | 0.923077 | 1.0|
+|poached egg | 1.0 | 0.0 | 1.0 | 1.0| 0.976923 | 0.001381 | 0.923077 | 1.0|
+|pumpkin cookies | 0.901099 | 0.001261 | 0.846154 | 0.923077| 0.903077 | 0.003211 | 0.800000 | 1.0|
+|ranch noodles | 0.946154 | 0.001381 | 0.923077 | 1.0| 0.478022 | 0.187719 | 0.142857 | 1.0|
+|ricotta roll | 0.969231 | 0.001578 | 0.923077 | 1.0| 0.930769 | 0.003222 | 0.846154 | 1.0|
+|salmon cooked | 1.0 | 0.0 | 1.0 | 1.0| 1.0 | 0.0 | 1.0 | 1.0|
+|shrimp creole | 0.969231 | 0.001578 | 0.923077 | 1.0| 0.946154 | 0.001381 | 0.923077 | 1.0|
+|strawberry | 0.946154 | 0.001381 | 0.923077 | 1.0| 0.976923 | 0.001381 | 0.923077 | 1.0|
+|sweet potato pone | 0.915385 | 0.000592 | 0.846154 | 0.923077| 0.923077 | 0.0 | 0.923077 | 0.923077|
+|tacos | 0.969231 | 0.001578 | 0.923077 | 1.0| 0.984615 | 0.001052 | 0.923077 | 1.0|
+|teriyaki marinade | 0.923077 | 0.001315 | 0.846154 | 1.0| 0.923077 | 0.0 | 0.923077 | 0.923077|
+|thai spring rolls | 1.0 | 0.0 | 1.0 | 1.0| 0.992308 | 0.000592 | 0.923077 | 1.0|	
+
+**Por variación de prompt**
+
+|Prompt| mean | var | min | max|
+|:--|:--|:-- |:--|:--|
+|Variación 2 | 0.9562 | 0.0022 | 0.8462 | 1.0 |
+|Variación 3 | 0.9318 | 0.0192 | 0.1429 | 1.0 |
+
+
 ### Mejor prompt
 
 Aunque ambas variaciones de prompt tuvieron comportamientos simulares desde un punto de vista cuantitivo. El prompt variación 2 es el que mejor se ajusta a las expectativas de formato, criterio de expertos y consistencia. Adicional a esto, y desde un punto de vista de costo eficiencia, la variación 2 tiene menos texto lo que implica que LLM debe procesar menos tokens de entrada y por tanto menor costo y tiempo de procesamiento.
