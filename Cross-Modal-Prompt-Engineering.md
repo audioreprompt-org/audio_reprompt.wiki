@@ -275,13 +275,10 @@ Objetivos del Análisis
   </tbody>
 </table>
 
+|Variación 2|Variación 3|
+|----|----|
+|<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/c8ae623e-9dfa-4442-a3b4-09cf08394685" />|<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/48845bec-57a5-4697-a869-a8031a04f529" />|
 **Variación 2**
-
-<img width="1585" height="1573" alt="image" src="https://github.com/user-attachments/assets/c8ae623e-9dfa-4442-a3b4-09cf08394685" />
-
-**Variación 3**
-
-<img width="1586" height="1573" alt="image" src="https://github.com/user-attachments/assets/48845bec-57a5-4697-a869-a8031a04f529" />
 
 
 ***
