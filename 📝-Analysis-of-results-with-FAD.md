@@ -49,7 +49,10 @@ Por lo tanto:
 
 Conclusión: El reprompting no distorsiona ni cambia demasiado el perfil general del audio, más bien actúa como una refinación suave, conservando propiedades globales del sonido.
 
+### 2. FAD General: Spanio vs. Reprompt
 
+La distancia FAD entre los audios base (audios_spanio) y los audios reprompted es de 0.4397. Este puntaje es significativamente más alto que el puntaje Prompt vs. Reprompt. Un FAD de 0.4397 indica una distancia perceptual notable entre los audios de la línea base de Spanio y los audios obtenidos con el reprompting. La ingeniería de prompts (reprompting) fue efectiva para forzar la generación de audios con características sónicas fundamentalmente distintas a las del conjunto de audio de la línea base (Spanio). Este hallazgo es crucial, ya que aísla la influencia de la entrada textual como el principal motor de las diferencias percibidas en la salida del modelo. 
 
+### 3. Puntajes FAD por Sabor (Spanio vs Reprompted)
 
 
