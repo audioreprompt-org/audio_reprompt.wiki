@@ -80,3 +80,13 @@ Prompt vs. Reprompt | 0.1264 | Alta similitud sónica, el reprompting actúa com
 Spanio vs. Reprompt | 0.4397 | Divergencia significativa, la ingeniería de prompts altera el perfil sónico respecto a la línea base.
 
 La comparación entre los audios generados con el prompt original y aquellos obtenidos mediante la estrategia de refinamiento obtuvo un FAD de 0.1264. Este valor es notablemente inferior al umbral de 0.2 establecido para el audio limpio en la literatura de FAD, lo que indica una alta similitud perceptual entre ambos conjuntos de audio. Este hallazgo sugiere que la manipulación de la estructura textual no introdujo distorsiones significativas ni alteró drásticamente la estructura estadística de las características de audio subyacentes. El proceso de reprompting actúa como una refinación suave, conservando las propiedades acústicas y el estilo global del sonido.
+
+Por otra parte, el FAD calculado entre los audios de la línea base de Spanio y el conjunto refinado con reprompting es de 0.4397. Este puntaje es significativamente alto y superior al 0.2, lo que evidencia una distancia perceptual notable entre la distribución sónica de la línea base y la obtenida con la nueva estrategia de prompting. Dado que la diferencia entre el prompt original y el reprompt es mínima (FAD 0.126), este alto FAD de 0.4397 aísla la influencia de la ingeniería de prompts (la estructura textual) como el principal motor de las diferencias percibidas en la salida del modelo. El reprompting fue efectivo para forzar al modelo a explorar un espacio de embeddings distinto a la línea base, generando características sónicas fundamentalmente divergentes.
+
+
+Categoría | FAD | Interpretación
+-- | -- | --
+Sweet | 0.5893 | Distancia alta, indicando una diferencia marcada respecto a la línea base.
+Bitter | 0.7034 | Máxima distancia, sugiriendo la mayor divergencia sónica respecto a la línea base.
+Salty | 0.5969 | Distancia alta, con una diferencia sónica significativa.
+Sour | 0.5381 | Distancia más baja, indicando la mayor similitud con la línea base.
