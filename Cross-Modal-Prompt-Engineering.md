@@ -309,13 +309,14 @@ Los resultados de la ANOVA por variable se pueden apreciar en la siguiente tabla
 |**Taste**            |	F = 49.862 |	2.74e-12 |	(grande)	0.017	| F = 0.161	| 1.00 |	(ns)	0.004 |	F = 6.787 |	5.78e-49 |	(grande)	0.161|
 
 En general, se evidencia que:
-- El modelo generativo tiene un efecto significativo en las respuestas de **temperature, texture, color y taste**, aunque ese efecto efecto es pequeño, dado que el $\eta<0.04$.
-- El tipo de alimento muestra un efecto relevante principalmente en las respuestas de **human_responses, color y taste** con efectos medianos a grandes.
-- Las interacciones entre modelo y alimento fueron significativas en la mayoría de respuestas a excepción de sensations, indicando que las respuestas del de los modelos dependen del tipo de alimento.
-- Los mayores tamaños de efecto se observaron en taste, lo que indica que la respuesta gustativa es la más sensible para diferenciar el estiloo generativo de los modelos.
+- En cuanto al efecto principal del modelo, las dimensiones **Human Responses, Temperature, Texture, Emotions, Color y Taste**, presentan diferencia significativa entre modelos con un tamaño de efecto grande.
+- En cuanto a el efecto principal del alimento. las respuestas de **Sensations** presentan diferencia significativa entre alimentos con un tamaño de efecto grande.
+- Las interacciones entre modelo y alimento fueron significativas en la mayoría de respuestas a excepción de **Sensations**, indicando que las respuestas del de los modelos dependen del tipo de alimento.
+- Los modelos se comportan de manera diferente según el alimento.
+- Los tamaños promedio del efecto ($\eta^2$) para el modelo, alimento e interacción fueron de 0.016370, 0.003934 y 0.149823 respectivamente.
 
 
-<img width="1979" height="1176" alt="image" src="https://github.com/user-attachments/assets/9b547382-d0d7-4a6b-b2b7-dda4f9a9d04d" />
+<img width="1979" height="1176" alt="image" src="https://github.com/user-attachments/assets/e6dada31-b249-4e55-95c7-361f4a4e509e" />
 
 > Significancia: *** p<0.001, ** p<0.01, * p<0.05, ns = no significativo
 
