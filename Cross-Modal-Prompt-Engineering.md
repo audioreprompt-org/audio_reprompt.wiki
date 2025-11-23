@@ -288,6 +288,12 @@ Objetivos del Análisis
 - En comparación a la variación 2, la variación 3 presentó una mayor incidencia de respuestas `No Label` para las dimensiones Temperature, Taste, Color.
 - Ambas variaciones presentan distribuciones de términos similares en todas las dimensiones. Lo que indica que su consistencia en las respuestas es similar cuando no hay alucionaciones.
 
+### Mejor prompt
+
+Aunque ambas variaciones de prompt tuvieron comportamientos simulares desde un punto de vista cuantitivo. El prompt variación 2 es el que mejor se ajusta a las expectativas de formato, criterio de expertos y consistencia. Adicional a esto, y desde un punto de vista de costo eficiencia, la variación 2 tiene menos texto lo que implica que LLM debe procesar menos tokens de entrada y por tanto menor costo y tiempo de procesamiento.
+
+Cabe resaltar que las alucinaciones en las respuestas son inherentes a los LLM, pero pueden mitigarse mediante reglas de validación posteriores, especialmente en dimensiones con espacios de respuesta delimitados (Temperature, Emotions, Color, Taste). En Sensations, Human Responses y Texture, las alucinaciones suelen ser parciales, es decir, de los tres términos requeridos, al menos uno resulta válido como descriptor cross-modal.
+
 ***
 
 ## Fase 2: Elección del modelo generativo
