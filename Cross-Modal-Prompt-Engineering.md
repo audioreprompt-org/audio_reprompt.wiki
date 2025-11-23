@@ -105,10 +105,40 @@ Survey on associations between sensations, emotions, and tastes of `{food_item}`
 
 ***Hallazgos***
 
-Con este prompt observamos que el LLM responde respetando el formato de salida en todas las dimensiones. Al igual que con el _prompt_ base, suele usar términos fuera del espacio de respuesta en las dimensiones: _Color_ y _Taste_, aunque con mucha menor incidencia con respecto a la [variación 1](https://github.com/audioreprompt-org/audio_reprompt/wiki/Cross-Modal-Prompt-Engineering/_edit#variaci%C3%B3n-1).
+Con este prompt observamos que el LLM responde respetando el formato de salida en todas las dimensiones. Al igual que con el _prompt_ base, suele usar términos fuera del espacio de respuesta en las dimensiones: _Color_ y _Taste_, aunque con mucha menor incidencia con respecto a la [variación 1](https://github.com/audioreprompt-org/audio_reprompt/wiki/Cross-Modal-Prompt-Engineering/_edit#variaci%C3%B3n-1).  Cuando esto sucede, se considera que la respuesta es parcialmente correcta.
+
+### Variación 3
+
+Similar a la [variación 2](https://github.com/audioreprompt-org/audio_reprompt/wiki/Cross-Modal-Prompt-Engineering/_edit#variaci%C3%B3n-1), introduce criterios de aceptación para inducir al LLM a reflexionar sobre el formato y la conformidad de la respuesta.
+
+```
+Survey on associations between sensations, emotions, and tastes of `{food_item}`. Answer briefly:
+
+        1. Chemical flavor profile - top 3 sensation terms
+        2. Human responses - top 3 physiological effects
+        3. Temperature - choose one of: hot, warm, cold, iced
+        4. Texture - top 3 texture terms
+        5. Emotions - choose one of: anger, disgust, fear, happiness, sadness, surprise
+        6. Color - choose one of: black, blue, brown, green, gray, orange, pink, purple, red, white, yellow
+        7. Taste - choose one of: sweet, bitter, salty, sour
+
+        Respond with single terms, comma-separated, formatted as:
+        Chemical flavor profile|Human responses|Temperature|Texture|Emotions|Color|Taste
+
+Acceptance Criteria: 
+-  In case the `{food_item}` is not a food, return only `No Label` to all dimensions. 
+-  If any dimension cannot be answered, use the label `No Label` for that given dimension.
+-  Answers on dimensions Temperature, Emotions, Color, and Taste must stick to the corresponding available options.
+```
+
+***Hallazgos***
+
+Con este prompt observamos que el LLM suele usar menos términos fuera del espacio de respuesta en las dimensiones: _Color_ y _Taste_, pero con mucha mayor incidencia de `No Label` con respecto a la [variación 2](https://github.com/audioreprompt-org/audio_reprompt/wiki/Cross-Modal-Prompt-Engineering/_edit#variaci%C3%B3n-2).  Esto quiere decir que en lugar de intentar corregir la respuesta, el modelo se abstiene de dar una respuesta.  Cuando esto sucede, se considera que la respuesta no es nula.
 
 
-### Ejemplo de formato de respuesta:
+### Ejemplo de formato de respuesta
+
+La respuesta es una cadena de texto con los descriptores cross-modales donde las dimensiones están separadas por (`|`) y los términos dentro de cada dimensión están separados por coma (,), así:
 
 ```
 rich, creamy, sweet | indulgence, satisfaction | warm | smooth, velvety | happiness | brown | sweet
@@ -118,42 +148,141 @@ rich, creamy, sweet | indulgence, satisfaction | warm | smooth, velvety | happin
 
 Objetivos del Análisis
 
-- Examinar la diversidad léxica de términos en las diferentes dimensiones semánticas de respuestas generadas por un LLM para múltiples muestras de un mismo `food_item`.
+- Examinar la diversidad léxica de términos en las diferentes dimensiones semánticas de las respuestas generadas por un LLM para múltiples muestras de un mismo `food_item`.
+- Examinar la diversidad léxica de términos en las diferentes dimensiones semánticas de las respuestas generadas por un LLM para múltiples muestras de una muestra de `food_item` y comparar 2 variaciones de prompts.
 
-### 1. Diseño Experimental
+#### Un solo item de comida
 
-#### Dataset Analizado
 - **Total de muestras**: 10 observaciones
 - **Modelos usado**: `gpt-4o-mini-2024-07-18`
 - **Items de comida**: 1 (Chocolate)
 - **Muestras por alimento**: 10
+- **Prompt utilizados**: Variación 2
 - **Dimensiones semánticas**: `sensations` (sensaciones químicas), `human_responses` (respuestas fisiológicas), `temperature` (temperatura asociada), `texture` (características de textura), `emotions` (emociones evocadas), `color` (color asociado), `taste` (sabor básico).
 
-<img width="1489" height="593" alt="image" src="https://github.com/user-attachments/assets/066709cc-c437-420c-a36f-114bd93234fe" />
+***Resultados***
 
-
-<img width="1489" height="1474" alt="image" src="https://github.com/user-attachments/assets/ee9ac7f9-79db-4909-91f0-be392ab7073f" />
-
-### Resultados
+|Dimensión|Total términos|Términos únicos|Diversidad (Términos únicos / Total de términos)|
+| :--- | :---: | :---: | :---: |
+|**Sensations**       |30|7|0.233|
+|**Human Responses**  |30|4|0.133|
+|**Temperature**      |10|1|0.10|
+|**Texture**          |30|5|0.167|
+|**Emotions**         |10|1|0.10|
+|**Color**            |10|1|0.10|
+|**Taste**            |10|1|0.10|
 
 - Observamos una mayor variabilidad en las dimensiones de sensaciones químicas, respuestas fisiológicas y textura.  Estas presentan un mayor número de términos únicos entre las muestras generadas para `Chocolate`.
 - Las dimensiones temperatura, color, emoción y sabor cuyo espacio de respuesta estaba delimitado por una lista  presentaron una alta consistencia.
 
 > **Nota**: En una revisión con los expertos, se validó que las muestras generadas reflejaban las correspondencias crossmodales de experiencias sensoriales para el `food_item` evaluado.
 
-#### Dataset Analizado
+<img width="1589" height="1573" alt="image" src="https://github.com/user-attachments/assets/53218d8a-a555-4c0f-8dfa-a4cf4225d6af" />
+
+
+#### Varios items de comida
+
 - **Total de muestras**: 300 observaciones
 - **Modelos usado**: `gpt-4o-mini-2024-07-18`
 - **Items de comida**: 30
 - **Muestras por alimento**: 10
+- **Prompt utilizados**: Variación 2 y variación 3
 - **Dimensiones semánticas**: `sensations` (sensaciones químicas), `human_responses` (respuestas fisiológicas), `temperature` (temperatura asociada), `texture` (características de textura), `emotions` (emociones evocadas), `color` (color asociado), `taste` (sabor básico).
+
+***Resultados***
+
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2">Dimensión</th>
+      <th colspan="2">Total términos</th>
+      <th colspan="2">Términos únicos</th>
+      <th colspan="2">Diversidad (Términos únicos / Total de términos)</th>
+    </tr>
+    <tr>
+      <th>Variación 2</th>
+      <th>Variación 3</th>
+      <th>Variación 2</th>
+      <th>Variación 3</th>
+      <th>Variación 2</th>
+      <th>Variación 3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Sensations</td>
+      <td>902</td>
+      <td>890</td> 
+      <td>62</td>
+      <td>73</td> 
+      <td>0.075</td>
+      <td>0.082</td> 
+    </tr>
+    <tr>
+      <td>Human Responses</td>
+      <td>897</td>
+      <td>880</td> 
+      <td>67</td>
+      <td>89</td> 
+      <td>0.069</td>
+      <td>0.101</td> 
+    </tr>
+    <tr>
+      <td>Temperature</td>
+      <td>299</td>
+      <td>296</td> 
+      <td>4</td>
+      <td>6</td> 
+      <td>0.013</td>
+      <td>0.020</td> 
+    </tr>
+    <tr>
+      <td>Texture</td>
+      <td>897</td>
+      <td>882</td> 
+      <td>50</td>
+      <td>56</td> 
+      <td>0.056</td>
+      <td>0.0603</td> 
+    </tr>
+    <tr>
+      <td>Emotions</td>
+      <td>299</td>
+      <td>296</td> 
+      <td>1</td>
+      <td>3</td> 
+      <td>0.003</td>
+      <td>0.010</td> 
+    </tr>
+    <tr>
+      <td>Color</td>
+      <td>302</td>
+      <td>296</td> 
+      <td>1</td>
+      <td>14</td> 
+      <td>0.03</td>
+      <td>0.047</td> 
+    </tr>
+    <tr>
+      <td>Taste</td>
+      <td>314</td>
+      <td>304</td> 
+      <td>1</td>
+      <td>10</td> 
+      <td>0.029</td>
+      <td>0.033</td> 
+    </tr>
+  </tbody>
+</table>
+
+**Variación 2**
 
 <img width="1585" height="1573" alt="image" src="https://github.com/user-attachments/assets/c8ae623e-9dfa-4442-a3b4-09cf08394685" />
 
-<img width="1490" height="593" alt="image" src="https://github.com/user-attachments/assets/53715fbe-881d-4788-a105-0f6be86d3455" />
+**Variación 3**
 
-> Más diversa: human_responses (0.075)
-> Menos diversa: emotions (0.003)
+<img width="1586" height="1573" alt="image" src="https://github.com/user-attachments/assets/48845bec-57a5-4697-a869-a8031a04f529" />
+
 
 ***
 
