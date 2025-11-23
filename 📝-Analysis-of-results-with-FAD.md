@@ -281,3 +281,70 @@ La principal causa de fracaso fue la superposición con otros perfiles de sabor:
 - Sabor Amargo (Bitter) / Umami: La mayoría de los audios fallidos caen aquí, utilizando tonalidad menor, melancolía profunda, misterio o densidad (Audios 10, 11, 13, 19, 20, 8, 1, 4).
 
 - Sabor Salado (Salty): El uso de tensión rítmica, ritmos marciales o texturas frías/minimalistas (Audios 6, 5, 12, 14).
+
+
+### 4. Ácido
+
+Audio | Tono / Sensación | Instrumentación | Cualidad Emocional | Evoca Sabor Ácido (Sour)?
+-- | -- | -- | -- | --
+61.wav | Ambiental, con drones de fondo, aire de tensión misteriosa. | Sintetizadores (drones de fondo), Timbres de viento/metal. | Tensión, misterio, frialdad. | No. La tensión latente y el drone se ajustan mejor al perfil amargo o umami.
+62.wav | Rítmico, con un groove constante y vibe orquestal dramático. | Cuerdas, Percusión, Sintetizadores, Voces sintéticas. | Drama, solemnidad, tensión. | No. El tono dramático y solemne está demasiado cerca de la tragedia o la amargura épica para ser ácido.
+63.wav | Rítmico, con un groove constante y melodía juguetona. Tono mayor. | Sintetizadores (melodía, plucks), Percusión. | Juguetón, activo, energía positiva, cierta inestabilidad. | Sí. La combinación de energía positiva con timbres agudos y la sensación de inestabilidad rítmica/melódica se alinea con la acidez cítrica y estimulante.
+64.wav | Rítmico, pulsante, con vibe minimalista y repetitivo. | Sintetizadores (plucks repetitivos), Batería electrónica. | Repetición, movimiento constante, frío y enfocado. | Sí. La textura seca y constante de los plucks genera una fricción rítmica que evoca una acidez pura y penetrante (similar al salado, pero con más drive).
+65.wav | Ambiental, lento, con vibe de new age o meditación, tono neutro/cálido. | Sintetizadores (pads suaves), Arpegios, Percusión suave. | Calma, espiritualidad, reflexión tranquila. | No. Es demasiado cálido y suave. El ácido requiere fricción.
+66.wav | Rítmico, dance o tech house, con un groove constante y upbeat. | Sintetizadores (leads y pads), Batería electrónica. | Energía, movimiento, frescura. | Sí. La energía alta y el uso de timbres agudos y sintéticos (eléctricos) que se "frotan" rítmicamente sobre el beat funcionan bien para evocar la acidez estimulante.
+67.wav | Rítmico, pulsante, con un beat constante y vibe de acción o persecución. | Sintetizadores (bajo y plucks), Percusión electrónica. | Urgencia, movimiento incesante, tensión. | Sí. El ritmo constante y la textura seca/punzante de los plucks sobre el beat crean una sensación de acidez activa y estimulante.
+68.wav | Melancólico, lento, con aire de banda sonora. Tonalidad menor. | Piano (acordes repetitivos), Cuerdas (pads), Flauta/Viento. | Tristeza, reflexión, amargura. | No. El tono es claramente melancólico y amargo (bitter). Le falta la agudeza y la fricción activa del ácido.
+69.wav | Ambiental, lento, con drones de fondo, tono menor. | Sintetizadores (Cuerdas, Pads), Percusión sutil. | Misterio, tensión latente, densidad. | No. La densidad y la falta de disonancia activa lo sitúan en el amargo o umami, no en el ácido.
+70.wav | Atmosférico, con uso de campanas y pads, aire de misterio tranquilo. | Campanas, Arpegios de Sintetizador, Pads suaves, Percusión ligera. | Misterio, inocencia, calma. | No. Es demasiado suave, etéreo e inocente (cercano al sweet), carece de la fricción del sour.
+71.wav | Rítmico, con un groove constante, tono menor. | Sintetizadores (Bajo, Plucks), Batería electrónica. | Introspección activa, misterio, fluidez. | No. El tono es muy cercano a la amargura sofisticada (como el Audio 8 de la tanda sweet). Le falta la agudeza que "pica".
+72.wav | Rítmico, con un groove constante y simple, ambiente de acción. | Bajo, Batería, Sintetizadores (arpegios y plucks). | Urgencia, movimiento incesante, tensión. | Sí. El ritmo constante y la textura seca/punzante de los plucks sobre el beat crean una sensación de acidez activa y estimulante (similar al Audio 67).
+73.wav | Rítmico, con un groove constante, tono menor y melodía catchy. | Sintetizadores (Bajo, Plucks), Batería electrónica. | Introspección activa, misterio, fluidez. | No. Al igual que el 71, es demasiado melancólico/misterioso y no lo suficientemente punzante para el sour.
+74.wav | Rítmico, pulsante, con vibe minimalista y repetitivo. | Sintetizadores (plucks repetitivos), Batería electrónica. | Repetición, movimiento constante, frío y enfocado. | Sí. La textura seca y constante de los plucks genera una fricción rítmica que evoca una acidez pura y penetrante (similar al Audio 64).
+75.wav | Rítmico, suave, con un vibe de lounge o música de fondo ligera. | Bajo, Batería, Sintetizadores (arpegios y plucks). | Movimiento, simplicidad, fluidez constante. | No. La simplicidad y fluidez sin tensión lo asocian más con el sabor dulce o neutro.
+76.wav | Rítmico, upbeat con un vibe de acción o persecución. | Sintetizadores (leads y pads), Percusión constante. | Urgencia, movimiento incesante, fricción. | Sí. La fricción rítmica constante y la energía alta son efectivas para evocar una acidez estimulante y tensa.
+77.wav | Ambiental, lento, con aire de banda sonora. Tonalidad menor. | Piano (acordes repetitivos), Cuerdas (pads), Flauta/Viento. | Tristeza, reflexión, amargura. | No. El tono es claramente melancólico y amargo (bitter). Demasiado suave.
+78.wav | Melancólico, lento, con aire de banda sonora o new age oscuro. | Piano, Cuerdas (pads), Flauta/Viento. | Tristeza, reflexión, amargura tranquila. | No. Claramente melancólico y amargo. Demasiado suave para ser ácido.
+79.wav | Rítmico, upbeat con un vibe de tensión o persecución. | Sintetizadores (leads y pads), Percusión constante. | Tensión, movimiento, fricción. | Sí. La fricción rítmica constante y el uso de timbres agudos que se mantienen en tensión evocan una acidez estimulante y tensa.
+80.wav | Atmosférico, con pads y reverb, tono melancólico y lento. | Piano, Sintetizadores (Cuerdas), Percusión sutil. | Tristeza, reflexión, melancolía. | No. El tono es claramente melancólico y amargo.
+
+El análisis de los 20 audios generados para evocar el sabor ácido (sour) demuestra que este sabor fue capturado exitosamente en 9 de 20 casos. El sonido ácido se asocia directamente con la fricción rítmica, la tensión activa, y la agudeza punzante, reflejando la sensación de un gusto que "pica" o estimula fuertemente.
+
+El modelo logró evocar la acidez al concentrarse en la velocidad y la textura seca de los sonidos sintéticos, mientras que los audios fallidos se cruzaron con los perfiles del sabor amargo (bitter) y dulce (sweet).
+
+La representación musical del ácido se logra principalmente a través de la fricción rítmica y la agudeza punzante de los timbres sintéticos.
+
+#### 1. Ácido como Fricción y Estímulo (El Ácido Pica-Pica)
+
+Esta estrategia se enfoca en la sensación física de que el sabor "pica" o estimula fuertemente.
+
+- Tono Clave: Ritmo constante, alto y seco.
+
+- Instrumentación Clave: Timbres agudos, punzantes y sintéticos (plucks o leads), que se frotan rítmicamente.
+
+- Audios: 67, 66, 79, 72, 76.
+
+#### 2. Ácido como Acidez Pura y Penetrante (El Cristal Ácido)
+
+Esta estrategia utiliza el minimalismo y la repetición para generar una acidez fría y constante.
+
+- Tono Clave: Minimalismo, repetición incesante (loops), frialdad armónica.
+
+- Instrumentación Clave: Sintetizadores secos (plucks), pads fríos y la falta de calidez.
+
+- Audios: 64, 74.
+
+#### 3. Ácido como Acidez Cítrica y Juguetona
+
+Esta categoría combina la energía positiva con la inestabilidad.
+
+- Tono Clave: Tonalidad Mayor o neutra, juguetón, activo.
+
+- Instrumentación Clave: Timbres agudos con sensación de inestabilidad melódica o quirkiness.
+
+- Audios: 63.
+
+#### ❌ Lo que NO Funcionó (El Cruce de Sabores)
+
+La mayoría de los audios fallidos se cruzaron con el perfil del sabor amargo (bitter), caracterizado por la tonalidad menor, la melancolía profunda, la densidad o el misterio (Audios 61, 62, 68, 69, 71, 78, 80, 77, 73).
+ 
