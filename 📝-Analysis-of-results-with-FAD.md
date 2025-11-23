@@ -55,4 +55,17 @@ La distancia FAD entre los audios base (audios_spanio) y los audios reprompted e
 
 ### 3. Puntajes FAD por Sabor (Spanio vs Reprompted)
 
+Categoría | FAD | Interpretación
+-- | -- | --
+Sweet | 0.5893 | Distancia alta, indicando una diferencia marcada respecto a la línea base.
+Bitter | 0.7034 | Máxima distancia, sugiriendo la mayor divergencia sónica respecto a la línea base.
+Salty | 0.5969 | Distancia alta, con una diferencia sónica significativa.
+Sour | 0.5381 | Distancia más baja, indicando la mayor similitud con la línea base.
 
+La tendencia observada en los puntajes FAD por sabor revela una divergencia significativa entre la distribución sónica de los audios reprompted y los audios base de Spanio para todas las categorías.
+
+- Amargo (Bitter): Con un FAD de 0.7034, este sabor presentó la mayor distancia perceptual con respecto al conjunto de audio de la línea base. Esto implica que la estrategia de reprompting fue más eficiente y poderosa al invocar las características sónicas asociadas al amargor (como puede ser un tono bajo, instrumentación de trombón o música negativa) que el modelo base.
+
+- Salado (Salty) y Dulce (Sweet): Estos sabores mostraron distancias FAD elevadas (0.5969 y 0.5893, respectivamente), indicando que la nueva estrategia de prompting indujo una diferenciación sónica robusta respecto a la línea base para estas categorías, validando la influencia del prompting en la generación de características asociadas (consonancia, legato para dulce, y staccato, tono medio para salado).
+
+- Acidez (Sour): Aunque el puntaje 0.5381 sigue siendo alto, representa la menor divergencia sónica entre los sabores evaluados. Esto sugiere que, o bien el perfil de acidez del conjunto base de Spanio era intrínsecamente similar al perfil generado por el reprompting, o que el prompting fue marginalmente menos efectivo para manipular las características acústicas asociadas a la acidez (como tono alto, disonancia) en comparación con los otros sabores.
