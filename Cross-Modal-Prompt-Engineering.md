@@ -88,19 +88,19 @@ Con este prompt observamos que el LLM responde respetando el formato de salida e
 Similar a la [variación 1](https://github.com/audioreprompt-org/audio_reprompt/wiki/Cross-Modal-Prompt-Engineering/_edit#variaci%C3%B3n-1), agrega una regla para guiar al LLM a establecer la etiqueta `No Label` cuando no pueda reconocer un `food_item` como una comida o cuando no pueda dar una respuesta dentro del espacio de respuesta.
 
 ```
-Survey on associations between sensations, emotions, and tastes of `{food_item}`. Answer briefly:
+Survey on associations between sensations, emotions, and tastes of `{}`. Answer briefly:
 
-        1. Chemical flavor profile - top 3 sensation terms
-        2. Human responses - top 3 physiological effects
-        3. Temperature - choose: hot, warm, cold, iced
-        4. Texture - top 3 texture terms
-        5. Emotions - choose: anger, disgust, fear, happiness, sadness, surprise, nostalgia
-        6. Color - choose: black, blue, brown, green, gray, orange, pink, purple, red, white, yellow
-        7. Taste - choose: sweet, bitter, salty, sour
+1. Chemical flavor profile - top 3 sensation terms
+2. Human responses - top 3 physiological effects
+3. Temperature - choose only one: hot, warm, cold, iced
+4. Texture - top 3 texture terms
+5. Emotions - choose only one: anger, disgust, fear, happiness, nostalgic, surprise
+6. Color - choose only one: blue, purple, green, brown, red, orange, yellow, white
+7. Taste - choose only one of: sweet, bitter, salty, sour
 
-        Respond with single terms, comma-separated, formatted as:
-        Chemical flavor profile|Human responses|Temperature|Texture|Emotions|Color|Taste
-        In case the `food_item` is not a food returns only `No Label`. If any dimension cannot answered, use the label `No Label`
+Respond with single terms, comma-separated, no header, formatted as:
+chemical flavor profile|human responses|temperature|texture|emotions|color|taste
+In case the `food_item` is not a food returns only `No Label`. If a dimension cannot be answered, fill the dimension as `No Label`
 ```
 
 ***Hallazgos***
@@ -212,66 +212,66 @@ Objetivos del Análisis
   <tbody>
     <tr>
       <td>Sensations</td>
-      <td>902</td>
-      <td>890</td> 
+      <td>904</td>
+      <td>889</td> 
       <td>62</td>
       <td>73</td> 
-      <td>0.075</td>
+      <td>0.069</td>
       <td>0.082</td> 
     </tr>
     <tr>
       <td>Human Responses</td>
       <td>897</td>
-      <td>880</td> 
-      <td>67</td>
-      <td>89</td> 
-      <td>0.069</td>
-      <td>0.101</td> 
+      <td>865</td> 
+      <td>75</td>
+      <td>83</td> 
+      <td>0.084</td>
+      <td>0.096</td> 
     </tr>
     <tr>
       <td>Temperature</td>
       <td>299</td>
-      <td>296</td> 
-      <td>4</td>
-      <td>6</td> 
-      <td>0.013</td>
-      <td>0.020</td> 
+      <td>295</td> 
+      <td>5</td>
+      <td>5</td> 
+      <td>0.017</td>
+      <td>0.017</td> 
     </tr>
     <tr>
       <td>Texture</td>
       <td>897</td>
-      <td>882</td> 
-      <td>50</td>
-      <td>56</td> 
-      <td>0.056</td>
-      <td>0.0603</td> 
+      <td>871</td> 
+      <td>54</td>
+      <td>54</td> 
+      <td>0.060</td>
+      <td>0.062</td> 
     </tr>
     <tr>
       <td>Emotions</td>
       <td>299</td>
-      <td>296</td> 
-      <td>1</td>
-      <td>3</td> 
-      <td>0.003</td>
-      <td>0.010</td> 
+      <td>295</td> 
+      <td>3</td>
+      <td>2</td> 
+      <td>0.010</td>
+      <td>0.007</td> 
     </tr>
     <tr>
       <td>Color</td>
-      <td>302</td>
-      <td>296</td> 
+      <td>299</td>
+      <td>295</td> 
       <td>9</td>
-      <td>14</td> 
-      <td>0.03</td>
-      <td>0.047</td> 
+      <td>13</td> 
+      <td>0.030</td>
+      <td>0.044</td> 
     </tr>
     <tr>
       <td>Taste</td>
-      <td>314</td>
-      <td>304</td> 
-      <td>9</td>
-      <td>10</td> 
-      <td>0.029</td>
-      <td>0.033</td> 
+      <td>299</td>
+      <td>301</td> 
+      <td>8</td>
+      <td>9</td> 
+      <td>0.027</td>
+      <td>0.030</td> 
     </tr>
   </tbody>
 </table>
@@ -282,7 +282,7 @@ Objetivos del Análisis
 
 |Variación 2|Variación 3|
 |----|----|
-|<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/c8ae623e-9dfa-4442-a3b4-09cf08394685" />|<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/48845bec-57a5-4697-a869-a8031a04f529" />|
+|<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/3b0c9d48-28a6-430a-b0c0-d369832a2141" />|<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/d993751d-3277-4564-8261-eb173b4d83ce" />|
 
 - El LLM asignó la emoción (Emotion) "hapiness" consistentemente para todas las muestras con la variación 2, mientras que con la variación 3 hubo algunas muestras con `No Label` o con un formato no válido.
 - En comparación a la variación 2, la variación 3 presentó una mayor incidencia de respuestas `No Label` para las dimensiones Temperature, Taste, Color.
