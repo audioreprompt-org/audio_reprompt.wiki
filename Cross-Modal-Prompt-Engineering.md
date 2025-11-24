@@ -427,13 +427,13 @@ Los resultados de la ANOVA por variable se pueden apreciar en la siguiente tabla
 
 |Dimension |	Efecto Principal (Model) |	$p$ (Model) |	$\eta^2$ (Model) | Efecto Principal (Food)	| $p$ (Food)	| $\eta^2$ (Food)	| Interacción Model $\times$ Food | $p$ (Interacción) | $\eta^2$ (Interacción) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-|**Sensations**  	    |	F = 0.000	 | 1.00      |	(ns)	0.000     |	F = 1.944 |	1.19e-05 |	(grande)	0.002 |	F = 0.972 |	5.43e-01 |	(ns)	0.001|
-|**Human Responses**  |	F = 66.107 |	1.03e-15 |	(grande)	0.019 |	F = 0.213 |	1.00 |	(ns)	0.004 |	F = 9.022 |	3.60e-69 |	(grande)	0.180|
-|**Temperature**      |	F = 65.700 |	1.25e-15 |	(grande)	0.019	| F = 0.212 |	1.00 |	(ns)	0.004 |	F = 8.775 |	5.53e-67 |	(grande)	0.177|
-|**Texture**          |	F = 65.700 |	1.25e-15 |	(grande)	0.019 |	F = 0.212 |	1.00 |	(ns)	0.004 | F = 8.775 |	5.53e-67 |	(grande)	0.177|
-|**Emotions**         |	F = 65.700 |	1.25e-15 |	(grande)	0.019	| F = 0.212	| 1.00 |	(ns)	0.004 |	F = 8.775 |	5.53e-67 |	(grande)	0.177|
-|**Color**            |	F = 65.700 |	1.25e-15 |	(grande)	0.019 |	F = 0.212	| 1.00 |	(ns)	0.004 |	F = 8.775 |	5.53e-67 |	(grande)	0.177|
-|**Taste**            |	F = 49.862 |	2.74e-12 |	(grande)	0.017	| F = 0.161	| 1.00 |	(ns)	0.004 |	F = 6.787 |	5.78e-49 |	(grande)	0.161|
+|**Sensations**.     | F = 0.000| (ns) 1.00 | (ns) 0.000 | F = 1.944 | (grande) 1.19e-05 | (grande) 0.002 | F = 0.972 | (ns) 5.43e-01 | (pequeño)	0.001|
+|**Human Responses** | F = 66.107 | (grande) 1.03e-15 | (pequeño) 0.019 | F = 0.213 | (ns) 1.00 | (pequeño) 0.004 | F = 9.022 | (grande) 3.60e-69 |	(grande)	0.180|
+|**Temperature**     | F = 65.700 | (grande) 1.25e-15 |	(pequeño) 0.019 | F = 0.212 | (ns) 1.00 | (pequeño) 0.004 | F = 8.775 | (grande) 5.53e-67 |	(grande)	0.177|
+|**Texture**         | F = 65.700 | (grande) 1.25e-15 |	(pequeño) 0.019 | F = 0.212 | (ns) 1.00 | (pequeño) 0.004 | F = 8.775 | (grande) 5.53e-67 |	(grande)	0.177|
+|**Emotions**        | F = 65.700 | (grande) 1.25e-15 |	(pequeño) 0.019 | F = 0.212 | (ns) 1.00 | (pequeño) 0.004 | F = 8.775 | (grande) 5.53e-67 |	(grande)	0.177|
+|**Color**           | F = 65.700 | (grande) 1.25e-15 |	(pequeño) 0.019 | F = 0.212 | (ns) 1.00 | (pequeño) 0.004 | F = 8.775 | (grande) 5.53e-67 |	(grande)	0.177|
+|**Taste**           | F = 49.862 | (grande) 2.74e-12 |	(pequeño) 0.017 | F = 0.161 | (ns) 1.00 | (pequeño) 0.004 | F = 6.787 | (grande) 5.78e-49 |	(grande)	0.161|
 
 En general, se evidencia que:
 - En cuanto al efecto principal del modelo, las dimensiones **Human Responses, Temperature, Texture, Emotions, Color y Taste**, presentan diferencia significativa entre modelos con un tamaño de efecto grande.
