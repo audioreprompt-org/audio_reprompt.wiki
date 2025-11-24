@@ -172,6 +172,10 @@ Objetivos del Análisis
 |**Color**            |10|1|0.10|
 |**Taste**            |10|1|0.10|
 
+**Media:** 0,133285714285714
+
+**Varianza:** 0,00258523809523811
+
 - Observamos una mayor diversidad léxica en las dimensiones Sensations y Human Responses y Texture.  Estas presentan un mayor número de términos únicos entre las muestras generadas para `Chocolate`.   
 - Las dimensiones Temperature, Color, Emotions y Taste, cuyo espacio de respuesta estaba delimitado por una lista, presentaron una alta consistencia asignando un mismo descriptor respectivo a cada dimensión en todas las muestras.
 - Observamos entonces que el LLM genera muestras sintéticas de descriptores cross modales de manera consistente y manteniendo una diversidad léxica moderada a baja lo que permite reproducir el patrón de respuesta para un alimento dado.
@@ -275,6 +279,12 @@ Objetivos del Análisis
     </tr>
   </tbody>
 </table>
+
+|Variación|Media|Varianza|
+|:--|:--|:--|
+|Variación 2|0,0424285714285714|0,000805619047619048|
+|Variación 3|0,0482857142857143|0,0011062380952381|
+
 
 - Observamos que, para ambas variaciones del prompt, en la dimensiones Temperature, Texture, Color y Taste presentan un número de términos únicos que excede su correspondiente espacio de respuesta.  Esto nos indica que hay alimentos `food_item` cuyas respuestas pueden tener alucinaciones generadas por LLM.
 - También vemos que la variación 3 presenta ligeramente menor número de términos en las respuestas, lo que indica respuestas menos detalladas para algunas comidas `food_item`.  Esto se observó sobretodo en las dimensiones Sensations, Human responses y Texture donde el LLM respondió con menos de 3 términos.
