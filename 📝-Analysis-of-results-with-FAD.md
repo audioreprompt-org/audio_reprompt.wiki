@@ -83,6 +83,8 @@ La comparación entre los audios generados con el prompt original y aquellos obt
 
 Por otra parte, el FAD calculado entre los audios de la línea base de Spanio y el conjunto refinado con reprompting es de 0.4397. Este puntaje es significativamente alto y superior al 0.2, lo que evidencia una distancia perceptual notable entre la distribución sónica de la línea base y la obtenida con la nueva estrategia de prompting. Dado que la diferencia entre el prompt original y el reprompt es mínima (FAD 0.126), este alto FAD de 0.4397 aísla la influencia de la ingeniería de prompts (la estructura textual) como el principal motor de las diferencias percibidas en la salida del modelo. El reprompting fue efectivo para forzar al modelo a explorar un espacio de embeddings distinto a la línea base, generando características sónicas fundamentalmente divergentes.
 
+La primera sección del análisis de FAD confirmó que el reprompting fue el factor principal que introdujo una divergencia sónica con respecto a la línea base. Para evaluar el impacto específico de esta estrategia en las asociaciones crossmodales, se desglosó el FAD por categorías de sabor. El objetivo fue identificar si la efectividad del prompting era uniforme o si variaba según la correspondencia sensorial buscada. La siguiente tabla muestra la jerarquía de la divergencia perceptual (FAD) y la efectividad del reprompting para cada sabor:
+
 Categoría | FAD Score (Spanio vs. Reprompt) | Interpretación del Efecto de Prompting
 -- | -- | --
 Amargo (bitter) | 0.7034 | Máxima Divergencia Perceptual. El reprompting fue más eficiente para alterar el perfil sónico del amargor respecto a la línea base.
