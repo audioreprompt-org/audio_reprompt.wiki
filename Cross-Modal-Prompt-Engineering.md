@@ -427,7 +427,7 @@ Los resultados de la ANOVA por variable se pueden apreciar en la siguiente tabla
 
 |Dimension |	Efecto Principal (Model) |	$p$ (Model) |	$\eta^2$ (Model) | Efecto Principal (Food)	| $p$ (Food)	| $\eta^2$ (Food)	| Interacción Model $\times$ Food | $p$ (Interacción) | $\eta^2$ (Interacción) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-|**Sensations**.     | F = 0.000| (ns) 1.00 | (ns) 0.000 | F = 1.944 | (grande) 1.19e-05 | (grande) 0.002 | F = 0.972 | (ns) 5.43e-01 | (pequeño)	0.001|
+|**Sensations**.     | F = 0.000| (ns) 1.00 | (ns) 0.000 | F = 1.944 | (grande) 1.19e-05 | (pequeño) 0.002 | F = 0.972 | (ns) 5.43e-01 | (pequeño)	0.001|
 |**Human Responses** | F = 66.107 | (grande) 1.03e-15 | (pequeño) 0.019 | F = 0.213 | (ns) 1.00 | (pequeño) 0.004 | F = 9.022 | (grande) 3.60e-69 |	(grande)	0.180|
 |**Temperature**     | F = 65.700 | (grande) 1.25e-15 |	(pequeño) 0.019 | F = 0.212 | (ns) 1.00 | (pequeño) 0.004 | F = 8.775 | (grande) 5.53e-67 |	(grande)	0.177|
 |**Texture**         | F = 65.700 | (grande) 1.25e-15 |	(pequeño) 0.019 | F = 0.212 | (ns) 1.00 | (pequeño) 0.004 | F = 8.775 | (grande) 5.53e-67 |	(grande)	0.177|
@@ -436,12 +436,12 @@ Los resultados de la ANOVA por variable se pueden apreciar en la siguiente tabla
 |**Taste**           | F = 49.862 | (grande) 2.74e-12 |	(pequeño) 0.017 | F = 0.161 | (ns) 1.00 | (pequeño) 0.004 | F = 6.787 | (grande) 5.78e-49 |	(grande)	0.161|
 
 En general, se evidencia que:
-- En cuanto al efecto principal del modelo, las dimensiones **Human Responses, Temperature, Texture, Emotions, Color y Taste**, presentan diferencia significativa entre modelos con un tamaño de efecto grande.
-- En cuanto a el efecto principal del alimento. las respuestas de **Sensations** presentan diferencia significativa entre alimentos con un tamaño de efecto grande.
-- Las interacciones entre modelo y alimento fueron significativas en la mayoría de respuestas a excepción de **Sensations**, indicando que las respuestas del de los modelos dependen del tipo de alimento.
-- Los modelos se comportan de manera diferente según el alimento.
-- Los tamaños promedio del efecto ($\eta^2$) para el modelo, alimento e interacción fueron de 0.016370, 0.003934 y 0.149823 respectivamente.
 
+- En cuanto al efecto principal del modelo, el modelo tiene un efecto significativo en casi todas las dimensiones (excepto *Sensations*), con valores de $p < 0.001$. Aunque los tamaños de efecto $\eta^2 \approx 0.017–0.019$ son pequeños, la consistencia estadística confirma que la elección del modelo impacta de manera sistemática en la generación de descriptores crossmodales.
+
+- En cuanto a el efecto principal del alimento, el alimento no presenta efectos relevantes en la mayoría de las dimensiones. Solo en *Sensations* se observa significancia $p = 1.19e-05$, pero con un tamaño de efecto muy bajo $\eta^2 = 0.002$, lo que indica que las características del alimento influyen mínimamente en las respuestas.
+- Las interacciones entre modelo y alimento son altamente significativas en *Human Responses, Temperature, Texture, Emotions, Color* y *Taste*, con tamaños de efecto grandes $\eta^2 \approx 0.161–0.180$. Esto demuestra que el desempeño del modelo varía según el alimento, generando patrones diferenciales en la calidad y consistencia de las respuestas.
+- La dimensión *Sensations* se distingue del resto. El modelo no tiene efecto significativo, mientras que el alimento sí muestra influencia estadística, aunque con efecto muy pequeño. Esto sugiere que las sensaciones dependen más de las propiedades intrínsecas del alimento que de la capacidad del modelo para representarlas.
 
 <img width="1979" height="1176" alt="image" src="https://github.com/user-attachments/assets/e6dada31-b249-4e55-95c7-361f4a4e509e" />
 
